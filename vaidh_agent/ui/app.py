@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -17,6 +18,15 @@ if str(AGENT_ROOT) not in sys.path:
     sys.path.insert(0, str(AGENT_ROOT))
 
 from config import DATA_ROOT, RESULTS_DIR, RUNTIME_DIR, safe_read_json, safe_read_jsonl
+from core.db import resolve_database_url
+
+# Sync Streamlit Cloud Secrets into os.environ (without overwriting explicit env vars).
+try:
+    for _sk in ("GEMINI_API_KEY", "GEMINI_MODEL", "GEMINI_COMPACT_MODEL", "DATABASE_URL", "SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY"):
+        if _sk not in os.environ and _sk in st.secrets:
+            os.environ[_sk] = str(st.secrets[_sk])
+except Exception:
+    pass
 from core.llm_client import MissingLLMProviderError, UnifiedLLMClient
 from core.permissions import PermissionManager
 from core.resources import LegalResourceHub
@@ -111,50 +121,64 @@ def init_session_state(perms: PermissionManager, hub: LegalResourceHub) -> None:
 
     mem_db = RUNTIME_DIR / "ui_memory.sqlite3"
     sb_db = RUNTIME_DIR / "ui_sandbox.sqlite3"
-    if not mem_db.exists():
-        store = PersistentMemoryStore(mem_db, perms)
-        store.seed_default_lessons("A", "O1")
-        init_ws = safe_read_json(DATA_ROOT / "story" / "initial_workspace.json")
-        for dref in init_ws.get("documents", []):
-            doc = hub.get_story_document(dref["document_id"], dref["version"])
-            if doc:
+    active_pg = resolve_database_url()
+    store = PersistentMemoryStore(mem_db, perms, database_url=active_pg or "")
+    sb = SandboxActionExecutor(sb_db, perms, database_url=active_pg or "")
+
+    # Seed once if the active store (Supabase Postgres or local SQLite) is empty.
+    if not st.session_state.get("_vaidh_seeded_checked"):
+        st.session_state["_vaidh_seeded_checked"] = True
+        with store._connect() as conn:
+            has_mem = conn.execute("SELECT COUNT(*) AS c FROM memories").fetchone()
+            mem_count = int(has_mem["c"] if isinstance(has_mem, dict) else has_mem[0])
+        if mem_count == 0:
+            store.seed_default_lessons("A", "O1")
+            init_ws = safe_read_json(DATA_ROOT / "story" / "initial_workspace.json")
+            for dref in init_ws.get("documents", []):
+                doc = hub.get_story_document(dref["document_id"], dref["version"])
+                if doc:
+                    store.write_memory(
+                        memory_id=f"DOC-{doc['document_id']}-{doc['version']}",
+                        matter=doc["matter"],
+                        org=doc["org"],
+                        visibility=doc["visibility"],
+                        fact_key=f"doc:{doc['document_id']}",
+                        value_text=doc["text"].strip()[:600],
+                        source_id=doc["document_id"],
+                        source_version=doc["version"],
+                        source_kind="petition" if "petition" in doc["document_id"] else "response_v1",
+                    )
+            for m in init_ws.get("memory_records", []):
                 store.write_memory(
-                    memory_id=f"DOC-{doc['document_id']}-{doc['version']}",
-                    matter=doc["matter"],
-                    org=doc["org"],
-                    visibility=doc["visibility"],
-                    fact_key=f"doc:{doc['document_id']}",
-                    value_text=doc["text"].strip()[:600],
-                    source_id=doc["document_id"],
-                    source_version=doc["version"],
-                    source_kind="petition" if "petition" in doc["document_id"] else "response_v1",
+                    memory_id=m["memory_id"],
+                    matter=m["matter"],
+                    org=m["org"],
+                    visibility=m["visibility"],
+                    value_text=m["text"],
+                    source_id=m.get("source"),
+                    source_version=m.get("version", "v1"),
+                    source_kind="seeded_record",
                 )
-        for m in init_ws.get("memory_records", []):
-            store.write_memory(
-                memory_id=m["memory_id"],
-                matter=m["matter"],
-                org=m["org"],
-                visibility=m["visibility"],
-                value_text=m["text"],
-                source_id=m.get("source"),
-                source_version=m.get("version", "v1"),
-                source_kind="seeded_record",
-            )
-    if not sb_db.exists():
-        sb = SandboxActionExecutor(sb_db, perms)
-        init_ws = safe_read_json(DATA_ROOT / "story" / "initial_workspace.json")
-        for t in init_ws.get("tasks", []):
-            with sb._connect() as conn:
-                conn.execute(
-                    "INSERT OR REPLACE INTO tasks (task_id, matter, org, visibility, title, owner, due, status, source_id, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?)",
-                    (t["task_id"], t["matter"], t["org"], t["visibility"], t["title"], t["owner"], t["due"], t["status"], t.get("source"), init_ws["clock"]),
-                )
-        for c in init_ws.get("calendar", []):
-            with sb._connect() as conn:
-                conn.execute(
-                    "INSERT OR REPLACE INTO calendar (action_id, matter, org, visibility, title, owner, at_value, location, source_versions_json, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?)",
-                    (c["event_id"], c["matter"], c["org"], c["visibility"], c["title"], c["owner"], c["at"], None, "[]", init_ws["clock"]),
-                )
+
+        with sb._connect() as conn:
+            has_tasks = conn.execute("SELECT COUNT(*) AS c FROM tasks").fetchone()
+            task_count = int(has_tasks["c"] if isinstance(has_tasks, dict) else has_tasks[0])
+        if task_count == 0:
+            init_ws = safe_read_json(DATA_ROOT / "story" / "initial_workspace.json")
+            for t in init_ws.get("tasks", []):
+                with sb._connect() as conn:
+                    conn.execute(
+                        "INSERT INTO tasks (task_id, matter, org, visibility, title, owner, due, status, source_id, updated_at) "
+                        "VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(task_id) DO NOTHING",
+                        (t["task_id"], t["matter"], t["org"], t["visibility"], t["title"], t["owner"], t["due"], t["status"], t.get("source"), init_ws["clock"]),
+                    )
+            for c in init_ws.get("calendar", []):
+                with sb._connect() as conn:
+                    conn.execute(
+                        "INSERT INTO calendar (action_id, matter, org, visibility, title, owner, at_value, location, source_versions_json, updated_at) "
+                        "VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(action_id) DO NOTHING",
+                        (c["event_id"], c["matter"], c["org"], c["visibility"], c["title"], c["owner"], c["at"], None, "[]", init_ws["clock"]),
+                    )
 
 
 def record_llm_usage(llm: UnifiedLLMClient) -> None:

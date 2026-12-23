@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import hashlib
 import json
-import sqlite3
 import time
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterator
+
+from core.db import open_db_connection, resolve_database_url
 
 from core.llm_client import approx_tokens
 from core.permissions import ActorContext, PermissionManager
@@ -64,27 +65,23 @@ class PersistentMemoryStore:
         permissions: PermissionManager,
         *,
         strategy: str = "proposed_selective_hierarchical",
+        database_url: str | None = None,
     ) -> None:
         if strategy not in MEMORY_STRATEGIES:
             raise ValueError(f"Unknown memory strategy {strategy!r}; choose from {MEMORY_STRATEGIES}")
         self.db_path = Path(db_path)
-        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self.database_url = resolve_database_url(database_url)
+        self.backend = "postgres" if self.database_url else "sqlite"
+        if not self.database_url:
+            self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self.permissions = permissions
         self.strategy = strategy
         self._init_db()
 
     @contextmanager
-    def _connect(self) -> Iterator[sqlite3.Connection]:
-        conn = sqlite3.connect(str(self.db_path), timeout=15.0)
-        conn.row_factory = sqlite3.Row
-        try:
+    def _connect(self) -> Iterator[Any]:
+        with open_db_connection(self.db_path, self.database_url) as (_, conn):
             yield conn
-            conn.commit()
-        except Exception:
-            conn.rollback()
-            raise
-        finally:
-            conn.close()
 
     def _init_db(self) -> None:
         with self._connect() as conn:
@@ -397,7 +394,8 @@ class PersistentMemoryStore:
         with self._connect() as conn:
             conn.execute("DELETE FROM memories WHERE memory_id = ?", (memory_id,))
             conn.execute(
-                "INSERT OR REPLACE INTO deleted_tombstones (memory_id, reason, deleted_at) VALUES (?,?,?)",
+                "INSERT INTO deleted_tombstones (memory_id, reason, deleted_at) VALUES (?,?,?) "
+                "ON CONFLICT(memory_id) DO UPDATE SET reason=excluded.reason, deleted_at=excluded.deleted_at",
                 (memory_id, reason, now),
             )
         if tracer:

@@ -71,8 +71,8 @@ class StoryWorkflowRunner:
         self.sandbox_db = self.state_dir / "sandbox.sqlite3"
         self.cursor_path = self.state_dir / "event_cursor.json"
 
-        self.memory = PersistentMemoryStore(self.memory_db, self.permissions)
-        self.actions = SandboxActionExecutor(self.sandbox_db, self.permissions)
+        self.memory = PersistentMemoryStore(self.memory_db, self.permissions, database_url="")
+        self.actions = SandboxActionExecutor(self.sandbox_db, self.permissions, database_url="")
 
         story_dir = self.data_root / "story"
         self.initial_workspace = safe_read_json(story_dir / "initial_workspace.json")
@@ -156,8 +156,8 @@ class StoryWorkflowRunner:
         self.current_versions = dict(cur["current_versions"])
         self.seen_delivery_ids = set(cur["seen_delivery_ids"])
         # Fresh instances simulating a newly launched worker process
-        self.memory = PersistentMemoryStore(self.memory_db, self.permissions)
-        self.actions = SandboxActionExecutor(self.sandbox_db, self.permissions)
+        self.memory = PersistentMemoryStore(self.memory_db, self.permissions, database_url="")
+        self.actions = SandboxActionExecutor(self.sandbox_db, self.permissions, database_url="")
         self.tracer.log(
             "worker_restart",
             step_id=f"restart:{self.restart_count}",

@@ -128,8 +128,8 @@ def run_case(case: dict[str, Any], *, mode: str = "proposed", state_dir: Path | 
 
         mem_db = run_dir / "memory.sqlite3"
         sb_db = run_dir / "sandbox.sqlite3"
-        memory = PersistentMemoryStore(mem_db, perms)
-        sandbox = SandboxActionExecutor(sb_db, perms)
+        memory = PersistentMemoryStore(mem_db, perms, database_url="")
+        sandbox = SandboxActionExecutor(sb_db, perms, database_url="")
 
         # Load initial documents (subject to actor permissions!)
         raw_docs: list[dict[str, Any]] = list(init.get("documents") or [])
@@ -243,8 +243,8 @@ def run_case(case: dict[str, Any], *, mode: str = "proposed", state_dir: Path | 
 
         # Simulate real worker restart by opening fresh SQLite handles!
         if restart_requested:
-            memory = PersistentMemoryStore(mem_db, perms)
-            sandbox = SandboxActionExecutor(sb_db, perms)
+            memory = PersistentMemoryStore(mem_db, perms, database_url="")
+            sandbox = SandboxActionExecutor(sb_db, perms, database_url="")
             tracer.log("worker_restart", step_id="restart", actor_id=actor.actor_id, status="ok", notes="Restored state strictly from SQLite.")
 
         # Tool selection with failure recovery (e.g. search_documents fails -> fallback to list_documents + read_document)

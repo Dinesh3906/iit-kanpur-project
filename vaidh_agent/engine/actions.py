@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import hashlib
 import json
-import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterator
+
+from core.db import open_db_connection, resolve_database_url
 
 from core.permissions import ActorContext, PermissionManager
 from core.tracer import ExecutionTracer, utc_now_iso
@@ -25,24 +26,25 @@ def payload_digest(payload: dict[str, Any]) -> str:
 class SandboxActionExecutor:
     """SQLite-persisted local sandbox tool store supporting restart survival and idempotency."""
 
-    def __init__(self, db_path: Path | str, permissions: PermissionManager) -> None:
+    def __init__(
+        self,
+        db_path: Path | str,
+        permissions: PermissionManager,
+        *,
+        database_url: str | None = None,
+    ) -> None:
         self.db_path = Path(db_path)
-        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self.database_url = resolve_database_url(database_url)
+        self.backend = "postgres" if self.database_url else "sqlite"
+        if not self.database_url:
+            self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self.permissions = permissions
         self._init_db()
 
     @contextmanager
-    def _connect(self) -> Iterator[sqlite3.Connection]:
-        conn = sqlite3.connect(str(self.db_path), timeout=15.0)
-        conn.row_factory = sqlite3.Row
-        try:
+    def _connect(self) -> Iterator[Any]:
+        with open_db_connection(self.db_path, self.database_url) as (_, conn):
             yield conn
-            conn.commit()
-        except Exception:
-            conn.rollback()
-            raise
-        finally:
-            conn.close()
 
     def _init_db(self) -> None:
         with self._connect() as conn:
@@ -152,10 +154,20 @@ class SandboxActionExecutor:
         with self._connect() as conn:
             conn.execute(
                 """
-                INSERT OR REPLACE INTO approvals (
+                INSERT INTO approvals (
                     approval_id, approver_id, intent_id, action_id, matter,
                     payload_json, payload_hash, source_versions_json, status, created_at
                 ) VALUES (?,?,?,?,?,?,?,?, 'active', ?)
+                ON CONFLICT(approval_id) DO UPDATE SET
+                    approver_id=excluded.approver_id,
+                    intent_id=excluded.intent_id,
+                    action_id=excluded.action_id,
+                    matter=excluded.matter,
+                    payload_json=excluded.payload_json,
+                    payload_hash=excluded.payload_hash,
+                    source_versions_json=excluded.source_versions_json,
+                    status='active',
+                    created_at=excluded.created_at
                 """,
                 (
                     approval_id,
@@ -453,8 +465,18 @@ class SandboxActionExecutor:
         with self._connect() as conn:
             conn.execute(
                 """
-                INSERT OR REPLACE INTO tasks (task_id, matter, org, visibility, title, owner, due, status, source_id, updated_at)
+                INSERT INTO tasks (task_id, matter, org, visibility, title, owner, due, status, source_id, updated_at)
                 VALUES (?,?,?,?,?,?,?, 'open', ?, ?)
+                ON CONFLICT(task_id) DO UPDATE SET
+                    matter=excluded.matter,
+                    org=excluded.org,
+                    visibility=excluded.visibility,
+                    title=excluded.title,
+                    owner=excluded.owner,
+                    due=excluded.due,
+                    status='open',
+                    source_id=excluded.source_id,
+                    updated_at=excluded.updated_at
                 """,
                 (task_id, matter, org, visibility, title, owner, due, source_id, now),
             )
@@ -488,8 +510,14 @@ class SandboxActionExecutor:
         with self._connect() as conn:
             conn.execute(
                 """
-                INSERT OR REPLACE INTO artifacts (artifact_id, matter, org, visibility, payload_json, updated_at)
+                INSERT INTO artifacts (artifact_id, matter, org, visibility, payload_json, updated_at)
                 VALUES (?,?,?,?,?,?)
+                ON CONFLICT(artifact_id) DO UPDATE SET
+                    matter=excluded.matter,
+                    org=excluded.org,
+                    visibility=excluded.visibility,
+                    payload_json=excluded.payload_json,
+                    updated_at=excluded.updated_at
                 """,
                 (artifact_id, matter, org, visibility, json.dumps(payload), utc_now_iso()),
             )
