@@ -8,7 +8,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterator
 
-from core.db import open_db_connection, resolve_database_url
+from core.db import mark_schema_initialized, open_db_connection, resolve_database_url, schema_initialized
 
 from core.permissions import ActorContext, PermissionManager
 from core.tracer import ExecutionTracer, utc_now_iso
@@ -39,11 +39,14 @@ class SandboxActionExecutor:
         if not self.database_url:
             self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self.permissions = permissions
-        self._init_db()
+        if not (self.database_url and schema_initialized(self.database_url, "actions")):
+            self._init_db()
+            if self.database_url:
+                mark_schema_initialized(self.database_url, "actions")
 
     @contextmanager
     def _connect(self) -> Iterator[Any]:
-        with open_db_connection(self.db_path, self.database_url) as (_, conn):
+        with open_db_connection(self.db_path, self.database_url if self.database_url else "") as (_, conn):
             yield conn
 
     def _init_db(self) -> None:

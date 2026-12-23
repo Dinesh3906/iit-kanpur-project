@@ -10,11 +10,29 @@ from __future__ import annotations
 import os
 import re
 import sqlite3
+import threading
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterator
 
 PLACEHOLDER_TOKENS = ("[YOUR-DATABASE-PASSWORD]", "<password>", "YOUR_PASSWORD", "REPLACE_ME")
+
+# Process-level registry so DDL CREATE TABLE IF NOT EXISTS runs once per Postgres DB, not on every rerun.
+_INITIALIZED_PG_SCHEMAS: set[tuple[str, str]] = set()
+_INIT_LOCK = threading.Lock()
+
+# Thread-local persistent psycopg connections to avoid paying a ~1.5s TLS handshake on every query.
+_THREAD_LOCAL = threading.local()
+
+
+def schema_initialized(pg_url: str, component: str) -> bool:
+    with _INIT_LOCK:
+        return (pg_url, component) in _INITIALIZED_PG_SCHEMAS
+
+
+def mark_schema_initialized(pg_url: str, component: str) -> None:
+    with _INIT_LOCK:
+        _INITIALIZED_PG_SCHEMAS.add((pg_url, component))
 
 
 def resolve_database_url(explicit_url: str | None = None) -> str | None:
@@ -83,16 +101,24 @@ def open_db_connection(
                 "Run: pip install 'psycopg[binary]>=3.2.0'"
             ) from exc
 
-        raw_conn = psycopg.connect(pg_url, row_factory=dict_row, connect_timeout=10)
+        conns: dict[str, Any] = getattr(_THREAD_LOCAL, "pg_conns", {})
+        raw_conn = conns.get(pg_url)
+        if raw_conn is None or getattr(raw_conn, "closed", True):
+            raw_conn = psycopg.connect(pg_url, row_factory=dict_row, connect_timeout=10)
+            conns[pg_url] = raw_conn
+            _THREAD_LOCAL.pg_conns = conns
+
         adapter = _PgConnectionAdapter(raw_conn)
         try:
             yield "postgres", adapter
             raw_conn.commit()
         except Exception:
-            raw_conn.rollback()
+            try:
+                raw_conn.rollback()
+            except Exception:
+                # Connection likely dropped; evict so next call reconnects cleanly.
+                conns.pop(pg_url, None)
             raise
-        finally:
-            raw_conn.close()
         return
 
     path = Path(sqlite_path)

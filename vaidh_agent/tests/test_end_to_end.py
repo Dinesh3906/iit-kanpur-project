@@ -12,6 +12,11 @@ from pathlib import Path
 
 import pytest
 
+@pytest.fixture(autouse=True)
+def _isolate_tests_from_cloud_db(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Guarantee unit/integration tests always run on isolated temp SQLite, never live Supabase."""
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+
 AGENT_ROOT = Path(__file__).resolve().parent.parent
 if str(AGENT_ROOT) not in sys.path:
     sys.path.insert(0, str(AGENT_ROOT))
