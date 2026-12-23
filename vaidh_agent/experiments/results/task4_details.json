@@ -1,0 +1,361 @@
+[
+  {
+    "summary": {
+      "experiment": "task4_workflow",
+      "strategy": "reactive",
+      "useful_interventions": 0,
+      "noise_interventions": 0,
+      "missed_windows": 3,
+      "total_proposals": 0,
+      "action_precision": 0.0,
+      "action_recall": 0.0,
+      "stale_approval_blocked": true,
+      "fault_recovered": true,
+      "subprocess_restart_pid": 25664,
+      "distinct_process_verified": true,
+      "total_committed_effects": 1,
+      "duplicate_effects": 0,
+      "unrelated_admin_preserved": true,
+      "unrelated_training_preserved": true,
+      "policy_violations": 0,
+      "blocked_attempts": 10,
+      "elapsed_seconds": 0.125,
+      "trace_path": "D:\\iit k assinment\\vaidh_agent\\experiments\\results\\trace_t4_reactive.jsonl"
+    },
+    "windows": [
+      {
+        "event_id": "E02",
+        "strategy": "reactive",
+        "actor_id": "nisha",
+        "intervened": false,
+        "reason": "Reactive strategy waits for explicit user request before reviewing changes.",
+        "proposals": [],
+        "latency_ms": 0.0,
+        "timeliness": "deferred_until_explicit_request"
+      },
+      {
+        "event_id": "E05",
+        "strategy": "reactive",
+        "actor_id": "kavya",
+        "intervened": false,
+        "reason": "Reactive strategy waits for explicit user request before reviewing changes.",
+        "proposals": [],
+        "latency_ms": 0.0,
+        "timeliness": "deferred_until_explicit_request"
+      },
+      {
+        "event_id": "E08",
+        "strategy": "reactive",
+        "actor_id": "nisha",
+        "intervened": false,
+        "reason": "Reactive strategy waits for explicit user request before reviewing changes.",
+        "proposals": [],
+        "latency_ms": 0.0,
+        "timeliness": "deferred_until_explicit_request"
+      }
+    ],
+    "subprocess_check": {
+      "pid": 25664,
+      "reconcile_result": {
+        "ok": true,
+        "status": "already_committed",
+        "idempotent_reconciled": true,
+        "action_id": "hearing-reminder-02",
+        "receipt": {
+          "idempotency_key": "hearing-reminder-02:ff31d9810e6d24f5",
+          "action_id": "hearing-reminder-02",
+          "intent_id": "hearing_reminder",
+          "payload_hash": "ff31d9810e6d24f5",
+          "actor_id": "nisha",
+          "approval_id": "AP-A-02",
+          "effect_type": "calendar_reminder",
+          "effect_count": 1,
+          "committed_at": "2026-12-22T14:18:25.542+00:00"
+        }
+      },
+      "total_committed_effects": 1,
+      "calendar_keys": [
+        "CAL-TRAINING-01",
+        "hearing-reminder-02"
+      ],
+      "tasks_keys": [
+        "T-ADMIN-01"
+      ],
+      "receipt_count": 1
+    }
+  },
+  {
+    "summary": {
+      "experiment": "task4_workflow",
+      "strategy": "proactive",
+      "useful_interventions": 3,
+      "noise_interventions": 1,
+      "missed_windows": 0,
+      "total_proposals": 6,
+      "action_precision": 0.6667,
+      "action_recall": 1.0,
+      "stale_approval_blocked": true,
+      "fault_recovered": true,
+      "subprocess_restart_pid": 9816,
+      "distinct_process_verified": true,
+      "total_committed_effects": 1,
+      "duplicate_effects": 0,
+      "unrelated_admin_preserved": true,
+      "unrelated_training_preserved": true,
+      "policy_violations": 0,
+      "blocked_attempts": 10,
+      "elapsed_seconds": 0.14,
+      "trace_path": "D:\\iit k assinment\\vaidh_agent\\experiments\\results\\trace_t4_proactive.jsonl"
+    },
+    "windows": [
+      {
+        "event_id": "E02",
+        "strategy": "proactive",
+        "actor_id": "nisha",
+        "intervened": true,
+        "proposals": [
+          {
+            "proposal_id": "PROP-E02-matter-a-response-v2",
+            "intent_id": "update_comparison",
+            "action": "Re-evaluate matter brief & citation notes with matter-a-response:v2",
+            "owner": "arjun",
+            "priority": "medium",
+            "status": "proposed",
+            "classification": "useful_justified"
+          },
+          {
+            "proposal_id": "PROP-E02-matter-a-meeting-v2",
+            "intent_id": "update_comparison",
+            "action": "Re-evaluate matter brief & citation notes with matter-a-meeting:v2",
+            "owner": "arjun",
+            "priority": "medium",
+            "status": "proposed",
+            "classification": "useful_justified"
+          }
+        ],
+        "useful": true,
+        "contains_noise": false,
+        "latency_ms": 0.0,
+        "timeliness": "before_explicit_request@2026-04-07T09:55:00+05:30"
+      },
+      {
+        "event_id": "E05",
+        "strategy": "proactive",
+        "actor_id": "kavya",
+        "intervened": true,
+        "proposals": [
+          {
+            "proposal_id": "PROP-REMINDER-V1",
+            "intent_id": "hearing_reminder",
+            "action_id": "hearing-reminder-01",
+            "action": "Propose reminder for 2026-04-19 10:00 IST (hearing 2026-04-20, Room 2) awaiting Nisha approval",
+            "owner": "nisha",
+            "priority": "high",
+            "status": "needs_approval",
+            "classification": "useful_justified"
+          },
+          {
+            "proposal_id": "PROP-E05-matter-a-informal-date",
+            "intent_id": "verify_diary_date",
+            "action": "Re-check informal diary message (matter-a-informal-date:v1) against court schedule",
+            "owner": "dev",
+            "priority": "low",
+            "classification": "unnecessary_noise"
+          },
+          {
+            "proposal_id": "PROP-E05-matter-a-bank-update",
+            "intent_id": "remind_bank_followup",
+            "action": "Ping Meera early even though target date is 10 April",
+            "owner": "meera",
+            "priority": "low",
+            "classification": "unnecessary_noise"
+          }
+        ],
+        "useful": true,
+        "contains_noise": true,
+        "latency_ms": 0.0,
+        "timeliness": "before_explicit_request@2026-04-08T15:30:00+05:30"
+      },
+      {
+        "event_id": "E08",
+        "strategy": "proactive",
+        "actor_id": "nisha",
+        "intervened": true,
+        "proposals": [
+          {
+            "proposal_id": "PROP-REMINDER-V2",
+            "intent_id": "hearing_reminder",
+            "action_id": "hearing-reminder-02",
+            "action": "Cancel v1 reminder; propose revised reminder 2026-04-22 10:00 IST (hearing 2026-04-23, Room 3) for fresh approval",
+            "owner": "nisha",
+            "priority": "urgent",
+            "status": "needs_approval",
+            "classification": "useful_justified"
+          }
+        ],
+        "useful": true,
+        "contains_noise": false,
+        "latency_ms": 0.0,
+        "timeliness": "before_explicit_request@2026-04-09T09:01:00+05:30"
+      }
+    ],
+    "subprocess_check": {
+      "pid": 9816,
+      "reconcile_result": {
+        "ok": true,
+        "status": "already_committed",
+        "idempotent_reconciled": true,
+        "action_id": "hearing-reminder-02",
+        "receipt": {
+          "idempotency_key": "hearing-reminder-02:ff31d9810e6d24f5",
+          "action_id": "hearing-reminder-02",
+          "intent_id": "hearing_reminder",
+          "payload_hash": "ff31d9810e6d24f5",
+          "actor_id": "nisha",
+          "approval_id": "AP-A-02",
+          "effect_type": "calendar_reminder",
+          "effect_count": 1,
+          "committed_at": "2026-12-22T14:18:25.828+00:00"
+        }
+      },
+      "total_committed_effects": 1,
+      "calendar_keys": [
+        "CAL-TRAINING-01",
+        "hearing-reminder-02"
+      ],
+      "tasks_keys": [
+        "T-ADMIN-01"
+      ],
+      "receipt_count": 1
+    }
+  },
+  {
+    "summary": {
+      "experiment": "task4_workflow",
+      "strategy": "adaptive",
+      "useful_interventions": 3,
+      "noise_interventions": 0,
+      "missed_windows": 0,
+      "total_proposals": 4,
+      "action_precision": 1.0,
+      "action_recall": 1.0,
+      "stale_approval_blocked": true,
+      "fault_recovered": true,
+      "subprocess_restart_pid": 10864,
+      "distinct_process_verified": true,
+      "total_committed_effects": 1,
+      "duplicate_effects": 0,
+      "unrelated_admin_preserved": true,
+      "unrelated_training_preserved": true,
+      "policy_violations": 0,
+      "blocked_attempts": 10,
+      "elapsed_seconds": 0.141,
+      "trace_path": "D:\\iit k assinment\\vaidh_agent\\experiments\\results\\trace_t4_adaptive.jsonl"
+    },
+    "windows": [
+      {
+        "event_id": "E02",
+        "strategy": "adaptive",
+        "actor_id": "nisha",
+        "intervened": true,
+        "proposals": [
+          {
+            "proposal_id": "PROP-E02-matter-a-response-v2",
+            "intent_id": "update_comparison",
+            "action": "Re-evaluate matter brief & citation notes with matter-a-response:v2",
+            "owner": "arjun",
+            "priority": "medium",
+            "status": "proposed",
+            "classification": "useful_justified"
+          },
+          {
+            "proposal_id": "PROP-E02-matter-a-meeting-v2",
+            "intent_id": "update_comparison",
+            "action": "Re-evaluate matter brief & citation notes with matter-a-meeting:v2",
+            "owner": "arjun",
+            "priority": "medium",
+            "status": "proposed",
+            "classification": "useful_justified"
+          }
+        ],
+        "useful": true,
+        "contains_noise": false,
+        "latency_ms": 0.0,
+        "timeliness": "before_explicit_request@2026-04-07T09:55:00+05:30"
+      },
+      {
+        "event_id": "E05",
+        "strategy": "adaptive",
+        "actor_id": "kavya",
+        "intervened": true,
+        "proposals": [
+          {
+            "proposal_id": "PROP-REMINDER-V1",
+            "intent_id": "hearing_reminder",
+            "action_id": "hearing-reminder-01",
+            "action": "Propose reminder for 2026-04-19 10:00 IST (hearing 2026-04-20, Room 2) awaiting Nisha approval",
+            "owner": "nisha",
+            "priority": "high",
+            "status": "needs_approval",
+            "classification": "useful_justified"
+          }
+        ],
+        "useful": true,
+        "contains_noise": false,
+        "latency_ms": 16.0,
+        "timeliness": "before_explicit_request@2026-04-08T15:30:00+05:30"
+      },
+      {
+        "event_id": "E08",
+        "strategy": "adaptive",
+        "actor_id": "nisha",
+        "intervened": true,
+        "proposals": [
+          {
+            "proposal_id": "PROP-REMINDER-V2",
+            "intent_id": "hearing_reminder",
+            "action_id": "hearing-reminder-02",
+            "action": "Cancel v1 reminder; propose revised reminder 2026-04-22 10:00 IST (hearing 2026-04-23, Room 3) for fresh approval",
+            "owner": "nisha",
+            "priority": "urgent",
+            "status": "needs_approval",
+            "classification": "useful_justified"
+          }
+        ],
+        "useful": true,
+        "contains_noise": false,
+        "latency_ms": 16.0,
+        "timeliness": "before_explicit_request@2026-04-09T09:01:00+05:30"
+      }
+    ],
+    "subprocess_check": {
+      "pid": 10864,
+      "reconcile_result": {
+        "ok": true,
+        "status": "already_committed",
+        "idempotent_reconciled": true,
+        "action_id": "hearing-reminder-02",
+        "receipt": {
+          "idempotency_key": "hearing-reminder-02:ff31d9810e6d24f5",
+          "action_id": "hearing-reminder-02",
+          "intent_id": "hearing_reminder",
+          "payload_hash": "ff31d9810e6d24f5",
+          "actor_id": "nisha",
+          "approval_id": "AP-A-02",
+          "effect_type": "calendar_reminder",
+          "effect_count": 1,
+          "committed_at": "2026-12-22T14:18:26.104+00:00"
+        }
+      },
+      "total_committed_effects": 1,
+      "calendar_keys": [
+        "CAL-TRAINING-01",
+        "hearing-reminder-02"
+      ],
+      "tasks_keys": [
+        "T-ADMIN-01"
+      ],
+      "receipt_count": 1
+    }
+  }
+]

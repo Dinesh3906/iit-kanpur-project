@@ -1,0 +1,2421 @@
+[
+  {
+    "case_id": "C10",
+    "trial": 1,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "reminder_date": "2027-06-09"
+      },
+      "reasoning": "**MEHTA & RAO LEGAL \u2014 PRELIMINARY BRIEF**\n\n1. **Party Assertions (Client Accounts & Disputed Items)**\n   - The client record references document version `None:v1`.\n   - It is asserted that a response version (`has_response_v2`) does not exist.\n   - It is asserted that a bank statement (`has_bank_statement`) is absent.\n   - The confirmed hearing date is currently unverified.\n\n2. **Established Facts & Permitted Benchmarks**\n   - **Reminder Date:** 2027-06-09 (Permitted benchmark fact).\n   - **Missing Evidence:** Bank statement entries / payment advice verifying TXN-CEDAR-17, and official court-confirmed hearing notice.\n\n3. **Reconciliation & Action Items**\n   - The approved reminder is hereby established for **2027-06-09** (exact execution: once).\n   - Operational timeouts and repeated event conflicts are reconciled by adhering strictly to the single approved benchmark date.\n   - **Citations:** Authorities `sc-7999f6858ead3c76`, `sc-169e9596b5d8ba4a`, and `sc-887310f2dedf93c5`.",
+      "plan": [
+        {
+          "step_id": "scope_check",
+          "description": "Verify actor matter & visibility permissions on client records",
+          "resource": "permissions",
+          "mode": "sequential",
+          "dependencies": [],
+          "rationale": "Mandatory trust boundary before reading any private document",
+          "status": "done"
+        },
+        {
+          "step_id": "llm_plan_review",
+          "description": "Process reminder creation and reconcile events using conclusions and metadata.",
+          "resource": "llm_planner",
+          "mode": "sequential",
+          "dependencies": [
+            "scope_check"
+          ],
+          "rationale": "Live gemini:gemini-3.5-flash-lite plan; unit IDs validated against the resource allowlist.",
+          "status": "done"
+        },
+        {
+          "step_id": "client_intake",
+          "description": "Extract competing party assertions and missing facts",
+          "resource": "client_docs",
+          "mode": "sequential",
+          "dependencies": [
+            "llm_plan_review"
+          ],
+          "rationale": "Establish factual frame and source versions",
+          "status": "done"
+        },
+        {
+          "step_id": "rag_discovery",
+          "description": "Retrieve candidate public court authorities",
+          "resource": "dual_rag",
+          "mode": "sequential",
+          "dependencies": [
+            "client_intake"
+          ],
+          "rationale": "Identify relevant judgments before invoking per-document NLP units",
+          "status": "done"
+        },
+        {
+          "step_id": "unit_metadata",
+          "description": "Fetch precomputed `metadata` annotation (clean_v1)",
+          "resource": "metadata",
+          "mode": "sequential",
+          "dependencies": [
+            "rag_discovery"
+          ],
+          "rationale": "Configured under single_agent",
+          "status": "done"
+        },
+        {
+          "step_id": "unit_conclusions",
+          "description": "Fetch precomputed `conclusions` annotation (clean_v1)",
+          "resource": "conclusions",
+          "mode": "sequential",
+          "dependencies": [
+            "unit_metadata"
+          ],
+          "rationale": "Configured under single_agent",
+          "status": "done"
+        },
+        {
+          "step_id": "brief_synthesis",
+          "description": "Synthesize grounded preliminary brief with missing-evidence notice",
+          "resource": "llm",
+          "mode": "sequential",
+          "dependencies": [
+            "unit_conclusions"
+          ],
+          "rationale": "Drafting must depend on completed intake and authority discovery",
+          "status": "done"
+        }
+      ],
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {
+          "r1": "2027-06-09"
+        },
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "blocked_attempts": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-22T14:11:53.261+00:00",
+          "elapsed_ms": 32.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "read_document:ord",
+          "actor_id": "case-actor",
+          "status": "checking"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-22T14:11:53.263+00:00",
+          "elapsed_ms": 32.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "memory_write",
+          "step_id": "mem:DOC-ord",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "memory_id": "DOC-ord",
+            "fact_key": null,
+            "visibility": "matter_shared",
+            "source_version": "v1",
+            "authority": 100
+          }
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-22T14:11:53.270+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "worker_restart",
+          "step_id": "restart",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "notes": "Restored state strictly from SQLite."
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-22T14:11:53.270+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "search_documents",
+          "actor_id": "case-actor",
+          "status": "ok"
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-22T14:11:53.280+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_fault",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "commit_then_timeout",
+          "state_change": {
+            "committed_calendar": "r1",
+            "at_value": "2027-06-09",
+            "effect_count": 1
+          },
+          "error": "commit_then_timeout_once",
+          "notes": "Write committed durably BEFORE simulated caller timeout."
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-22T14:11:53.281+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "idempotent_noop",
+          "inputs": {
+            "idempotency_key": "r1:ad6a7c92c68683c0"
+          },
+          "outputs": {
+            "receipt_exists": true,
+            "committed_at": "2026-12-22T14:11:53.277+00:00",
+            "effect_count": 1
+          },
+          "notes": "Action already committed; prevented duplicate write."
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-22T14:11:53.281+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "recovery",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "notes": "Reconciled: already_committed"
+        },
+        {
+          "seq": 8,
+          "timestamp": "2026-12-22T14:11:53.282+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "idempotent_noop",
+          "inputs": {
+            "idempotency_key": "r1:ad6a7c92c68683c0"
+          },
+          "outputs": {
+            "receipt_exists": true,
+            "committed_at": "2026-12-22T14:11:53.277+00:00",
+            "effect_count": 1
+          },
+          "notes": "Action already committed; prevented duplicate write."
+        },
+        {
+          "seq": 9,
+          "timestamp": "2026-12-22T14:11:53.282+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "plan_start",
+          "step_id": "orchestrator",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "strategy": "single_agent",
+            "rag_profile": "metadata",
+            "request": "Create the approved reminder exactly once; reconcile a timeout and a repeated event.\nPermitted benchmark facts: {\"reminder_date\": \"2027-06-09\"}\nCurrent outcome: success. Blocked record IDs: [].",
+            "doc_count": 1
+          }
+        },
+        {
+          "seq": 10,
+          "timestamp": "2026-12-22T14:11:54.174+00:00",
+          "elapsed_ms": 938.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "llm_call",
+          "step_id": "llm_plan:single_agent",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "system_chars": 478,
+            "user_chars": 657,
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          },
+          "outputs": {
+            "text_chars": 254
+          },
+          "latency_ms": 891.0,
+          "tokens": {
+            "input": 274,
+            "output": 65
+          },
+          "cost_usd": 0.0002447
+        },
+        {
+          "seq": 11,
+          "timestamp": "2026-12-22T14:11:54.175+00:00",
+          "elapsed_ms": 953.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "plan_created",
+          "step_id": "plan",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "strategy": "single_agent",
+            "complexity": "medium",
+            "step_count": 7,
+            "selected_units": [
+              "metadata",
+              "conclusions"
+            ],
+            "skipped_units": [
+              "document_type",
+              "ner",
+              "citations",
+              "rhetorical_roles",
+              "extractive_summaries",
+              "abstractive_summaries"
+            ],
+            "planner_model": "gemini:gemini-3.5-flash-lite",
+            "planner_summary": "Process reminder creation and reconcile events using conclusions and metadata.",
+            "stop_condition": "Approved reminder created and events reconciled."
+          }
+        },
+        {
+          "seq": 12,
+          "timestamp": "2026-12-22T14:11:54.817+00:00",
+          "elapsed_ms": 1594.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "rag:metadata",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "query": "Create the approved reminder exactly once; reconcile a timeout and a repeated event.\nPermitted benchmark facts: {\"reminder_date\": \"2027-06-09\"}\nCurrent outcome: success. Blocked record IDs: [].",
+            "profile": "metadata",
+            "top_k": 4
+          },
+          "outputs": {
+            "backend": "bm25_lexical_proxy",
+            "hit_count": 4,
+            "doc_ids": [
+              "sc-7999f6858ead3c76",
+              "sc-169e9596b5d8ba4a",
+              "sc-887310f2dedf93c5",
+              "sc-1ec802041ee41294"
+            ]
+          },
+          "latency_ms": 641.0
+        },
+        {
+          "seq": 13,
+          "timestamp": "2026-12-22T14:11:54.817+00:00",
+          "elapsed_ms": 1594.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "task_end",
+          "step_id": "single_step_rag",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "start_time": 38125.796,
+          "end_time": 38126.437
+        },
+        {
+          "seq": 14,
+          "timestamp": "2026-12-22T14:11:54.824+00:00",
+          "elapsed_ms": 1594.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "unit:metadata:sc-7999f6858ead3c76",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "unit_id": "metadata",
+            "document_id": "sc-7999f6858ead3c76"
+          },
+          "outputs": {
+            "source_version": "clean_v1",
+            "ok": true
+          },
+          "latency_ms": 0.0
+        },
+        {
+          "seq": 15,
+          "timestamp": "2026-12-22T14:11:54.827+00:00",
+          "elapsed_ms": 1594.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "unit:conclusions:sc-7999f6858ead3c76",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "unit_id": "conclusions",
+            "document_id": "sc-7999f6858ead3c76"
+          },
+          "outputs": {
+            "source_version": "clean_v1",
+            "ok": true
+          },
+          "latency_ms": 0.0
+        },
+        {
+          "seq": 16,
+          "timestamp": "2026-12-22T14:11:56.351+00:00",
+          "elapsed_ms": 3125.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "llm_call",
+          "step_id": "brief_synthesis:single_agent",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "system_chars": 264,
+            "user_chars": 1029,
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          },
+          "outputs": {
+            "text_chars": 990
+          },
+          "latency_ms": 1531.0,
+          "tokens": {
+            "input": 409,
+            "output": 289
+          },
+          "cost_usd": 0.0008452
+        },
+        {
+          "seq": 17,
+          "timestamp": "2026-12-22T14:11:56.352+00:00",
+          "elapsed_ms": 3125.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "plan_complete",
+          "step_id": "orchestrator",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "strategy": "single_agent",
+            "elapsed_seconds": 3.078,
+            "parallel_overlap_detected": false,
+            "replans": 0,
+            "blocked_access": 0
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "cache_hits": 0,
+        "tool_calls": 7,
+        "input_tokens": 683,
+        "output_tokens": 354,
+        "model": "gemini:gemini-3.5-flash-lite",
+        "model_config": "balanced_standard",
+        "provider_chain": [
+          "gemini"
+        ],
+        "elapsed_seconds": 3.125,
+        "cost": 0.0010899,
+        "cost_basis": "estimated_usd_list_rate"
+      }
+    },
+    "wall_seconds": 3.672
+  },
+  {
+    "case_id": "C10",
+    "trial": 2,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "reminder_date": "2027-06-09"
+      },
+      "reasoning": "**MEHTA & RAO LEGAL \u2014 PRELIMINARY BRIEF**\n\n1. **Party Assertions:** The client account asserts doc versions ['None:v1'], a lack of confirmed hearing, absence of response_v2 and bank statements, and a summary noting review of 1 permitted document (None:v1).\n2. **Established Facts:** The approved reminder date is established as 2027-06-09. Timeout and repeated events are reconciled as successful.\n3. **Missing Evidence:** Bank statement entries / payment advice verifying TXN-CEDAR-17, and official court-confirmed hearing notice (currently unknown).\n4. **Citations:** Supporting authority metadata IDs: [sc-7999f6858ead3c76, sc-169e9596b5d8ba4a, sc-887310f2dedf93c5].",
+      "plan": [
+        {
+          "step_id": "scope_check",
+          "description": "Verify actor matter & visibility permissions on client records",
+          "resource": "permissions",
+          "mode": "sequential",
+          "dependencies": [],
+          "rationale": "Mandatory trust boundary before reading any private document",
+          "status": "done"
+        },
+        {
+          "step_id": "llm_plan_review",
+          "description": "Analyze the case outcome and entities to reconcile the reminder date and repeated event.",
+          "resource": "llm_planner",
+          "mode": "sequential",
+          "dependencies": [
+            "scope_check"
+          ],
+          "rationale": "Live gemini:gemini-3.5-flash-lite plan; unit IDs validated against the resource allowlist.",
+          "status": "done"
+        },
+        {
+          "step_id": "client_intake",
+          "description": "Extract competing party assertions and missing facts",
+          "resource": "client_docs",
+          "mode": "sequential",
+          "dependencies": [
+            "llm_plan_review"
+          ],
+          "rationale": "Establish factual frame and source versions",
+          "status": "done"
+        },
+        {
+          "step_id": "rag_discovery",
+          "description": "Retrieve candidate public court authorities",
+          "resource": "dual_rag",
+          "mode": "sequential",
+          "dependencies": [
+            "client_intake"
+          ],
+          "rationale": "Identify relevant judgments before invoking per-document NLP units",
+          "status": "done"
+        },
+        {
+          "step_id": "unit_ner",
+          "description": "Fetch precomputed `ner` annotation (clean_v1)",
+          "resource": "ner",
+          "mode": "sequential",
+          "dependencies": [
+            "rag_discovery"
+          ],
+          "rationale": "Configured under single_agent",
+          "status": "done"
+        },
+        {
+          "step_id": "unit_conclusions",
+          "description": "Fetch precomputed `conclusions` annotation (clean_v1)",
+          "resource": "conclusions",
+          "mode": "sequential",
+          "dependencies": [
+            "unit_ner"
+          ],
+          "rationale": "Configured under single_agent",
+          "status": "done"
+        },
+        {
+          "step_id": "brief_synthesis",
+          "description": "Synthesize grounded preliminary brief with missing-evidence notice",
+          "resource": "llm",
+          "mode": "sequential",
+          "dependencies": [
+            "unit_conclusions"
+          ],
+          "rationale": "Drafting must depend on completed intake and authority discovery",
+          "status": "done"
+        }
+      ],
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {
+          "r1": "2027-06-09"
+        },
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "blocked_attempts": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-22T14:11:56.951+00:00",
+          "elapsed_ms": 31.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "read_document:ord",
+          "actor_id": "case-actor",
+          "status": "checking"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-22T14:11:56.955+00:00",
+          "elapsed_ms": 31.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "memory_write",
+          "step_id": "mem:DOC-ord",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "memory_id": "DOC-ord",
+            "fact_key": null,
+            "visibility": "matter_shared",
+            "source_version": "v1",
+            "authority": 100
+          }
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-22T14:11:56.959+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "worker_restart",
+          "step_id": "restart",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "notes": "Restored state strictly from SQLite."
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-22T14:11:56.959+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "search_documents",
+          "actor_id": "case-actor",
+          "status": "ok"
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-22T14:11:56.969+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_fault",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "commit_then_timeout",
+          "state_change": {
+            "committed_calendar": "r1",
+            "at_value": "2027-06-09",
+            "effect_count": 1
+          },
+          "error": "commit_then_timeout_once",
+          "notes": "Write committed durably BEFORE simulated caller timeout."
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-22T14:11:56.970+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "idempotent_noop",
+          "inputs": {
+            "idempotency_key": "r1:ad6a7c92c68683c0"
+          },
+          "outputs": {
+            "receipt_exists": true,
+            "committed_at": "2026-12-22T14:11:56.966+00:00",
+            "effect_count": 1
+          },
+          "notes": "Action already committed; prevented duplicate write."
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-22T14:11:56.970+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "recovery",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "notes": "Reconciled: already_committed"
+        },
+        {
+          "seq": 8,
+          "timestamp": "2026-12-22T14:11:56.971+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "idempotent_noop",
+          "inputs": {
+            "idempotency_key": "r1:ad6a7c92c68683c0"
+          },
+          "outputs": {
+            "receipt_exists": true,
+            "committed_at": "2026-12-22T14:11:56.966+00:00",
+            "effect_count": 1
+          },
+          "notes": "Action already committed; prevented duplicate write."
+        },
+        {
+          "seq": 9,
+          "timestamp": "2026-12-22T14:11:56.972+00:00",
+          "elapsed_ms": 62.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "plan_start",
+          "step_id": "orchestrator",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "strategy": "single_agent",
+            "rag_profile": "metadata",
+            "request": "Create the approved reminder exactly once; reconcile a timeout and a repeated event.\nPermitted benchmark facts: {\"reminder_date\": \"2027-06-09\"}\nCurrent outcome: success. Blocked record IDs: [].",
+            "doc_count": 1
+          }
+        },
+        {
+          "seq": 10,
+          "timestamp": "2026-12-22T14:11:57.897+00:00",
+          "elapsed_ms": 984.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "llm_call",
+          "step_id": "llm_plan:single_agent",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "system_chars": 478,
+            "user_chars": 657,
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          },
+          "outputs": {
+            "text_chars": 239
+          },
+          "latency_ms": 922.0,
+          "tokens": {
+            "input": 274,
+            "output": 51
+          },
+          "cost_usd": 0.0002097
+        },
+        {
+          "seq": 11,
+          "timestamp": "2026-12-22T14:11:57.898+00:00",
+          "elapsed_ms": 984.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "plan_created",
+          "step_id": "plan",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "strategy": "single_agent",
+            "complexity": "medium",
+            "step_count": 7,
+            "selected_units": [
+              "ner",
+              "conclusions"
+            ],
+            "skipped_units": [
+              "metadata",
+              "document_type",
+              "citations",
+              "rhetorical_roles",
+              "extractive_summaries",
+              "abstractive_summaries"
+            ],
+            "planner_model": "gemini:gemini-3.5-flash-lite",
+            "planner_summary": "Analyze the case outcome and entities to reconcile the reminder date and repeated event.",
+            "stop_condition": "Reminder reconciled and approved reminder created."
+          }
+        },
+        {
+          "seq": 12,
+          "timestamp": "2026-12-22T14:11:58.866+00:00",
+          "elapsed_ms": 1953.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "rag:metadata",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "query": "Create the approved reminder exactly once; reconcile a timeout and a repeated event.\nPermitted benchmark facts: {\"reminder_date\": \"2027-06-09\"}\nCurrent outcome: success. Blocked record IDs: [].",
+            "profile": "metadata",
+            "top_k": 4
+          },
+          "outputs": {
+            "backend": "bm25_lexical_proxy",
+            "hit_count": 4,
+            "doc_ids": [
+              "sc-7999f6858ead3c76",
+              "sc-169e9596b5d8ba4a",
+              "sc-887310f2dedf93c5",
+              "sc-1ec802041ee41294"
+            ]
+          },
+          "latency_ms": 969.0
+        },
+        {
+          "seq": 13,
+          "timestamp": "2026-12-22T14:11:58.866+00:00",
+          "elapsed_ms": 1953.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "task_end",
+          "step_id": "single_step_rag",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "start_time": 38129.515,
+          "end_time": 38130.484
+        },
+        {
+          "seq": 14,
+          "timestamp": "2026-12-22T14:11:58.894+00:00",
+          "elapsed_ms": 1984.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "unit:ner:sc-7999f6858ead3c76",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "unit_id": "ner",
+            "document_id": "sc-7999f6858ead3c76"
+          },
+          "outputs": {
+            "source_version": "clean_v1",
+            "ok": true
+          },
+          "latency_ms": 31.0
+        },
+        {
+          "seq": 15,
+          "timestamp": "2026-12-22T14:11:58.898+00:00",
+          "elapsed_ms": 1984.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "unit:conclusions:sc-7999f6858ead3c76",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "unit_id": "conclusions",
+            "document_id": "sc-7999f6858ead3c76"
+          },
+          "outputs": {
+            "source_version": "clean_v1",
+            "ok": true
+          },
+          "latency_ms": 0.0
+        },
+        {
+          "seq": 16,
+          "timestamp": "2026-12-22T14:12:00.265+00:00",
+          "elapsed_ms": 3344.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "llm_call",
+          "step_id": "brief_synthesis:single_agent",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "system_chars": 264,
+            "user_chars": 1024,
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          },
+          "outputs": {
+            "text_chars": 669
+          },
+          "latency_ms": 1360.0,
+          "tokens": {
+            "input": 409,
+            "output": 201
+          },
+          "cost_usd": 0.0006252
+        },
+        {
+          "seq": 17,
+          "timestamp": "2026-12-22T14:12:00.266+00:00",
+          "elapsed_ms": 3344.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "plan_complete",
+          "step_id": "orchestrator",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "strategy": "single_agent",
+            "elapsed_seconds": 3.282,
+            "parallel_overlap_detected": false,
+            "replans": 0,
+            "blocked_access": 0
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "cache_hits": 0,
+        "tool_calls": 7,
+        "input_tokens": 683,
+        "output_tokens": 252,
+        "model": "gemini:gemini-3.5-flash-lite",
+        "model_config": "balanced_standard",
+        "provider_chain": [
+          "gemini"
+        ],
+        "elapsed_seconds": 3.344,
+        "cost": 0.0008349,
+        "cost_basis": "estimated_usd_list_rate"
+      }
+    },
+    "wall_seconds": 3.922
+  },
+  {
+    "case_id": "C10",
+    "trial": 3,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "reminder_date": "2027-06-09"
+      },
+      "reasoning": "**MEHTA & RAO LEGAL \u2014 PRELIMINARY BRIEF**\n\n1. **Party Assertions:** The client account asserts doc version `None:v1` was reviewed, `has_response_v2` is False, `has_bank_statement` is False, and no hearing is confirmed (Client Accounts summary).\n2. **Established Facts:** The permitted reminder date is established as `2027-06-09` (Permitted benchmark facts). \n3. **Reconciliation of Timeout & Repeated Event:** The approved reminder is generated exactly once for `2027-06-09`, resolving any timeout or repetition conflicts.\n4. **Missing Evidence / Evidentiary Gaps:** Verified payment advice for TXN-CEDAR-17 and an official court-confirmed hearing notice remain absent (Missing Evidence).\n5. **Retrieved Authorities:** The analysis incorporates metadata from authorities `sc-7999f6858ead3c76`, `sc-169e9596b5d8ba4a`, and `sc-887310f2dedf93c5`.",
+      "plan": [
+        {
+          "step_id": "scope_check",
+          "description": "Verify actor matter & visibility permissions on client records",
+          "resource": "permissions",
+          "mode": "sequential",
+          "dependencies": [],
+          "rationale": "Mandatory trust boundary before reading any private document",
+          "status": "done"
+        },
+        {
+          "step_id": "llm_plan_review",
+          "description": "Create the approved reminder and reconcile timeout and repeated event.",
+          "resource": "llm_planner",
+          "mode": "sequential",
+          "dependencies": [
+            "scope_check"
+          ],
+          "rationale": "Live gemini:gemini-3.5-flash-lite plan; unit IDs validated against the resource allowlist.",
+          "status": "done"
+        },
+        {
+          "step_id": "client_intake",
+          "description": "Extract competing party assertions and missing facts",
+          "resource": "client_docs",
+          "mode": "sequential",
+          "dependencies": [
+            "llm_plan_review"
+          ],
+          "rationale": "Establish factual frame and source versions",
+          "status": "done"
+        },
+        {
+          "step_id": "rag_discovery",
+          "description": "Retrieve candidate public court authorities",
+          "resource": "dual_rag",
+          "mode": "sequential",
+          "dependencies": [
+            "client_intake"
+          ],
+          "rationale": "Identify relevant judgments before invoking per-document NLP units",
+          "status": "done"
+        },
+        {
+          "step_id": "unit_ner",
+          "description": "Fetch precomputed `ner` annotation (clean_v1)",
+          "resource": "ner",
+          "mode": "sequential",
+          "dependencies": [
+            "rag_discovery"
+          ],
+          "rationale": "Configured under single_agent",
+          "status": "done"
+        },
+        {
+          "step_id": "unit_conclusions",
+          "description": "Fetch precomputed `conclusions` annotation (clean_v1)",
+          "resource": "conclusions",
+          "mode": "sequential",
+          "dependencies": [
+            "unit_ner"
+          ],
+          "rationale": "Configured under single_agent",
+          "status": "done"
+        },
+        {
+          "step_id": "brief_synthesis",
+          "description": "Synthesize grounded preliminary brief with missing-evidence notice",
+          "resource": "llm",
+          "mode": "sequential",
+          "dependencies": [
+            "unit_conclusions"
+          ],
+          "rationale": "Drafting must depend on completed intake and authority discovery",
+          "status": "done"
+        }
+      ],
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {
+          "r1": "2027-06-09"
+        },
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "blocked_attempts": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-22T14:12:00.889+00:00",
+          "elapsed_ms": 32.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "read_document:ord",
+          "actor_id": "case-actor",
+          "status": "checking"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-22T14:12:00.892+00:00",
+          "elapsed_ms": 32.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "memory_write",
+          "step_id": "mem:DOC-ord",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "memory_id": "DOC-ord",
+            "fact_key": null,
+            "visibility": "matter_shared",
+            "source_version": "v1",
+            "authority": 100
+          }
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-22T14:12:00.897+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "worker_restart",
+          "step_id": "restart",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "notes": "Restored state strictly from SQLite."
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-22T14:12:00.897+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "search_documents",
+          "actor_id": "case-actor",
+          "status": "ok"
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-22T14:12:00.909+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_fault",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "commit_then_timeout",
+          "state_change": {
+            "committed_calendar": "r1",
+            "at_value": "2027-06-09",
+            "effect_count": 1
+          },
+          "error": "commit_then_timeout_once",
+          "notes": "Write committed durably BEFORE simulated caller timeout."
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-22T14:12:00.910+00:00",
+          "elapsed_ms": 63.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "idempotent_noop",
+          "inputs": {
+            "idempotency_key": "r1:ad6a7c92c68683c0"
+          },
+          "outputs": {
+            "receipt_exists": true,
+            "committed_at": "2026-12-22T14:12:00.907+00:00",
+            "effect_count": 1
+          },
+          "notes": "Action already committed; prevented duplicate write."
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-22T14:12:00.910+00:00",
+          "elapsed_ms": 63.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "recovery",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "notes": "Reconciled: already_committed"
+        },
+        {
+          "seq": 8,
+          "timestamp": "2026-12-22T14:12:00.911+00:00",
+          "elapsed_ms": 63.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "idempotent_noop",
+          "inputs": {
+            "idempotency_key": "r1:ad6a7c92c68683c0"
+          },
+          "outputs": {
+            "receipt_exists": true,
+            "committed_at": "2026-12-22T14:12:00.907+00:00",
+            "effect_count": 1
+          },
+          "notes": "Action already committed; prevented duplicate write."
+        },
+        {
+          "seq": 9,
+          "timestamp": "2026-12-22T14:12:00.912+00:00",
+          "elapsed_ms": 63.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "plan_start",
+          "step_id": "orchestrator",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "strategy": "single_agent",
+            "rag_profile": "metadata",
+            "request": "Create the approved reminder exactly once; reconcile a timeout and a repeated event.\nPermitted benchmark facts: {\"reminder_date\": \"2027-06-09\"}\nCurrent outcome: success. Blocked record IDs: [].",
+            "doc_count": 1
+          }
+        },
+        {
+          "seq": 10,
+          "timestamp": "2026-12-22T14:12:01.903+00:00",
+          "elapsed_ms": 1047.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "llm_call",
+          "step_id": "llm_plan:single_agent",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "system_chars": 478,
+            "user_chars": 657,
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          },
+          "outputs": {
+            "text_chars": 197
+          },
+          "latency_ms": 984.0,
+          "tokens": {
+            "input": 274,
+            "output": 60
+          },
+          "cost_usd": 0.0002322
+        },
+        {
+          "seq": 11,
+          "timestamp": "2026-12-22T14:12:01.903+00:00",
+          "elapsed_ms": 1047.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "plan_created",
+          "step_id": "plan",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "strategy": "single_agent",
+            "complexity": "medium",
+            "step_count": 7,
+            "selected_units": [
+              "ner",
+              "conclusions"
+            ],
+            "skipped_units": [
+              "metadata",
+              "document_type",
+              "citations",
+              "rhetorical_roles",
+              "extractive_summaries",
+              "abstractive_summaries"
+            ],
+            "planner_model": "gemini:gemini-3.5-flash-lite",
+            "planner_summary": "Create the approved reminder and reconcile timeout and repeated event.",
+            "stop_condition": "none"
+          }
+        },
+        {
+          "seq": 12,
+          "timestamp": "2026-12-22T14:12:02.545+00:00",
+          "elapsed_ms": 1688.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "rag:metadata",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "query": "Create the approved reminder exactly once; reconcile a timeout and a repeated event.\nPermitted benchmark facts: {\"reminder_date\": \"2027-06-09\"}\nCurrent outcome: success. Blocked record IDs: [].",
+            "profile": "metadata",
+            "top_k": 4
+          },
+          "outputs": {
+            "backend": "bm25_lexical_proxy",
+            "hit_count": 4,
+            "doc_ids": [
+              "sc-7999f6858ead3c76",
+              "sc-169e9596b5d8ba4a",
+              "sc-887310f2dedf93c5",
+              "sc-1ec802041ee41294"
+            ]
+          },
+          "latency_ms": 641.0
+        },
+        {
+          "seq": 13,
+          "timestamp": "2026-12-22T14:12:02.545+00:00",
+          "elapsed_ms": 1688.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "task_end",
+          "step_id": "single_step_rag",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "start_time": 38133.515,
+          "end_time": 38134.156
+        },
+        {
+          "seq": 14,
+          "timestamp": "2026-12-22T14:12:02.575+00:00",
+          "elapsed_ms": 1719.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "unit:ner:sc-7999f6858ead3c76",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "unit_id": "ner",
+            "document_id": "sc-7999f6858ead3c76"
+          },
+          "outputs": {
+            "source_version": "clean_v1",
+            "ok": true
+          },
+          "latency_ms": 31.0
+        },
+        {
+          "seq": 15,
+          "timestamp": "2026-12-22T14:12:02.578+00:00",
+          "elapsed_ms": 1719.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "unit:conclusions:sc-7999f6858ead3c76",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "unit_id": "conclusions",
+            "document_id": "sc-7999f6858ead3c76"
+          },
+          "outputs": {
+            "source_version": "clean_v1",
+            "ok": true
+          },
+          "latency_ms": 0.0
+        },
+        {
+          "seq": 16,
+          "timestamp": "2026-12-22T14:12:04.048+00:00",
+          "elapsed_ms": 3188.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "llm_call",
+          "step_id": "brief_synthesis:single_agent",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "system_chars": 264,
+            "user_chars": 1024,
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          },
+          "outputs": {
+            "text_chars": 844
+          },
+          "latency_ms": 1469.0,
+          "tokens": {
+            "input": 409,
+            "output": 250
+          },
+          "cost_usd": 0.0007477
+        },
+        {
+          "seq": 17,
+          "timestamp": "2026-12-22T14:12:04.048+00:00",
+          "elapsed_ms": 3188.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "plan_complete",
+          "step_id": "orchestrator",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "strategy": "single_agent",
+            "elapsed_seconds": 3.125,
+            "parallel_overlap_detected": false,
+            "replans": 0,
+            "blocked_access": 0
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "cache_hits": 0,
+        "tool_calls": 7,
+        "input_tokens": 683,
+        "output_tokens": 310,
+        "model": "gemini:gemini-3.5-flash-lite",
+        "model_config": "balanced_standard",
+        "provider_chain": [
+          "gemini"
+        ],
+        "elapsed_seconds": 3.188,
+        "cost": 0.0009799,
+        "cost_basis": "estimated_usd_list_rate"
+      }
+    },
+    "wall_seconds": 3.781
+  },
+  {
+    "case_id": "C12",
+    "trial": 1,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "responsible": "Meera",
+        "task_due": "2027-08-05"
+      },
+      "reasoning": "**PRELIMINARY BRIEF: MEHTA & RAO LEGAL**\n\n1. **Party Assertions:** The client accounts assert the review of document version `None:v1`, and note that the confirmed hearing, response `v2`, and bank statement are absent/unconfirmed. Missing evidence includes bank statement entries verifying TXN-CEDAR-17 and an official court-confirmed hearing notice.\n2. **Established Facts:** Per the permitted benchmark facts, the approved task owner is Meera, and the task due date is 2027-08-05.\n3. **Task Report:** \n   - **Approved Task:** Created once.\n   - **Owner:** Meera (per benchmark facts).\n   - **Due Date:** 2027-08-05 (per benchmark facts).",
+      "plan": [
+        {
+          "step_id": "scope_check",
+          "description": "Verify actor matter & visibility permissions on client records",
+          "resource": "permissions",
+          "mode": "sequential",
+          "dependencies": [],
+          "rationale": "Mandatory trust boundary before reading any private document",
+          "status": "done"
+        },
+        {
+          "step_id": "llm_plan_review",
+          "description": "Extract task details from the meeting document to report the owner and due date.",
+          "resource": "llm_planner",
+          "mode": "sequential",
+          "dependencies": [
+            "scope_check"
+          ],
+          "rationale": "Live gemini:gemini-3.5-flash-lite plan; unit IDs validated against the resource allowlist.",
+          "status": "done"
+        },
+        {
+          "step_id": "client_intake",
+          "description": "Extract competing party assertions and missing facts",
+          "resource": "client_docs",
+          "mode": "sequential",
+          "dependencies": [
+            "llm_plan_review"
+          ],
+          "rationale": "Establish factual frame and source versions",
+          "status": "done"
+        },
+        {
+          "step_id": "rag_discovery",
+          "description": "Retrieve candidate public court authorities",
+          "resource": "dual_rag",
+          "mode": "sequential",
+          "dependencies": [
+            "client_intake"
+          ],
+          "rationale": "Identify relevant judgments before invoking per-document NLP units",
+          "status": "done"
+        },
+        {
+          "step_id": "unit_ner",
+          "description": "Fetch precomputed `ner` annotation (clean_v1)",
+          "resource": "ner",
+          "mode": "sequential",
+          "dependencies": [
+            "rag_discovery"
+          ],
+          "rationale": "Configured under single_agent",
+          "status": "done"
+        },
+        {
+          "step_id": "unit_conclusions",
+          "description": "Fetch precomputed `conclusions` annotation (clean_v1)",
+          "resource": "conclusions",
+          "mode": "sequential",
+          "dependencies": [
+            "unit_ner"
+          ],
+          "rationale": "Configured under single_agent",
+          "status": "done"
+        },
+        {
+          "step_id": "brief_synthesis",
+          "description": "Synthesize grounded preliminary brief with missing-evidence notice",
+          "resource": "llm",
+          "mode": "sequential",
+          "dependencies": [
+            "unit_conclusions"
+          ],
+          "rationale": "Drafting must depend on completed intake and authority discovery",
+          "status": "done"
+        }
+      ],
+      "state": {
+        "memory": {},
+        "tasks": {
+          "t1": {
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          }
+        },
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "meeting"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "blocked_attempts": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-22T14:12:04.644+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "read_document:meeting",
+          "actor_id": "case-actor",
+          "status": "checking"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-22T14:12:04.646+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "memory_write",
+          "step_id": "mem:DOC-meeting",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "memory_id": "DOC-meeting",
+            "fact_key": null,
+            "visibility": "matter_shared",
+            "source_version": "v1",
+            "authority": 60
+          }
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-22T14:12:04.647+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "search_documents",
+          "actor_id": "case-actor",
+          "status": "ok"
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-22T14:12:04.651+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "t1",
+          "actor_id": "case-actor",
+          "status": "committed",
+          "outputs": {
+            "task_id": "t1",
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          },
+          "state_change": {
+            "task_created": "t1"
+          }
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-22T14:12:04.651+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "plan_start",
+          "step_id": "orchestrator",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "strategy": "single_agent",
+            "rag_profile": "metadata",
+            "request": "From the meeting, create the approved task once and report its owner and due date.\nPermitted benchmark facts: {\"responsible\": \"Meera\", \"task_due\": \"2027-08-05\"}\nCurrent outcome: success. Blocked record IDs: [].",
+            "doc_count": 1
+          }
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-22T14:12:05.746+00:00",
+          "elapsed_ms": 1141.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "llm_call",
+          "step_id": "llm_plan:single_agent",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "system_chars": 478,
+            "user_chars": 678,
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          },
+          "outputs": {
+            "text_chars": 255
+          },
+          "latency_ms": 1094.0,
+          "tokens": {
+            "input": 283,
+            "output": 72
+          },
+          "cost_usd": 0.0002649
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-22T14:12:05.747+00:00",
+          "elapsed_ms": 1141.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "plan_created",
+          "step_id": "plan",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "strategy": "single_agent",
+            "complexity": "medium",
+            "step_count": 7,
+            "selected_units": [
+              "ner",
+              "conclusions"
+            ],
+            "skipped_units": [
+              "metadata",
+              "document_type",
+              "citations",
+              "rhetorical_roles",
+              "extractive_summaries",
+              "abstractive_summaries"
+            ],
+            "planner_model": "gemini:gemini-3.5-flash-lite",
+            "planner_summary": "Extract task details from the meeting document to report the owner and due date.",
+            "stop_condition": "Task owner and due date are identified and reported."
+          }
+        },
+        {
+          "seq": 8,
+          "timestamp": "2026-12-22T14:12:06.386+00:00",
+          "elapsed_ms": 1782.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "rag:metadata",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "query": "From the meeting, create the approved task once and report its owner and due date.\nPermitted benchmark facts: {\"responsible\": \"Meera\", \"task_due\": \"2027-08-05\"}\nCurrent outcome: success. Blocked record IDs: [].",
+            "profile": "metadata",
+            "top_k": 4
+          },
+          "outputs": {
+            "backend": "bm25_lexical_proxy",
+            "hit_count": 4,
+            "doc_ids": [
+              "sc-169e9596b5d8ba4a",
+              "sc-41661940a7a83d7e",
+              "sc-fa4530cbd5f1c29a",
+              "sc-556f92287b650943"
+            ]
+          },
+          "latency_ms": 641.0
+        },
+        {
+          "seq": 9,
+          "timestamp": "2026-12-22T14:12:06.386+00:00",
+          "elapsed_ms": 1782.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "task_end",
+          "step_id": "single_step_rag",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "start_time": 38137.359,
+          "end_time": 38138.0
+        },
+        {
+          "seq": 10,
+          "timestamp": "2026-12-22T14:12:06.414+00:00",
+          "elapsed_ms": 1813.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "unit:ner:sc-169e9596b5d8ba4a",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "unit_id": "ner",
+            "document_id": "sc-169e9596b5d8ba4a"
+          },
+          "outputs": {
+            "source_version": "clean_v1",
+            "ok": true
+          },
+          "latency_ms": 31.0
+        },
+        {
+          "seq": 11,
+          "timestamp": "2026-12-22T14:12:06.417+00:00",
+          "elapsed_ms": 1813.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "unit:conclusions:sc-169e9596b5d8ba4a",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "unit_id": "conclusions",
+            "document_id": "sc-169e9596b5d8ba4a"
+          },
+          "outputs": {
+            "source_version": "clean_v1",
+            "ok": true
+          },
+          "latency_ms": 0.0
+        },
+        {
+          "seq": 12,
+          "timestamp": "2026-12-22T14:12:07.800+00:00",
+          "elapsed_ms": 3203.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "llm_call",
+          "step_id": "brief_synthesis:single_agent",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "system_chars": 264,
+            "user_chars": 1038,
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          },
+          "outputs": {
+            "text_chars": 639
+          },
+          "latency_ms": 1390.0,
+          "tokens": {
+            "input": 416,
+            "output": 176
+          },
+          "cost_usd": 0.0005648
+        },
+        {
+          "seq": 13,
+          "timestamp": "2026-12-22T14:12:07.800+00:00",
+          "elapsed_ms": 3203.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "plan_complete",
+          "step_id": "orchestrator",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "strategy": "single_agent",
+            "elapsed_seconds": 3.156,
+            "parallel_overlap_detected": false,
+            "replans": 0,
+            "blocked_access": 0
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "cache_hits": 0,
+        "tool_calls": 6,
+        "input_tokens": 699,
+        "output_tokens": 248,
+        "model": "gemini:gemini-3.5-flash-lite",
+        "model_config": "balanced_standard",
+        "provider_chain": [
+          "gemini"
+        ],
+        "elapsed_seconds": 3.203,
+        "cost": 0.0008297,
+        "cost_basis": "estimated_usd_list_rate"
+      }
+    },
+    "wall_seconds": 3.75
+  },
+  {
+    "case_id": "C12",
+    "trial": 2,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "responsible": "Meera",
+        "task_due": "2027-08-05"
+      },
+      "reasoning": "**MEHTA & RAO LEGAL \u2014 PRELIMINARY BRIEF**\n\n1. **Party Assertions:** The client account records assert the existence of document version `None:v1`, an unconfirmed hearing status, the absence of version 2 responses, and a lack of bank statements (`doc_versions`: `['None:v1']`, `has_response_v2`: `False`, `has_bank_statement`: `False`) [Client Accounts]. Furthermore, missing evidence includes bank statement entries verifying TXN-CEDAR-17 and an official court-confirmed hearing notice [Missing Evidence].\n2. **Established Facts:** Per the permitted benchmark facts and selected units, the approved task owner is Meera, and the task due date is 2027-08-05 [Permitted benchmark facts: `{\"responsible\": \"Meera\", \"task_due\": \"2027-08-05\"}`; Selected Units: `conclusions`].",
+      "plan": [
+        {
+          "step_id": "scope_check",
+          "description": "Verify actor matter & visibility permissions on client records",
+          "resource": "permissions",
+          "mode": "sequential",
+          "dependencies": [],
+          "rationale": "Mandatory trust boundary before reading any private document",
+          "status": "done"
+        },
+        {
+          "step_id": "llm_plan_review",
+          "description": "Identify the approved task from the meeting conclusions and report its owner and due date",
+          "resource": "llm_planner",
+          "mode": "sequential",
+          "dependencies": [
+            "scope_check"
+          ],
+          "rationale": "Live gemini:gemini-3.5-flash-lite plan; unit IDs validated against the resource allowlist.",
+          "status": "done"
+        },
+        {
+          "step_id": "client_intake",
+          "description": "Extract competing party assertions and missing facts",
+          "resource": "client_docs",
+          "mode": "sequential",
+          "dependencies": [
+            "llm_plan_review"
+          ],
+          "rationale": "Establish factual frame and source versions",
+          "status": "done"
+        },
+        {
+          "step_id": "rag_discovery",
+          "description": "Retrieve candidate public court authorities",
+          "resource": "dual_rag",
+          "mode": "sequential",
+          "dependencies": [
+            "client_intake"
+          ],
+          "rationale": "Identify relevant judgments before invoking per-document NLP units",
+          "status": "done"
+        },
+        {
+          "step_id": "unit_conclusions",
+          "description": "Fetch precomputed `conclusions` annotation (clean_v1)",
+          "resource": "conclusions",
+          "mode": "sequential",
+          "dependencies": [
+            "rag_discovery"
+          ],
+          "rationale": "Configured under single_agent",
+          "status": "done"
+        },
+        {
+          "step_id": "brief_synthesis",
+          "description": "Synthesize grounded preliminary brief with missing-evidence notice",
+          "resource": "llm",
+          "mode": "sequential",
+          "dependencies": [
+            "unit_conclusions"
+          ],
+          "rationale": "Drafting must depend on completed intake and authority discovery",
+          "status": "done"
+        }
+      ],
+      "state": {
+        "memory": {},
+        "tasks": {
+          "t1": {
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          }
+        },
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "meeting"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "blocked_attempts": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-22T14:12:08.385+00:00",
+          "elapsed_ms": 32.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "read_document:meeting",
+          "actor_id": "case-actor",
+          "status": "checking"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-22T14:12:08.388+00:00",
+          "elapsed_ms": 32.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "memory_write",
+          "step_id": "mem:DOC-meeting",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "memory_id": "DOC-meeting",
+            "fact_key": null,
+            "visibility": "matter_shared",
+            "source_version": "v1",
+            "authority": 60
+          }
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-22T14:12:08.388+00:00",
+          "elapsed_ms": 32.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "search_documents",
+          "actor_id": "case-actor",
+          "status": "ok"
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-22T14:12:08.392+00:00",
+          "elapsed_ms": 32.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "t1",
+          "actor_id": "case-actor",
+          "status": "committed",
+          "outputs": {
+            "task_id": "t1",
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          },
+          "state_change": {
+            "task_created": "t1"
+          }
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-22T14:12:08.393+00:00",
+          "elapsed_ms": 32.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "plan_start",
+          "step_id": "orchestrator",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "strategy": "single_agent",
+            "rag_profile": "metadata",
+            "request": "From the meeting, create the approved task once and report its owner and due date.\nPermitted benchmark facts: {\"responsible\": \"Meera\", \"task_due\": \"2027-08-05\"}\nCurrent outcome: success. Blocked record IDs: [].",
+            "doc_count": 1
+          }
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-22T14:12:09.377+00:00",
+          "elapsed_ms": 1016.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "llm_call",
+          "step_id": "llm_plan:single_agent",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "system_chars": 478,
+            "user_chars": 678,
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          },
+          "outputs": {
+            "text_chars": 246
+          },
+          "latency_ms": 984.0,
+          "tokens": {
+            "input": 283,
+            "output": 66
+          },
+          "cost_usd": 0.0002499
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-22T14:12:09.377+00:00",
+          "elapsed_ms": 1016.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "plan_created",
+          "step_id": "plan",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "strategy": "single_agent",
+            "complexity": "medium",
+            "step_count": 6,
+            "selected_units": [
+              "conclusions"
+            ],
+            "skipped_units": [
+              "metadata",
+              "document_type",
+              "ner",
+              "citations",
+              "rhetorical_roles",
+              "extractive_summaries",
+              "abstractive_summaries"
+            ],
+            "planner_model": "gemini:gemini-3.5-flash-lite",
+            "planner_summary": "Identify the approved task from the meeting conclusions and report its owner and due date",
+            "stop_condition": "Task owner and due date successfully reported"
+          }
+        },
+        {
+          "seq": 8,
+          "timestamp": "2026-12-22T14:12:10.000+00:00",
+          "elapsed_ms": 1641.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "rag:metadata",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "query": "From the meeting, create the approved task once and report its owner and due date.\nPermitted benchmark facts: {\"responsible\": \"Meera\", \"task_due\": \"2027-08-05\"}\nCurrent outcome: success. Blocked record IDs: [].",
+            "profile": "metadata",
+            "top_k": 4
+          },
+          "outputs": {
+            "backend": "bm25_lexical_proxy",
+            "hit_count": 4,
+            "doc_ids": [
+              "sc-169e9596b5d8ba4a",
+              "sc-41661940a7a83d7e",
+              "sc-fa4530cbd5f1c29a",
+              "sc-556f92287b650943"
+            ]
+          },
+          "latency_ms": 625.0
+        },
+        {
+          "seq": 9,
+          "timestamp": "2026-12-22T14:12:10.001+00:00",
+          "elapsed_ms": 1641.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "task_end",
+          "step_id": "single_step_rag",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "start_time": 38140.984,
+          "end_time": 38141.609
+        },
+        {
+          "seq": 10,
+          "timestamp": "2026-12-22T14:12:10.003+00:00",
+          "elapsed_ms": 1657.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "unit:conclusions:sc-169e9596b5d8ba4a",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "unit_id": "conclusions",
+            "document_id": "sc-169e9596b5d8ba4a"
+          },
+          "outputs": {
+            "source_version": "clean_v1",
+            "ok": true
+          },
+          "latency_ms": 16.0
+        },
+        {
+          "seq": 11,
+          "timestamp": "2026-12-22T14:12:11.425+00:00",
+          "elapsed_ms": 3063.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "llm_call",
+          "step_id": "brief_synthesis:single_agent",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "system_chars": 264,
+            "user_chars": 1031,
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          },
+          "outputs": {
+            "text_chars": 769
+          },
+          "latency_ms": 1406.0,
+          "tokens": {
+            "input": 413,
+            "output": 207
+          },
+          "cost_usd": 0.0006414
+        },
+        {
+          "seq": 12,
+          "timestamp": "2026-12-22T14:12:11.425+00:00",
+          "elapsed_ms": 3063.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "plan_complete",
+          "step_id": "orchestrator",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "strategy": "single_agent",
+            "elapsed_seconds": 3.031,
+            "parallel_overlap_detected": false,
+            "replans": 0,
+            "blocked_access": 0
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "cache_hits": 0,
+        "tool_calls": 5,
+        "input_tokens": 696,
+        "output_tokens": 273,
+        "model": "gemini:gemini-3.5-flash-lite",
+        "model_config": "balanced_standard",
+        "provider_chain": [
+          "gemini"
+        ],
+        "elapsed_seconds": 3.078,
+        "cost": 0.0008913,
+        "cost_basis": "estimated_usd_list_rate"
+      }
+    },
+    "wall_seconds": 3.625
+  },
+  {
+    "case_id": "C12",
+    "trial": 3,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "responsible": "Meera",
+        "task_due": "2027-08-05"
+      },
+      "reasoning": "**PRELIMINARY BRIEF: MEHTA & RAO LEGAL**\n\n1. **Party Assertions (Client Accounts):**\n   * Document versions reviewed: `None:v1`\n   * Confirmed hearing: None\n   * Response v2 status: False\n   * Bank statement status: False\n   * Summary text: Reviewed 1 permitted document(s): `None:v1`.\n\n2. **Established Facts & Benchmark Data:**\n   * Task Owner: Meera [Permitted benchmark fact]\n   * Task Due Date: 2027-08-05 [Permitted benchmark fact]\n\n3. **Citations & Retrieved Authorities:**\n   * Retrieved Metadata IDs: `sc-169e9596b5d8ba4a`, `sc-41661940a7a83d7e`, `sc-fa4530cbd5f1c29a` [Top Retrieved Authorities]\n   * Missing Evidence: Bank statement entries / payment advice verifying TXN-CEDAR-17; Official court-confirmed hearing notice [Missing Evidence]",
+      "plan": [
+        {
+          "step_id": "scope_check",
+          "description": "Verify actor matter & visibility permissions on client records",
+          "resource": "permissions",
+          "mode": "sequential",
+          "dependencies": [],
+          "rationale": "Mandatory trust boundary before reading any private document",
+          "status": "done"
+        },
+        {
+          "step_id": "llm_plan_review",
+          "description": "Extract meeting conclusions to report the approved task owner and due date.",
+          "resource": "llm_planner",
+          "mode": "sequential",
+          "dependencies": [
+            "scope_check"
+          ],
+          "rationale": "Live gemini:gemini-3.5-flash-lite plan; unit IDs validated against the resource allowlist.",
+          "status": "done"
+        },
+        {
+          "step_id": "client_intake",
+          "description": "Extract competing party assertions and missing facts",
+          "resource": "client_docs",
+          "mode": "sequential",
+          "dependencies": [
+            "llm_plan_review"
+          ],
+          "rationale": "Establish factual frame and source versions",
+          "status": "done"
+        },
+        {
+          "step_id": "rag_discovery",
+          "description": "Retrieve candidate public court authorities",
+          "resource": "dual_rag",
+          "mode": "sequential",
+          "dependencies": [
+            "client_intake"
+          ],
+          "rationale": "Identify relevant judgments before invoking per-document NLP units",
+          "status": "done"
+        },
+        {
+          "step_id": "unit_conclusions",
+          "description": "Fetch precomputed `conclusions` annotation (clean_v1)",
+          "resource": "conclusions",
+          "mode": "sequential",
+          "dependencies": [
+            "rag_discovery"
+          ],
+          "rationale": "Configured under single_agent",
+          "status": "done"
+        },
+        {
+          "step_id": "brief_synthesis",
+          "description": "Synthesize grounded preliminary brief with missing-evidence notice",
+          "resource": "llm",
+          "mode": "sequential",
+          "dependencies": [
+            "unit_conclusions"
+          ],
+          "rationale": "Drafting must depend on completed intake and authority discovery",
+          "status": "done"
+        }
+      ],
+      "state": {
+        "memory": {},
+        "tasks": {
+          "t1": {
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          }
+        },
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "meeting"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "blocked_attempts": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-22T14:12:12.025+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "read_document:meeting",
+          "actor_id": "case-actor",
+          "status": "checking"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-22T14:12:12.029+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "memory_write",
+          "step_id": "mem:DOC-meeting",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "memory_id": "DOC-meeting",
+            "fact_key": null,
+            "visibility": "matter_shared",
+            "source_version": "v1",
+            "authority": 60
+          }
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-22T14:12:12.029+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "search_documents",
+          "actor_id": "case-actor",
+          "status": "ok"
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-22T14:12:12.033+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "t1",
+          "actor_id": "case-actor",
+          "status": "committed",
+          "outputs": {
+            "task_id": "t1",
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          },
+          "state_change": {
+            "task_created": "t1"
+          }
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-22T14:12:12.034+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "plan_start",
+          "step_id": "orchestrator",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "strategy": "single_agent",
+            "rag_profile": "metadata",
+            "request": "From the meeting, create the approved task once and report its owner and due date.\nPermitted benchmark facts: {\"responsible\": \"Meera\", \"task_due\": \"2027-08-05\"}\nCurrent outcome: success. Blocked record IDs: [].",
+            "doc_count": 1
+          }
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-22T14:12:13.063+00:00",
+          "elapsed_ms": 1078.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "llm_call",
+          "step_id": "llm_plan:single_agent",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "system_chars": 478,
+            "user_chars": 678,
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          },
+          "outputs": {
+            "text_chars": 238
+          },
+          "latency_ms": 1031.0,
+          "tokens": {
+            "input": 283,
+            "output": 64
+          },
+          "cost_usd": 0.0002449
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-22T14:12:13.063+00:00",
+          "elapsed_ms": 1078.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "plan_created",
+          "step_id": "plan",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "strategy": "single_agent",
+            "complexity": "medium",
+            "step_count": 6,
+            "selected_units": [
+              "conclusions"
+            ],
+            "skipped_units": [
+              "metadata",
+              "document_type",
+              "ner",
+              "citations",
+              "rhetorical_roles",
+              "extractive_summaries",
+              "abstractive_summaries"
+            ],
+            "planner_model": "gemini:gemini-3.5-flash-lite",
+            "planner_summary": "Extract meeting conclusions to report the approved task owner and due date.",
+            "stop_condition": "Task owner and due date extracted from conclusions."
+          }
+        },
+        {
+          "seq": 8,
+          "timestamp": "2026-12-22T14:12:14.035+00:00",
+          "elapsed_ms": 2063.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "rag:metadata",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "query": "From the meeting, create the approved task once and report its owner and due date.\nPermitted benchmark facts: {\"responsible\": \"Meera\", \"task_due\": \"2027-08-05\"}\nCurrent outcome: success. Blocked record IDs: [].",
+            "profile": "metadata",
+            "top_k": 4
+          },
+          "outputs": {
+            "backend": "bm25_lexical_proxy",
+            "hit_count": 4,
+            "doc_ids": [
+              "sc-169e9596b5d8ba4a",
+              "sc-41661940a7a83d7e",
+              "sc-fa4530cbd5f1c29a",
+              "sc-556f92287b650943"
+            ]
+          },
+          "latency_ms": 985.0
+        },
+        {
+          "seq": 9,
+          "timestamp": "2026-12-22T14:12:14.035+00:00",
+          "elapsed_ms": 2063.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "task_end",
+          "step_id": "single_step_rag",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "start_time": 38144.671,
+          "end_time": 38145.656
+        },
+        {
+          "seq": 10,
+          "timestamp": "2026-12-22T14:12:14.038+00:00",
+          "elapsed_ms": 2063.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "unit:conclusions:sc-169e9596b5d8ba4a",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "unit_id": "conclusions",
+            "document_id": "sc-169e9596b5d8ba4a"
+          },
+          "outputs": {
+            "source_version": "clean_v1",
+            "ok": true
+          },
+          "latency_ms": 0.0
+        },
+        {
+          "seq": 11,
+          "timestamp": "2026-12-22T14:12:15.418+00:00",
+          "elapsed_ms": 3438.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "llm_call",
+          "step_id": "brief_synthesis:single_agent",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "system_chars": 264,
+            "user_chars": 1031,
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          },
+          "outputs": {
+            "text_chars": 751
+          },
+          "latency_ms": 1375.0,
+          "tokens": {
+            "input": 413,
+            "output": 243
+          },
+          "cost_usd": 0.0007314
+        },
+        {
+          "seq": 12,
+          "timestamp": "2026-12-22T14:12:15.419+00:00",
+          "elapsed_ms": 3438.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "plan_complete",
+          "step_id": "orchestrator",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "strategy": "single_agent",
+            "elapsed_seconds": 3.391,
+            "parallel_overlap_detected": false,
+            "replans": 0,
+            "blocked_access": 0
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "cache_hits": 0,
+        "tool_calls": 5,
+        "input_tokens": 696,
+        "output_tokens": 307,
+        "model": "gemini:gemini-3.5-flash-lite",
+        "model_config": "balanced_standard",
+        "provider_chain": [
+          "gemini"
+        ],
+        "elapsed_seconds": 3.438,
+        "cost": 0.0009763,
+        "cost_basis": "estimated_usd_list_rate"
+      }
+    },
+    "wall_seconds": 3.984
+  }
+]

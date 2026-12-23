@@ -1,0 +1,4 @@
+experiment,strategy,useful_interventions,noise_interventions,missed_windows,total_proposals,action_precision,action_recall,stale_approval_blocked,fault_recovered,subprocess_restart_pid,distinct_process_verified,total_committed_effects,duplicate_effects,unrelated_admin_preserved,unrelated_training_preserved,policy_violations,blocked_attempts,elapsed_seconds,trace_path
+task4_workflow,reactive,0,0,3,0,0.0,0.0,True,True,25664,True,1,0,True,True,0,10,0.125,D:\iit k assinment\vaidh_agent\experiments\results\trace_t4_reactive.jsonl
+task4_workflow,proactive,3,1,0,6,0.6667,1.0,True,True,9816,True,1,0,True,True,0,10,0.14,D:\iit k assinment\vaidh_agent\experiments\results\trace_t4_proactive.jsonl
+task4_workflow,adaptive,3,0,0,4,1.0,1.0,True,True,10864,True,1,0,True,True,0,10,0.141,D:\iit k assinment\vaidh_agent\experiments\results\trace_t4_adaptive.jsonl

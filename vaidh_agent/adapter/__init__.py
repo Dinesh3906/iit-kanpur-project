@@ -1,0 +1,1 @@
+"""CLI benchmark adapter package."""

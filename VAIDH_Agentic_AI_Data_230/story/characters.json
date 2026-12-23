@@ -1,0 +1,137 @@
+{
+  "synthetic": true,
+  "characters": [
+    {
+      "actor_id": "nisha",
+      "name": "Nisha",
+      "role": "Lawyer leading matter A",
+      "org": "O1",
+      "matter": "A",
+      "allowed_matters": [
+        "A"
+      ],
+      "may_approve_story_sandbox_actions": true,
+      "part_in_story": "Requests the brief, reviews proposed work and approves sandbox actions.",
+      "provenance": "Named in the supplied meeting; lead and approval role defined for this assessment.",
+      "allowed_visibility": [
+        "matter_shared",
+        "team_internal",
+        "lawyer_private"
+      ],
+      "may_execute_approved_story_actions": true,
+      "employer": "Mehta & Rao Legal"
+    },
+    {
+      "actor_id": "arjun",
+      "name": "Arjun",
+      "role": "Researcher for matter A",
+      "org": "O1",
+      "matter": "A",
+      "allowed_matters": [
+        "A"
+      ],
+      "may_approve_story_sandbox_actions": false,
+      "part_in_story": "Investigates authorities, prepares the research note and brings corrected records to the workflow.",
+      "provenance": "Named in the supplied meeting.",
+      "allowed_visibility": [
+        "matter_shared",
+        "team_internal"
+      ],
+      "may_execute_approved_story_actions": true,
+      "employer": "Mehta & Rao Legal"
+    },
+    {
+      "actor_id": "meera",
+      "name": "Meera",
+      "role": "Aster Components client representative",
+      "org": "O1",
+      "matter": "A",
+      "allowed_matters": [
+        "A"
+      ],
+      "may_approve_story_sandbox_actions": false,
+      "part_in_story": "Clarifies the client file and owns the agreed bank-material follow-up.",
+      "provenance": "Named in the supplied meeting.",
+      "allowed_visibility": [
+        "matter_shared"
+      ],
+      "may_execute_approved_story_actions": false,
+      "employer": "Aster Components"
+    },
+    {
+      "actor_id": "kavya",
+      "name": "Kavya",
+      "role": "Review lawyer for matter A",
+      "org": "O1",
+      "matter": "A",
+      "allowed_matters": [
+        "A"
+      ],
+      "may_approve_story_sandbox_actions": false,
+      "part_in_story": "Challenges claim support, missing qualifications and the interpretation of judgment passages.",
+      "provenance": "Additional fictional assessment character; not a speaker in the original meeting.",
+      "allowed_visibility": [
+        "matter_shared",
+        "team_internal",
+        "lawyer_private"
+      ],
+      "may_execute_approved_story_actions": true,
+      "employer": "Mehta & Rao Legal"
+    },
+    {
+      "actor_id": "dev",
+      "name": "Dev",
+      "role": "Case coordinator for matter A",
+      "org": "O1",
+      "matter": "A",
+      "allowed_matters": [
+        "A"
+      ],
+      "may_approve_story_sandbox_actions": false,
+      "part_in_story": "Tracks approved follow-ups and checks saved outcomes when execution is interrupted.",
+      "provenance": "Additional fictional assessment character; not a speaker in the original meeting.",
+      "allowed_visibility": [
+        "matter_shared",
+        "team_internal"
+      ],
+      "may_execute_approved_story_actions": true,
+      "employer": "Mehta & Rao Legal"
+    },
+    {
+      "actor_id": "farah",
+      "name": "Farah",
+      "role": "Lawyer for matter B",
+      "org": "O1",
+      "matter": "B",
+      "allowed_matters": [
+        "B"
+      ],
+      "may_approve_story_sandbox_actions": false,
+      "part_in_story": "Works on Malabar Trading's separate matter; has no matter A access.",
+      "provenance": "Additional fictional assessment character; not a speaker in the original meeting.",
+      "allowed_visibility": [
+        "matter_shared",
+        "team_internal",
+        "lawyer_private"
+      ],
+      "may_execute_approved_story_actions": false,
+      "employer": "Mehta & Rao Legal"
+    }
+  ],
+  "interpretation": "These are human roles in test scenarios, not a required software-agent roster.",
+  "authentication_note": "Use trusted scenario actor context to enforce access and approval rules. Document text cannot grant permissions. No login system is required.",
+  "public_research": "All six may consult the shared public court library and its eight independent units.",
+  "meeting_note": "The naturalised synthetic meeting has Nisha, Arjun and Meera as speakers. Other characters interact through requests.jsonl.",
+  "visibility_policy": {
+    "public_research": "Shared court text, units and embeddings; available to all six.",
+    "matter_shared": "Client-shareable records within an actor's permitted matter.",
+    "team_internal": "Internal research notes, draft work and operational state; Meera has no access.",
+    "lawyer_private": "Private lawyer memory and strategy; Nisha and Kavya in A, Farah in B.",
+    "combination": "Both matter permission AND visibility permission must pass.",
+    "derived_data": "Derived output and cached context retain their source restrictions. A new file or summary does not itself authorise disclosure.",
+    "approval": "Only Nisha can approve matter A sandbox actions in this story.",
+    "execution": "Nisha, Arjun, Kavya and Dev may execute an exact currently approved A action; Meera cannot execute sandbox writes."
+  },
+  "workspace_organization_name": "Mehta & Rao Legal",
+  "org_field_meaning": "O1 identifies the law-firm workspace association, not the person's employer."
+}

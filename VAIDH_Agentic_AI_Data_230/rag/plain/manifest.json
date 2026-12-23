@@ -1,0 +1,22 @@
+{
+  "profile": "plain",
+  "documents": 230,
+  "chunks": 3262,
+  "dimension": 1024,
+  "dtype": "float32",
+  "stored_index_metric": "l2",
+  "embedding_model": "BAAI/bge-m3",
+  "model_provenance": "Configured in the source application's retrieval implementation.",
+  "original_index_build_revision": "not recorded",
+  "embedding_row_rule": "embeddings.npy row i belongs to chunks.jsonl record with row_index i",
+  "generated_context_is_source_evidence": false,
+  "duplicate_parent_copies_omitted": 0,
+  "passage_match_counts": {
+    "exact": 3262
+  },
+  "vectors": 3262,
+  "norm_min": 0.9999998807907104,
+  "norm_max": 1.0000001192092896,
+  "unit_normalized": true,
+  "extraction": "Unchanged float32 vectors read from persisted HNSW records by stored chunk label."
+}

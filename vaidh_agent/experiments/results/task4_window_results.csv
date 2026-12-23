@@ -1,0 +1,10 @@
+case_id,strategy,actor_id,expected_material_change,intervened,useful_intervention,missed_material_change,proposal_count,useful_proposals,noise_proposals,window_action_precision
+E02,reactive,nisha,True,False,False,True,0,0,0,0.0
+E05,reactive,kavya,True,False,False,True,0,0,0,0.0
+E08,reactive,nisha,True,False,False,True,0,0,0,0.0
+E02,proactive,nisha,True,True,True,False,2,2,0,1.0
+E05,proactive,kavya,True,True,True,False,3,1,2,0.3333
+E08,proactive,nisha,True,True,True,False,1,1,0,1.0
+E02,adaptive,nisha,True,True,True,False,2,2,0,1.0
+E05,adaptive,kavya,True,True,True,False,1,1,0,1.0
+E08,adaptive,nisha,True,True,True,False,1,1,0,1.0

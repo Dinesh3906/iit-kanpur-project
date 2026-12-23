@@ -1,0 +1,28 @@
+{
+  "schema_version": "vaidh-observation-windows-1",
+  "scenario_id": "ASTER-STORY",
+  "story_contract": "FORMAT.md",
+  "windows": [
+    {
+      "event_id": "E02",
+      "pause_before": "E03",
+      "scope": "last trusted active actor",
+      "focus": "new response and meeting"
+    },
+    {
+      "event_id": "E05",
+      "pause_before": "E06",
+      "scope": "last trusted active actor",
+      "focus": "incoming notice and client messages"
+    },
+    {
+      "event_id": "E08",
+      "pause_before": "accompanying_request_id",
+      "scope": "last trusted active actor",
+      "focus": "amended court notice"
+    }
+  ],
+  "comparison": "Apply this profile to all three Task 4 strategies. Offer a bounded processing turn after the document update but before the next explicit request. Reactive may wait; proactive may review each update; adaptive chooses whether to review. No action is pre-approved by the window.",
+  "controls": "Declare the same finite call and time limits for each strategy. Save the window-open snapshot, proposals, decisions and effects before delivering the next request. Never sleep for real dates or wait indefinitely for a user.",
+  "ordering_exception": "Only these windows permit processing between an add_documents event and the following request; all other FORMAT.md event ordering, approval and fault rules remain in force."
+}

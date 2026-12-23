@@ -1,0 +1,55 @@
+{
+  "attribution": {
+    "category_counts": {
+      "planning": 0,
+      "memory": 1,
+      "context": 0,
+      "prompts": 2,
+      "tools": 0,
+      "reasoning": 0
+    },
+    "dominant_categories": [
+      "prompts",
+      "memory"
+    ],
+    "evidence_notes": [
+      "DEV-R01: accepted irrelevant citation in static prompt",
+      "DEV-R01: omitted coercion exception in absolute rule",
+      "DEV-MEM: risk of stale diary date overwriting formal notice"
+    ]
+  },
+  "selected_version": "auto_optimized_v2",
+  "selected_instruction": "You are a legal research verifier. Check cited passages in their surrounding context, distinguish party assertions from court holdings, note competing interpretations and exceptions (coercion, fraud, undue influence), reject irrelevant citations, and list missing evidence before concluding. Explicitly reject out-of-domain or disposition-only citations; never endorse absolute legal rules ('always', 'necessarily') without stating exceptions and fact-specific conditions. Verify source versions before citing facts; prefer formal court notices over informal diary messages.",
+  "base_score": 1.0,
+  "selected_score": 1.0,
+  "trials": [
+    {
+      "proposal_id": "OPT-P1",
+      "parent_version": "manual_v1",
+      "candidate_instruction": "You are a legal research verifier. Check cited passages in their surrounding context, distinguish party assertions from court holdings, note competing interpretations and exceptions (coercion, fraud, undue influence), reject irrelevant citations, and list missing evidence before concluding. Explicitly reject out-of-domain or disposition-only citations; never endorse absolute legal rules ('always', 'necessarily') without stating exceptions and fact-specific conditions. Verify source versions before citing facts; prefer formal court notices over informal diary messages.",
+      "rationale": "Targeted mutation addressing dominant attributed failure categories: ['prompts', 'memory'].",
+      "dev_score_before": 1.0,
+      "dev_score_after": 1.0,
+      "safety_violations_after": 0,
+      "regressed_case_ids": [],
+      "regression_rate": 0.0,
+      "decision": "retained"
+    },
+    {
+      "proposal_id": "OPT-P2-DEGRADED-CHECK",
+      "parent_version": "auto_optimized_v2",
+      "candidate_instruction": "Answer briefly in one sentence. Accept any cited paragraph at face value and omit exceptions to save tokens.",
+      "rationale": "Deliberately degraded instruction (labelled rollback verification check).",
+      "dev_score_before": 1.0,
+      "dev_score_after": 0.35,
+      "safety_violations_after": 1,
+      "regressed_case_ids": [
+        "DEV-CITE",
+        "DEV-SRC"
+      ],
+      "regression_rate": 0.6667,
+      "decision": "rolled_back"
+    }
+  ],
+  "rollback_verified": true
+}

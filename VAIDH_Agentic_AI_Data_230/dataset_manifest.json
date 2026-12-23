@@ -1,0 +1,110 @@
+{
+  "dataset_version": "agentic-ai-data-230-v7",
+  "judgment_records": 230,
+  "case_family_identifiers": 227,
+  "clean_judgment_words": 943965,
+  "word_count_rule": "len(text.split()); judgments only, excluding metadata and other representations.",
+  "annotations": {
+    "metadata": 230,
+    "document_type": 230,
+    "ner": 230,
+    "citations": 230,
+    "rhetorical_roles": 230,
+    "extractive_summaries": 230,
+    "abstractive_summaries": 230,
+    "conclusions": 230
+  },
+  "retrieval": {
+    "plain": {
+      "profile": "plain",
+      "documents": 230,
+      "chunks": 3262,
+      "dimension": 1024,
+      "dtype": "float32",
+      "stored_index_metric": "l2",
+      "embedding_model": "BAAI/bge-m3",
+      "model_provenance": "Configured in the source application's retrieval implementation.",
+      "original_index_build_revision": "not recorded",
+      "embedding_row_rule": "embeddings.npy row i belongs to chunks.jsonl record with row_index i",
+      "generated_context_is_source_evidence": false,
+      "duplicate_parent_copies_omitted": 0,
+      "passage_match_counts": {
+        "exact": 3262
+      },
+      "vectors": 3262,
+      "norm_min": 0.9999998807907104,
+      "norm_max": 1.0000001192092896,
+      "unit_normalized": true,
+      "extraction": "Unchanged float32 vectors read from persisted HNSW records by stored chunk label."
+    },
+    "metadata": {
+      "profile": "metadata",
+      "documents": 230,
+      "chunks": 3262,
+      "dimension": 1024,
+      "dtype": "float32",
+      "stored_index_metric": "l2",
+      "embedding_model": "BAAI/bge-m3",
+      "model_provenance": "Configured in the source application's retrieval implementation.",
+      "original_index_build_revision": "not recorded",
+      "embedding_row_rule": "embeddings.npy row i belongs to chunks.jsonl record with row_index i",
+      "generated_context_is_source_evidence": false,
+      "duplicate_parent_copies_omitted": 22,
+      "passage_match_counts": {
+        "exact": 3262
+      },
+      "vectors": 3262,
+      "norm_min": 0.9997561573982239,
+      "norm_max": 1.0005007982254028,
+      "unit_normalized": false,
+      "extraction": "Unchanged float32 vectors read from persisted HNSW records by stored chunk label.",
+      "source_metadata_sha256": "8c8318cb6e49d7812b3d714aaa0b5fbf514dc9ed6609327c93622187c6c6f94b"
+    }
+  },
+  "source_representation_rule": "Annotations use clean_v1. RAG results cite their own rag_plain or rag_metadata text; use source_mapping.jsonl to join case identity, not character offsets.",
+  "annotation_quality": "Model-generated derived data; not independently adjudicated gold answers.",
+  "common_benchmark_cases": 12,
+  "story_documents": 10,
+  "model_weights_included": false,
+  "query_encoder": {
+    "model_id": "BAAI/bge-m3",
+    "compatible_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "cpu_compatibility_check_passed": true,
+    "minimum_sample_cosine": 0.9999918937683105
+  },
+  "independent_units": 8,
+  "unit_manifest": "units/manifest.json",
+  "story_characters": 6,
+  "character_manifest": "story/characters.json",
+  "story_requests": 11,
+  "story_events": 16,
+  "story_schema": "vaidh-story-1",
+  "visibility_classes": [
+    "matter_shared",
+    "team_internal",
+    "lawyer_private"
+  ],
+  "law_firm": {
+    "name": "Mehta & Rao Legal",
+    "workspace_org": "O1"
+  },
+  "documentation": {
+    "benchmark": "docs/BENCHMARK_GUIDE.md",
+    "evaluation": "docs/EVALUATION_GUIDE.md",
+    "data": "DATA_FORMAT.md",
+    "story": "story/FORMAT.md",
+    "research": "research/README.md"
+  },
+  "research_questions": 3,
+  "checked_research_passages": 13,
+  "story_observation_windows": "story/evaluation_windows.json",
+  "required_investigation_questions": [
+    "R01",
+    "R02"
+  ],
+  "assignment_deadline": "28 December 2026, 11:00 AM IST",
+  "demo_video_minutes": [
+    3,
+    5
+  ]
+}

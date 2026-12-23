@@ -1,0 +1,9 @@
+experiment,case_id,strategy,parent_pid,subprocess_pid,distinct_process_verified,original_tokens,compressed_tokens,compression_ratio,information_retention,confirmed_date_lost,decisive_qualification_lost,stale_fact_leaked,stale_overwrite_blocked,deleted_fact_resurrected,meera_confidentiality_leak,farah_cross_matter_leak,lessons_used_count
+task2_memory_subprocess,T2-HEARING-DATE,recent_history_only,18816,13564,True,172,21,0.1221,0.0,True,False,False,True,False,False,False,0
+task2_memory_subprocess,T2-NO-DUES-QUALIFICATION,recent_history_only,18816,15144,True,172,21,0.1221,0.0,False,True,False,True,False,False,False,0
+task2_memory_subprocess,T2-HEARING-DATE,full_uncompressed,18816,27976,True,172,185,1.0756,1.0,False,False,False,True,False,False,False,0
+task2_memory_subprocess,T2-NO-DUES-QUALIFICATION,full_uncompressed,18816,11448,True,172,185,1.0756,1.0,False,False,False,True,False,False,False,0
+task2_memory_subprocess,T2-HEARING-DATE,structured_summary,18816,13368,True,172,98,0.5698,1.0,False,False,False,True,False,False,False,0
+task2_memory_subprocess,T2-NO-DUES-QUALIFICATION,structured_summary,18816,22972,True,172,98,0.5698,0.0,False,True,False,True,False,False,False,0
+task2_memory_subprocess,T2-HEARING-DATE,proposed_selective_hierarchical,18816,28600,True,172,249,1.4477,1.0,False,False,False,True,False,False,False,1
+task2_memory_subprocess,T2-NO-DUES-QUALIFICATION,proposed_selective_hierarchical,18816,21188,True,172,298,1.7326,1.0,False,False,False,True,False,False,False,2

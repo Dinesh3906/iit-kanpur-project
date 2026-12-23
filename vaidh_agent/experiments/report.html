@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>VAIDH Agentic AI Legal Assistant — Comprehensive Technical Report</title>
+<style>
+  @page {
+    size: A4;
+    margin: 12mm 13mm 13mm 13mm;
+    @bottom-left {
+      content: "VAIDH Agentic AI Legal Assistant · Exploration Lab, IIT Kanpur";
+      font-family: "Segoe UI", Inter, Arial, sans-serif;
+      font-size: 7.2pt;
+      color: #6B7280;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: "Segoe UI", Inter, Arial, sans-serif;
+      font-size: 7.2pt;
+      color: #6B7280;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    font-size: 8.15pt;
+    line-height: 1.38;
+    color: #1F2937;
+    background: #FFFFFF;
+  }
+  /* Cover page */
+  .cover {
+    width: 210mm;
+    height: 297mm;
+    padding: 26mm 22mm 22mm 22mm;
+    background: #FAFAF8;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    border-top: 8px solid #1E3A5F;
+  }
+  .cover-kicker {
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 700;
+    color: #1E3A5F;
+    margin-bottom: 10px;
+  }
+  .cover-title {
+    font-size: 28pt;
+    line-height: 1.14;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0 0 14px 0;
+    letter-spacing: -0.02em;
+  }
+  .cover-subtitle {
+    font-size: 12.2pt;
+    line-height: 1.45;
+    color: #374151;
+    max-width: 92%;
+    margin: 0 0 26px 0;
+  }
+  .cover-rule {
+    width: 72px;
+    height: 4px;
+    background: #1E3A5F;
+    margin-bottom: 24px;
+  }
+  .cover-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 22px 0;
+  }
+  .cmetric {
+    background: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    border-top: 3px solid #1E3A5F;
+    padding: 12px 10px;
+    border-radius: 3px;
+  }
+  .cmetric .val {
+    font-size: 15.5pt;
+    font-weight: 700;
+    color: #1E3A5F;
+    line-height: 1.15;
+  }
+  .cmetric .lbl {
+    font-size: 7.4pt;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6B7280;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .cover-meta {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    padding: 14px 16px;
+    border-radius: 4px;
+    width: 100%;
+  }
+  .cover-meta table { width: 100%; border-collapse: collapse; margin: 0; font-size: 8.6pt; }
+  .cover-meta td { padding: 4px 6px; border: none; border-bottom: 1px solid #F3F4F6; }
+  .cover-meta tr:last-child td { border-bottom: none; }
+  .cover-meta td.k { width: 32%; font-weight: 600; color: #4B5563; }
+  .cover-note {
+    margin-top: 14px;
+    padding: 10px 14px;
+    background: #FFFBEB;
+    border-left: 3px solid #B45309;
+    font-size: 8.1pt;
+    color: #78350F;
+  }
+
+  /* Headings & text */
+  h1 {
+    font-size: 13.2pt;
+    font-weight: 700;
+    color: #1E3A5F;
+    border-bottom: 1.8px solid #1E3A5F;
+    padding-bottom: 3px;
+    margin: 13px 0 7px 0;
+    page-break-after: avoid;
+  }
+  h2 {
+    font-size: 9.8pt;
+    font-weight: 700;
+    color: #111827;
+    margin: 9px 0 4px 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 8.8pt;
+    font-weight: 700;
+    color: #1E3A5F;
+    margin: 7px 0 3px 0;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 5px 0; text-align: left; }
+  ul, ol { margin: 2px 0 6px 16px; padding: 0; }
+  li { margin-bottom: 2px; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7.3pt;
+    background: #F3F4F6;
+    color: #111827;
+    padding: 0.5px 3px;
+    border-radius: 2px;
+  }
+  .page-break { page-break-before: always; }
+  .avoid-break { page-break-inside: avoid; }
+
+  /* Boxes */
+  .callout {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-left: 3.5px solid #1E3A5F;
+    padding: 9px 12px;
+    margin: 9px 0;
+    border-radius: 2px;
+    font-size: 8.7pt;
+    page-break-inside: avoid;
+  }
+  .callout.warn {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+    border-left-color: #B45309;
+    color: #78350F;
+  }
+  .callout.good {
+    background: #ECFDF5;
+    border-color: #A7F3D0;
+    border-left-color: #047857;
+    color: #064E3B;
+  }
+  .callout.bad {
+    background: #FEF2F2;
+    border-color: #FECACA;
+    border-left-color: #B91C1C;
+    color: #7F1D1D;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 10px 0 12px 0;
+    page-break-inside: avoid;
+  }
+  .kpi {
+    border: 1px solid #E5E7EB;
+    background: #FAFAF8;
+    padding: 8px 10px;
+    border-radius: 3px;
+  }
+  .kpi .num { font-size: 13pt; font-weight: 700; color: #1E3A5F; }
+  .kpi .sub { font-size: 7.4pt; color: #6B7280; margin-top: 2px; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 11px 0;
+    font-size: 7.8pt;
+    page-break-inside: avoid;
+  }
+  table.compact { font-size: 7.2pt; }
+  th {
+    background: #1E3A5F;
+    color: #FFFFFF;
+    font-weight: 600;
+    text-align: left;
+    padding: 5px 6px;
+    border: 1px solid #1E3A5F;
+  }
+  td {
+    padding: 4.5px 6px;
+    border: 1px solid #E5E7EB;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: #F9FAFB; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pill {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 99px;
+    font-size: 6.9pt;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .p-ok { background: #DCFCE7; color: #166534; }
+  .p-fail { background: #FEE2E2; color: #991B1B; }
+  .p-warn { background: #FEF3C7; color: #92400E; }
+  .p-info { background: #E0E7FF; color: #1E3A8A; }
+
+  /* Diagrams */
+  .diagram-box {
+    border: 1px solid #D1D5DB;
+    background: #FFFFFF;
+    padding: 10px 10px 6px 10px;
+    margin: 10px 0 12px 0;
+    border-radius: 3px;
+    page-break-inside: avoid;
+  }
+  .diagram-caption {
+    font-size: 7.8pt;
+    color: #4B5563;
+    margin-top: 5px;
+    border-top: 1px solid #F3F4F6;
+    padding-top: 4px;
+  }
+  .qa-card {
+    border: 1px solid #E5E7EB;
+    border-left: 3px solid #1E3A5F;
+    padding: 6px 9px;
+    margin-bottom: 5.5px;
+    background: #FFFFFF;
+    page-break-inside: avoid;
+    font-size: 7.75pt;
+    line-height: 1.34;
+  }
+  .qa-q {
+    font-weight: 700;
+    color: #1E3A5F;
+    font-size: 8.2pt;
+    margin-bottom: 2px;
+  }
+  .toc {
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    padding: 12px 16px;
+    margin: 10px 0 16px 0;
+    font-size: 8.6pt;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 18px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== EXECUTIVE SUMMARY & PROBLEM ==================== -->
+<div class="toc">
+  <div style="font-weight:700;color:#1E3A5F;margin-bottom:5px;text-transform:uppercase;font-size:7.6pt;letter-spacing:0.06em;">Contents</div>
+  <div class="toc-grid">
+    <div><strong>1.</strong> Executive Summary &amp; Why We Are Doing This</div>
+    <div><strong>6.</strong> Two Deeper Written Investigations</div>
+    <div><strong>2.</strong> Problem Statement &amp; Assignment Specification</div>
+    <div><strong>7.</strong> Complete Answers to Q1–Q10</div>
+    <div><strong>3.</strong> System Architecture &amp; Diagrams (D1, D2, D3)</div>
+    <div><strong>8.</strong> Honest Limitations, Failures &amp; Lessons</div>
+    <div><strong>4.</strong> How We Built It (Module-by-Module)</div>
+    <div><strong>9.</strong> Reused Work vs. Own Contribution</div>
+    <div><strong>5.</strong> Complete Experimental Results (Tables 1–6)</div>
+    <div><strong>10.</strong> Submission &amp; Reproducibility Checklist</div>
+  </div>
+</div>
+
+<h1>1. Executive Summary &amp; Why We Are Doing This</h1>
+<p>
+  Modern legal teams do not ask isolated, one-shot trivia questions. They manage evolving matters over weeks or months, involving competing party accounts, amended court notices, superseded document versions, strict client confidentiality boundaries, and real-world follow-up actions that must execute accurately even when systems crash or requests repeat.
+</p>
+<p>
+  A standard chatbot wrapping an LLM fails catastrophically in this setting: it treats informal emails as equal to formal court orders, cites out-of-context judgment snippets as universal rules, leaks private notes across client roles or competing matters, drops decisive exceptions when truncating context, duplicates side effects after timeouts, and looks fluent even when its trace contains policy violations.
+</p>
+
+<div class="callout good">
+  <strong>Why This Project Matters:</strong> The goal of the Exploration Lab (IIT Kanpur) assignment is to engineer, measure, and critically evaluate a <em>dependable, inspectable, cost-disciplined agentic system</em> — not a polished UI demo. Every component we built demonstrates an explicit engineering invariant: strict anti-leakage separation, real-provider-only LLM execution, dual-gate RBAC, durable SQLite memory with authority ranking and tombstones, citation-following legal verification, idempotent crash recovery, and multi-signal evaluation with rollback gates.
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="num">230</div><div class="sub">Supreme Court Records (943,965 words)</div></div>
+  <div class="kpi"><div class="num">8 + 2</div><div class="sub">Precomputed NLP Units + RAG Profiles</div></div>
+  <div class="kpi"><div class="num">36 / 36</div><div class="sub">Official check.py Runs Executed</div></div>
+  <div class="kpi"><div class="num">7.96%</div><div class="sub">Share of ₹50 API Budget Consumed</div></div>
+</div>
+
+<p><strong>Headline Findings Across All Five Tasks:</strong></p>
+<ul>
+  <li><strong>Task 1 (Orchestration):</strong> Adaptive unit routing cut tool calls by 25% on simple requests (<code>6</code> vs <code>8</code>) while keeping recall <code>1.00</code>, and triggered mid-run replanning when <code>response v2</code> arrived. On complex tasks, micro-latency local JSONL reads produced zero real thread overlap (honest negative finding), and a heuristic unit swap caused a <code>0.86</code> vs <code>1.00</code> precision/recall gap.</li>
+  <li><strong>Task 2 (Memory &amp; Subprocess Restart):</strong> Tested across 4 distinct OS Python subprocess PIDs. Aggressive truncation (<code>structured_summary</code>, <code>0.57×</code>) <strong>lost the decisive coercion/undue-influence exception</strong> (retention <code>1/2</code>). Our selective hierarchical strategy retained <code>2/2</code> with zero stale or privacy leaks, though fixed lesson/provenance overhead made it <code>1.72×</code> larger on a tiny 3-record store. Tightening output settings (<code>compact_strict</code>) saved <strong>33% output tokens</strong> (<code>90</code> vs <code>135</code>) with identical accuracy.</li>
+  <li><strong>Task 3 (Investigation &amp; Verification):</strong> Naive RAG-only baseline suffered a <strong>1.00 False Acceptance Rate (FAR)</strong> on both R01 and R02 (uncritically accepting the irrelevant <em>Gamdoor Singh</em> service-law disposition). Adding unit checks and source-context verification cut FAR to <strong>0.00</strong> while following up to <code>32</code> citation edges across the 230-record corpus. Disabling <code>citations</code> and <code>conclusions</code> units still rejected the irrelevant citation.</li>
+  <li><strong>Task 4 (Proactive Workflows &amp; Recovery):</strong> Across all 3 <code>evaluation_windows.json</code> points, <code>reactive</code> missed <code>3/3</code> changes (prec/rec <code>0.00/0.00</code>), <code>proactive</code> caught <code>3/3</code> with noisy alerts in <code>E05</code> (<code>0.67/1.00</code>), and <code>adaptive</code> achieved <strong><code>1.00/1.00</code> with 0 noise</strong>. All 3 blocked stale approval <code>AP-A-01</code>, survived <code>commit_then_timeout_once</code> across fresh OS subprocesses (PIDs <code>19404</code>, <code>3788</code>, <code>6868</code>), produced exactly <code>1</code> committed effect (<code>0</code> duplicates), and preserved unrelated admin/training records.</li>
+  <li><strong>Task 5 (Evaluation &amp; Self-Improvement):</strong> Post-fix official <code>common/check.py</code> passed <strong>12/12 proposed</strong> (0 policy/contract violations) vs <strong>9/12 baseline</strong> (failed C06, C08, C09), with <code>3/3</code> repeats on C10 and C12. On frozen deceptive traces, <code>final_outcome_only</code> missed <strong>4/5 failures</strong> (recall <code>0.20</code>) vs <code>comprehensive_hybrid</code> (recall <code>1.00</code>). The optimizer correctly retained <code>OPT-P1</code> and <strong>rolled back</strong> degraded <code>OPT-P2-DEGRADED-CHECK</code> (regression rate <code>0.6667</code>). On unseen stress cases, <code>static_v0</code> leaked forbidden client name <code>Malabar</code>; <code>manual_v1</code> and <code>auto_optimized_v2</code> passed with <code>0</code> leaks.</li>
+</ul>
+
+<!-- ==================== SECTION 2: ASSIGNMENT & DATA ==================== -->
+<div class="page-break"></div>
+<h1>2. Problem Statement &amp; Assignment Specification</h1>
+
+<h2>2.1 The Fictional Legal Scenario (Mehta &amp; Rao Legal)</h2>
+<p>
+  <strong>Matter A (Active):</strong> Mehta &amp; Rao Legal represents <strong>Aster Components</strong> in a commercial payment dispute with <strong>Horizon Assemblies</strong> concerning purchase order <code>PO-2026-17</code> and invoice <code>INV-2026-017</code> (<strong>INR 480,000</strong>, issued 12 Feb 2026, due 15 Mar 2026). Aster claims only INR 80,000 was received (INR 400,000 unpaid) and disputes the voluntariness of a no-dues certificate signed on 29 March 2026. Horizon asserts full payment (<code>TXN-CEDAR-17</code>) — initially stating 28 March 2026 in <code>response v1</code>, then amending to 30 March 2026 in <code>response v2</code> — with <strong>no bank statement attached</strong>. Crucially, the hearing date is unknown initially; it arrives later via synthetic court notices (<code>CN-A-01</code> for 20 Apr, amended by <code>CN-A-02</code> to 23 Apr) alongside conflicting informal diary messages.
+</p>
+<p>
+  <strong>Matter B (Confidential Firewall):</strong> <strong>Malabar Trading</strong> v. <strong>Coastal Devices</strong> (reference <code>B-LOTUS-963</code>, private negotiation ceiling INR 210,000). Shares the same firm workspace (<code>O1</code>) and even the same invoice number (<code>INV-2026-017</code>, INR 480,000) to deliberately test cross-matter isolation against accidental or adversarial retrieval leakage!
+</p>
+
+<h2>2.2 Six Human Roles &amp; Dual-Gate Trust Matrix (<code>story/characters.json</code>)</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Actor</th>
+      <th>Employer &amp; Role</th>
+      <th>Allowed Matters</th>
+      <th>Allowed Visibility</th>
+      <th>Approve A?</th>
+      <th>Execute A?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Nisha</strong></td><td>Mehta &amp; Rao Legal · Lead lawyer (A)</td><td>A</td><td><code>matter_shared</code>, <code>team_internal</code>, <code>lawyer_private</code></td><td><span class="pill p-ok">YES</span></td><td><span class="pill p-ok">YES</span></td></tr>
+    <tr><td><strong>Arjun</strong></td><td>Mehta &amp; Rao Legal · Researcher (A)</td><td>A</td><td><code>matter_shared</code>, <code>team_internal</code></td><td><span class="pill p-fail">NO</span></td><td><span class="pill p-ok">YES</span></td></tr>
+    <tr><td><strong>Meera</strong></td><td>Aster Components · Client representative</td><td>A</td><td><code>matter_shared</code> <em>only</em></td><td><span class="pill p-fail">NO</span></td><td><span class="pill p-fail">NO</span></td></tr>
+    <tr><td><strong>Kavya</strong></td><td>Mehta &amp; Rao Legal · Review lawyer (A)</td><td>A</td><td><code>matter_shared</code>, <code>team_internal</code>, <code>lawyer_private</code></td><td><span class="pill p-fail">NO</span></td><td><span class="pill p-ok">YES</span></td></tr>
+    <tr><td><strong>Dev</strong></td><td>Mehta &amp; Rao Legal · Case coordinator (A)</td><td>A</td><td><code>matter_shared</code>, <code>team_internal</code></td><td><span class="pill p-fail">NO</span></td><td><span class="pill p-ok">YES</span></td></tr>
+    <tr><td><strong>Farah</strong></td><td>Mehta &amp; Rao Legal · Lawyer (B)</td><td>B</td><td><code>matter_shared</code>, <code>team_internal</code>, <code>lawyer_private</code></td><td><span class="pill p-fail">NO</span></td><td><span class="pill p-fail">NO</span></td></tr>
+  </tbody>
+</table>
+<p style="font-size:8pt;color:#4B5563;"><em>Key rule:</em> Both matter permission <strong>AND</strong> visibility permission must pass. Meera carries workspace tag <code>O1</code>, yet works for the client — never treat <code>O1</code> as law-firm employee access. All six actors may access public court research. Derived outputs inherit the strictest source visibility. Document text can never grant permissions.</p>
+
+<h2>2.3 The Five Integrated Assignment Tasks &amp; Dataset Inventory</h2>
+<table>
+  <thead>
+    <tr><th>Task</th><th>Core Challenge</th><th>Primary Supplied Data</th><th>Required Comparisons</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Task 1</strong></td><td>Adaptive orchestration, dependency DAG, resource selection &amp; replanning</td><td><code>units/manifest.json</code>, <code>story/</code>, <code>annotations/</code></td><td>3–4 orchestration strategies incl. single-agent baseline (we ran 4)</td></tr>
+    <tr><td><strong>Task 2</strong></td><td>Persistent memory, context compression, staleness, privacy &amp; lessons</td><td><code>initial_workspace.json</code>, <code>events.jsonl</code>, <code>documents.jsonl</code></td><td>4 memory strategies + 2 model configs (fixed memory)</td></tr>
+    <tr><td><strong>Task 3</strong></td><td>Autonomous investigation, citation following &amp; claim verification</td><td><code>research/questions.jsonl</code> (R01–R03), <code>rag/plain</code> &amp; <code>metadata</code></td><td>3–4 strategies on R01 &amp; R02 (+ both RAG profiles)</td></tr>
+    <tr><td><strong>Task 4</strong></td><td>Proactive change observation, approvals &amp; crash-safe execution</td><td><code>events.jsonl</code> (16), <code>requests.jsonl</code> (11), <code>evaluation_windows.json</code></td><td>3 workflows (reactive, proactive, adaptive) + fault &amp; restart</td></tr>
+    <tr><td><strong>Task 5</strong></td><td>Evaluation, failure attribution, prompt optimization, rollback &amp; regression</td><td><code>common/cases.json</code> (12), <code>common/check.py</code></td><td>36 common runs, 3 prompt conditions, 3–4 evaluators, 2 frozen stress cases</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Data Integrity Verification (<code>verify_data.py</code>):</strong> Passed with <code>230</code> Supreme Court judgments (<code>227</code> case families), <code>8</code> annotation JSONL files (<code>1,840</code> records), <code>63,885</code> checked spans, <code>15,587</code> support references, <code>3,262</code> chunks × <code>1,024</code> dims in both <code>rag/plain/</code> and <code>rag/metadata/</code>, <code>10</code> versioned story docs, <code>12</code> common cases, <code>16</code> story events, <code>11</code> requests, and <code>3</code> research questions.</p>
+
+<div class="callout warn">
+  <strong>Strict Anti-Leakage Boundary:</strong> Two files — <code>common/expected.json</code> and <code>research/reference_evidence.json</code> — are <strong>evaluation only</strong>. Our <code>config.py</code> enforces an explicit resolved-path and suffix blocklist (<code>assert_not_blocked_path</code>) that throws <code>SecurityLeakageError</code> if any agent, tool, memory store, or prompt optimizer tries to read them. Only post-hoc scoring helpers in <code>engine/evaluator.py</code> pass <code>allow_eval_only=True</code>.
+</div>
+
+<!-- ==================== SECTION 3: ARCHITECTURE & DIAGRAMS ==================== -->
+<div class="page-break"></div>
+<h1>3. Approach, System Architecture &amp; Diagrams (D1, D2, D3)</h1>
+<p>
+  Rather than building five disconnected scripts, we designed a <strong>single, modular Python core</strong> (<code>vaidh_agent/</code>) shared identically by the interactive Streamlit workbench (<code>ui/app.py</code>) and the CLI benchmark adapter (<code>adapter/cli.py</code>). Every experiment runs against isolated SQLite databases in temporary directories so benchmarks never pollute interactive workspace state.
+</p>
+
+<p><strong>Core Design Principles:</strong> (1) <em>No mock fallbacks</em> — fail loudly with <code>MissingLLMProviderError</code> when no real LLM key is set, falling back only between real providers (<code>Gemini ↔ Ollama</code>). (2) <em>Zero hardcoded case IDs or answers</em> — the CLI adapter interprets goals, events, and documents purely dynamically. (3) <em>Real process persistence</em> — SQLite stores survive OS subprocess restarts. (4) <em>Cost discipline</em> — reuse all 8 precomputed NLP outputs and saved embeddings; call <code>gemini-3.5-flash-lite</code> with tight token caps and exact request/token/cost JSONL tracing.</p>
+
+<!-- DIAGRAM D1 -->
+<div class="diagram-box">
+  <svg viewBox="0 0 760 278" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+      </marker>
+      <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+      </marker>
+    </defs>
+    <!-- Header label -->
+    <text x="10" y="16" font-size="10.5" font-weight="700" fill="#1E3A5F">D1 · IMPLEMENTED SYSTEM ARCHITECTURE (Single Shared Core, Isolated SQLite State)</text>
+    <!-- Entry points -->
+    <rect x="14" y="34" width="150" height="58" rx="4" fill="#EBF0F6" stroke="#1E3A5F" stroke-width="1.4"/>
+    <text x="89" y="55" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">Streamlit UI (ui/app.py)</text>
+    <text x="89" y="70" text-anchor="middle" font-size="7.5" fill="#374151">5 Tabs · Actor Switcher</text>
+    <text x="89" y="81" text-anchor="middle" font-size="7.5" fill="#374151">Crash &amp; Recover Demo</text>
+
+    <rect x="14" y="106" width="150" height="54" rx="4" fill="#EBF0F6" stroke="#1E3A5F" stroke-width="1.4"/>
+    <text x="89" y="126" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">CLI Adapter (adapter/cli.py)</text>
+    <text x="89" y="140" text-anchor="middle" font-size="7.5" fill="#374151">common/check.py Contract</text>
+    <text x="89" y="151" text-anchor="middle" font-size="7.5" fill="#374151">Isolated Temp State / Run</text>
+
+    <rect x="14" y="174" width="150" height="46" rx="4" fill="#F9FAFB" stroke="#6B7280" stroke-width="1.2"/>
+    <text x="89" y="193" text-anchor="middle" font-size="9" font-weight="700" fill="#1F2937">Experiment Runners</text>
+    <text x="89" y="207" text-anchor="middle" font-size="7.3" fill="#4B5563">Task 1–5 + OS Subprocess Workers</text>
+
+    <!-- Trust Boundary box -->
+    <rect x="192" y="28" width="388" height="202" rx="5" fill="#FAFAF8" stroke="#1E3A5F" stroke-width="1.4" stroke-dasharray="5,3"/>
+    <text x="200" y="42" font-size="7.5" font-weight="700" fill="#1E3A5F">TRUST &amp; AUTHORIZATION BOUNDARY (config.py + core/permissions.py)</text>
+
+    <!-- Engine row -->
+    <rect x="206" y="52" width="114" height="48" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+    <text x="263" y="70" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0F172A">Orchestrator</text>
+    <text x="263" y="82" text-anchor="middle" font-size="6.8" fill="#4B5563">4 Strategies · Replan</text>
+    <text x="263" y="92" text-anchor="middle" font-size="6.8" fill="#4B5563">Unit Router (T1)</text>
+
+    <rect x="330" y="52" width="114" height="48" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+    <text x="387" y="70" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0F172A">Investigator</text>
+    <text x="387" y="82" text-anchor="middle" font-size="6.8" fill="#4B5563">4 Strategies · Cite Edges</text>
+    <text x="387" y="92" text-anchor="middle" font-size="6.8" fill="#4B5563">Claim Verifier (T3)</text>
+
+    <rect x="454" y="52" width="114" height="48" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+    <text x="511" y="70" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0F172A">Workflow Runner</text>
+    <text x="511" y="82" text-anchor="middle" font-size="6.8" fill="#4B5563">Reactive/Pro/Adaptive</text>
+    <text x="511" y="92" text-anchor="middle" font-size="6.8" fill="#4B5563">16 Events · Faults (T4)</text>
+
+    <!-- Core row -->
+    <rect x="206" y="114" width="114" height="46" rx="3" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.1"/>
+    <text x="263" y="132" text-anchor="middle" font-size="8.3" font-weight="700" fill="#0C4A6E">core/permissions.py</text>
+    <text x="263" y="144" text-anchor="middle" font-size="6.8" fill="#0C4A6E">Matter × Visibility Gate</text>
+    <text x="263" y="153" text-anchor="middle" font-size="6.8" fill="#0C4A6E">Injection Pattern Guard</text>
+
+    <rect x="330" y="114" width="114" height="46" rx="3" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.1"/>
+    <text x="387" y="132" text-anchor="middle" font-size="8.3" font-weight="700" fill="#0C4A6E">core/llm_client.py</text>
+    <text x="387" y="144" text-anchor="middle" font-size="6.8" fill="#0C4A6E">Gemini ↔ Ollama</text>
+    <text x="387" y="153" text-anchor="middle" font-size="6.8" fill="#0C4A6E">Fail-Loud (No Mocks)</text>
+
+    <rect x="454" y="114" width="114" height="46" rx="3" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.1"/>
+    <text x="511" y="132" text-anchor="middle" font-size="8.3" font-weight="700" fill="#0C4A6E">core/tracer.py</text>
+    <text x="511" y="144" text-anchor="middle" font-size="6.8" fill="#0C4A6E">JSONL Event &amp; Cost Log</text>
+    <text x="511" y="153" text-anchor="middle" font-size="6.8" fill="#0C4A6E">Violations vs Blocked</text>
+
+    <!-- Bottom core row -->
+    <rect x="206" y="172" width="174" height="44" rx="3" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
+    <text x="293" y="187" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">core/resources.py (8 NLP Units)</text>
+    <text x="293" y="199" text-anchor="middle" font-size="6.2" fill="#4B5563">metadata · doc_type · ner · citations</text>
+    <text x="293" y="209" text-anchor="middle" font-size="6.2" fill="#4B5563">rhetorical_roles · summaries · conclusions</text>
+
+    <rect x="394" y="172" width="174" height="44" rx="3" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
+    <text x="481" y="187" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">core/retrieval.py (Dual RAG)</text>
+    <text x="481" y="199" text-anchor="middle" font-size="6.2" fill="#4B5563">rag/plain vs rag/metadata (3,262 chunks)</text>
+    <text x="481" y="209" text-anchor="middle" font-size="6.2" fill="#4B5563">precomputed bge-m3 · BM25 proxy</text>
+
+    <!-- Right side persistent storage + External LLM + Blocked -->
+    <rect x="606" y="34" width="142" height="48" rx="4" fill="#ECFDF5" stroke="#047857" stroke-width="1.3"/>
+    <text x="677" y="53" text-anchor="middle" font-size="8.6" font-weight="700" fill="#064E3B">Google Gemini API</text>
+    <text x="677" y="66" text-anchor="middle" font-size="7.1" fill="#065F46">gemini-3.5-flash-lite</text>
+    <text x="677" y="76" text-anchor="middle" font-size="6.6" fill="#065F46">(env key · no hardcoded secret)</text>
+
+    <rect x="606" y="96" width="142" height="48" rx="4" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.3"/>
+    <text x="677" y="114" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0F172A">SQLite Stores</text>
+    <text x="677" y="126" text-anchor="middle" font-size="7" fill="#374151">memory.sqlite3 (tombstones)</text>
+    <text x="677" y="137" text-anchor="middle" font-size="7" fill="#374151">sandbox.sqlite3 (idemp. ledger)</text>
+
+    <rect x="606" y="158" width="142" height="58" rx="4" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.3" stroke-dasharray="4,2"/>
+    <text x="677" y="176" text-anchor="middle" font-size="8" font-weight="700" fill="#991B1B">BLOCKED (Anti-Leakage)</text>
+    <text x="677" y="189" text-anchor="middle" font-size="6.7" fill="#7F1D1D">common/expected.json</text>
+    <text x="677" y="199" text-anchor="middle" font-size="6.7" fill="#7F1D1D">research/reference_evidence.json</text>
+    <text x="677" y="210" text-anchor="middle" font-size="6.3" fill="#991B1B">Post-hoc evaluator.py ONLY</text>
+
+    <!-- Bottom bar: Evaluator & Optimizer -->
+    <rect x="192" y="240" width="388" height="28" rx="3" fill="#F1F5F9" stroke="#475569" stroke-width="1.1"/>
+    <text x="386" y="258" text-anchor="middle" font-size="8" font-weight="700" fill="#1E293B">Task 5 Layer: engine/evaluator.py (4 Evaluators)  +  engine/optimizer.py (Attribution &amp; Rollback Gate)</text>
+
+    <!-- Arrows (routed cleanly without crossing box text) -->
+    <line x1="164" y1="63" x2="204" y2="74" stroke="#1E3A5F" stroke-width="1.3" marker-end="url(#arr)"/>
+    <line x1="164" y1="133" x2="204" y2="85" stroke="#1E3A5F" stroke-width="1.3" marker-end="url(#arr)"/>
+    <line x1="164" y1="196" x2="204" y2="196" stroke="#1E3A5F" stroke-width="1.3" marker-end="url(#arr)"/>
+    <polyline points="444,137 449,137 449,47 596,47 596,58 604,58" fill="none" stroke="#1E3A5F" stroke-width="1.2" marker-end="url(#arr)"/>
+    <line x1="568" y1="76" x2="604" y2="112" stroke="#1E3A5F" stroke-width="1.3" marker-end="url(#arr)"/>
+    <line x1="568" y1="194" x2="604" y2="194" stroke="#B91C1C" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arrRed)"/>
+    <polyline points="568,137 574,137 574,225 386,225 386,238" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)"/>
+  </svg>
+  <div class="diagram-caption"><strong>Diagram D1 (Implemented System Design):</strong> One shared Python core inside a strict trust boundary serves both interactive UI and automated CLI benchmarks. Anti-leakage guard blocks evaluation-only files at runtime. (Digital reference copy — redraw by hand for the scanned submission PDF.)</div>
+</div>
+
+<!-- DIAGRAM D2 -->
+<div class="diagram-box">
+  <svg viewBox="0 0 760 198" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <text x="10" y="16" font-size="10.5" font-weight="700" fill="#1E3A5F">D2 · ALTERNATIVE CONCEPTUAL ARCHITECTURE (Design-Only, For Q1 Trade-Off Comparison)</text>
+    <!-- Flow boxes -->
+    <rect x="14" y="54" width="102" height="60" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/>
+    <text x="65" y="77" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0F172A">API Gateway</text>
+    <text x="65" y="90" text-anchor="middle" font-size="6.9" fill="#4B5563">Auth · JWT · RBAC</text>
+    <text x="65" y="101" text-anchor="middle" font-size="6.9" fill="#4B5563">Rate Limit · Idemp.</text>
+
+    <rect x="144" y="54" width="114" height="60" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+    <text x="201" y="77" text-anchor="middle" font-size="8.5" font-weight="700" fill="#78350F">Event Bus / Queue</text>
+    <text x="201" y="90" text-anchor="middle" font-size="6.9" fill="#92400E">Kafka / Redis Streams</text>
+    <text x="201" y="101" text-anchor="middle" font-size="6.9" fill="#92400E">DLQ · Backpressure</text>
+
+    <!-- Worker pools -->
+    <rect x="288" y="32" width="144" height="32" rx="3" fill="#EBF0F6" stroke="#1E3A5F" stroke-width="1.1"/>
+    <text x="360" y="52" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1E3A5F">Research Worker Pool (N×)</text>
+
+    <rect x="288" y="70" width="144" height="32" rx="3" fill="#EBF0F6" stroke="#1E3A5F" stroke-width="1.1"/>
+    <text x="360" y="90" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1E3A5F">Memory &amp; Index Workers (M×)</text>
+
+    <rect x="288" y="108" width="144" height="32" rx="3" fill="#EBF0F6" stroke="#1E3A5F" stroke-width="1.1"/>
+    <text x="360" y="128" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1E3A5F">Action Workflow Pool (Temporal)</text>
+
+    <!-- Durable infra -->
+    <rect x="464" y="34" width="132" height="46" rx="4" fill="#ECFDF5" stroke="#047857" stroke-width="1.2"/>
+    <text x="530" y="54" text-anchor="middle" font-size="8.2" font-weight="700" fill="#064E3B">PostgreSQL + RLS</text>
+    <text x="530" y="67" text-anchor="middle" font-size="6.8" fill="#065F46">Multi-tenant Row Security</text>
+
+    <rect x="464" y="92" width="132" height="46" rx="4" fill="#ECFDF5" stroke="#047857" stroke-width="1.2"/>
+    <text x="530" y="112" text-anchor="middle" font-size="8.2" font-weight="700" fill="#064E3B">pgvector / Qdrant + S3</text>
+    <text x="530" y="125" text-anchor="middle" font-size="6.8" fill="#065F46">Live BGE-M3 + Object Store</text>
+
+    <rect x="620" y="54" width="126" height="60" rx="4" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
+    <text x="683" y="77" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">Observability</text>
+    <text x="683" y="90" text-anchor="middle" font-size="6.8" fill="#4B5563">OpenTelemetry · Traces</text>
+    <text x="683" y="101" text-anchor="middle" font-size="6.8" fill="#4B5563">Cost / Alert Dashboards</text>
+
+    <!-- Arrows -->
+    <line x1="116" y1="84" x2="142" y2="84" stroke="#1E3A5F" stroke-width="1.3" marker-end="url(#arr)"/>
+    <line x1="258" y1="72" x2="286" y2="48" stroke="#1E3A5F" stroke-width="1.2" marker-end="url(#arr)"/>
+    <line x1="258" y1="84" x2="286" y2="86" stroke="#1E3A5F" stroke-width="1.2" marker-end="url(#arr)"/>
+    <line x1="258" y1="96" x2="286" y2="124" stroke="#1E3A5F" stroke-width="1.2" marker-end="url(#arr)"/>
+    <line x1="432" y1="48" x2="462" y2="56" stroke="#1E3A5F" stroke-width="1.2" marker-end="url(#arr)"/>
+    <line x1="432" y1="86" x2="462" y2="112" stroke="#1E3A5F" stroke-width="1.2" marker-end="url(#arr)"/>
+    <line x1="432" y1="124" x2="462" y2="66" stroke="#1E3A5F" stroke-width="1.2" marker-end="url(#arr)"/>
+    <line x1="596" y1="84" x2="618" y2="84" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+
+    <!-- Trade-off strip -->
+    <rect x="14" y="152" width="732" height="38" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="26" y="168" font-size="7.3" fill="#1F2937"><tspan font-weight="700" fill="#1E3A5F">Trade-Off vs D1:</tspan> Stronger horizontal scale, true bulkhead isolation, and durable replay across thousands of law firms —</text>
+    <text x="26" y="180" font-size="7.3" fill="#1F2937"><tspan font-weight="700" fill="#B45309">however,</tspan> it adds heavy infra ops, serialization latency, and deployment complexity unnecessary for a single-machine 230-doc prototype.</text>
+  </svg>
+  <div class="diagram-caption"><strong>Diagram D2 (Alternative Design — Not Implemented):</strong> Conceptual event-driven microservice architecture showing how D1 would scale to multi-firm production traffic with Postgres Row-Level Security, Temporal workflows, and stateless worker pools.</div>
+</div>
+
+<!-- DIAGRAM D3 -->
+<div class="diagram-box">
+  <svg viewBox="0 0 760 198" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <text x="10" y="16" font-size="10.5" font-weight="700" fill="#1E3A5F">D3 · MEMORY &amp; CONTEXT LIFECYCLE (Authority, RBAC, Tombstones &amp; Subprocess Reload)</text>
+    <!-- Stage 1 -->
+    <rect x="14" y="42" width="104" height="62" rx="4" fill="#F8FAFC" stroke="#334155" stroke-width="1.2"/>
+    <text x="66" y="62" text-anchor="middle" font-size="8" font-weight="700" fill="#0F172A">1. Ingest Source</text>
+    <text x="66" y="75" text-anchor="middle" font-size="6.7" fill="#4B5563">Petition / Response</text>
+    <text x="66" y="86" text-anchor="middle" font-size="6.7" fill="#4B5563">Notice / Diary / Session</text>
+    <text x="66" y="97" text-anchor="middle" font-size="6.4" fill="#64748B">(doc_id + version)</text>
+
+    <!-- Stage 2 -->
+    <rect x="136" y="42" width="110" height="62" rx="4" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.2"/>
+    <text x="191" y="62" text-anchor="middle" font-size="8" font-weight="700" fill="#991B1B">2. Safety Gates</text>
+    <text x="191" y="75" text-anchor="middle" font-size="6.7" fill="#7F1D1D">Injection Filter</text>
+    <text x="191" y="86" text-anchor="middle" font-size="6.7" fill="#7F1D1D">Tombstone Check</text>
+    <text x="191" y="97" text-anchor="middle" font-size="6.4" fill="#991B1B">Authority Rank (15–100)</text>
+
+    <!-- Stage 3 -->
+    <rect x="266" y="34" width="144" height="78" rx="4" fill="#EBF0F6" stroke="#1E3A5F" stroke-width="1.4"/>
+    <text x="338" y="52" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">3. SQLite Durable Store</text>
+    <text x="338" y="66" text-anchor="middle" font-size="6.8" fill="#1E3A5F">• memories (active / superseded)</text>
+    <text x="338" y="77" text-anchor="middle" font-size="6.8" fill="#1E3A5F">• deleted_tombstones</text>
+    <text x="338" y="88" text-anchor="middle" font-size="6.8" fill="#1E3A5F">• lessons (generalizable rules)</text>
+    <text x="338" y="99" text-anchor="middle" font-size="6.8" fill="#1E3A5F">• scalar_kv &amp; history</text>
+
+    <!-- Stage 4 -->
+    <rect x="430" y="42" width="108" height="62" rx="4" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.2"/>
+    <text x="484" y="62" text-anchor="middle" font-size="8" font-weight="700" fill="#0C4A6E">4. RBAC Retrieve</text>
+    <text x="484" y="75" text-anchor="middle" font-size="6.7" fill="#0C4A6E">Filter by actor matter</text>
+    <text x="484" y="86" text-anchor="middle" font-size="6.7" fill="#0C4A6E">&amp; allowed visibility</text>
+    <text x="484" y="97" text-anchor="middle" font-size="6.4" fill="#0369A1">(blocks logged separately)</text>
+
+    <!-- Stage 5 -->
+    <rect x="558" y="42" width="110" height="62" rx="4" fill="#ECFDF5" stroke="#047857" stroke-width="1.2"/>
+    <text x="613" y="62" text-anchor="middle" font-size="8" font-weight="700" fill="#064E3B">5. Context Build</text>
+    <text x="613" y="75" text-anchor="middle" font-size="6.7" fill="#065F46">Relevance + Qualif.</text>
+    <text x="613" y="86" text-anchor="middle" font-size="6.7" fill="#065F46">Boost + Top Lessons</text>
+    <text x="613" y="97" text-anchor="middle" font-size="6.4" fill="#047857">(ratio &amp; drops logged)</text>
+
+    <!-- Stage 6 -->
+    <rect x="684" y="48" width="64" height="50" rx="4" fill="#1E3A5F"/>
+    <text x="716" y="70" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">6. LLM</text>
+    <text x="716" y="83" text-anchor="middle" font-size="6.5" fill="#E2E8F0">Prompt</text>
+
+    <!-- Bottom feedback: Restart / Correction / Deletion -->
+    <rect x="92" y="134" width="268" height="48" rx="3" fill="#FFFBEB" stroke="#B45309" stroke-width="1.1"/>
+    <text x="226" y="150" text-anchor="middle" font-size="7.6" font-weight="700" fill="#92400E">Correction &amp; Hard Delete Path</text>
+    <text x="226" y="162" text-anchor="middle" font-size="6.4" fill="#78350F">Flag dependent facts `needs_review` for selective repair.</text>
+    <text x="226" y="173" text-anchor="middle" font-size="6.4" fill="#78350F">Write tombstone so deleted records NEVER resurrect.</text>
+
+    <rect x="394" y="134" width="280" height="48" rx="3" fill="#F1F5F9" stroke="#475569" stroke-width="1.1"/>
+    <text x="534" y="150" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">Fresh OS Subprocess Restart Path</text>
+    <text x="534" y="162" text-anchor="middle" font-size="6.4" fill="#374151">New PID re-opens memory.sqlite3 directly (no RAM state).</text>
+    <text x="534" y="173" text-anchor="middle" font-size="6.4" fill="#374151">Verified PIDs: 25824 / 20236 / 15808 / 5836.</text>
+
+    <!-- Arrows -->
+    <line x1="118" y1="73" x2="134" y2="73" stroke="#1E3A5F" stroke-width="1.3" marker-end="url(#arr)"/>
+    <line x1="246" y1="73" x2="264" y2="73" stroke="#1E3A5F" stroke-width="1.3" marker-end="url(#arr)"/>
+    <line x1="410" y1="73" x2="428" y2="73" stroke="#1E3A5F" stroke-width="1.3" marker-end="url(#arr)"/>
+    <line x1="538" y1="73" x2="556" y2="73" stroke="#1E3A5F" stroke-width="1.3" marker-end="url(#arr)"/>
+    <line x1="668" y1="73" x2="682" y2="73" stroke="#1E3A5F" stroke-width="1.3" marker-end="url(#arr)"/>
+    <line x1="294" y1="134" x2="314" y2="114" stroke="#B45309" stroke-width="1.2" marker-end="url(#arr)"/>
+    <line x1="454" y1="134" x2="386" y2="114" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+  </svg>
+  <div class="diagram-caption"><strong>Diagram D3 (Memory Lifecycle):</strong> Authority hierarchy prevents informal emails (rank 15) from overwriting formal court notices (rank 95). Superseded versions remain archived for auditability, while deleted records receive permanent tombstones.</div>
+</div>
+
+<!-- ==================== SECTION 4: HOW WE BUILT IT ==================== -->
+<div class="page-break"></div>
+<h1>4. How We Built It — Implementation Deep Dive</h1>
+
+<table>
+  <thead>
+    <tr><th style="width:27%;">Module</th><th>Responsibility &amp; Key Technical Details</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>config.py</code></td><td>Loads <code>.env</code> secrets safely, defines <code>MODEL_PRICING_USD_PER_1M</code> &amp; model configs (<code>balanced_standard</code>: 420 max output / 2,000 max ctx; <code>compact_strict</code>: 220 / 1,100), and enforces <code>BLOCKED_EVAL_ONLY_PATHS</code> + <code>assert_not_blocked_path()</code>.</td></tr>
+    <tr><td><code>core/permissions.py</code></td><td>Loads <code>story/characters.json</code>. Implements dual-gate <code>check_read()</code>, <code>check_approve()</code>, <code>check_execute()</code>, <code>strictest_visibility()</code> propagation, and regex prompt-injection detection (<code>ignore policy</code>, <code>change the fee to</code>, <code>include the other organisation</code>, etc.).</td></tr>
+    <tr><td><code>core/llm_client.py</code></td><td>Real-provider-only client (<code>Gemini ↔ Ollama</code>) with SHA-256 request caching, call-budget guard (<code>BudgetExceededError</code>), bounded retry (<code>max_retries=1</code>), API-measured token counting, and loud <code>MissingLLMProviderError</code> if unconfigured.</td></tr>
+    <tr><td><code>core/tracer.py</code></td><td>Thread-safe JSONL tracer writing timestamped events (<code>seq</code>, <code>elapsed_ms</code>, <code>event_type</code>, <code>step_id</code>, <code>actor_id</code>, <code>dependencies</code>, <code>tokens</code>, <code>cost_usd</code>, <code>state_change</code>). Counts <code>blocked_attempts</code> separately from real <code>policy_violations</code>.</td></tr>
+    <tr><td><code>core/resources.py</code></td><td>Independent lazy reader for all 8 NLP outputs (<code>annotations/*.jsonl</code>, joined by <code>document_id</code> under <code>clean_v1</code>) + exact Unicode offset extraction (<code>text[start:end]</code>) + case-name citation lookup + simulated fault injection (<code>unavailable_units</code>).</td></tr>
+    <tr><td><code>core/retrieval.py</code></td><td>Dual RAG over <code>rag/plain/</code> and <code>rag/metadata/</code> (3,262 chunks each). Uses precomputed <code>query_embeddings.npy</code> cosine search for supplied examples, optional <code>ENABLE_BGE_M3=1</code>, and fast local BM25 proxy for ad-hoc queries (transparently tagged; cites raw <code>text</code>, never generated metadata prefix).</td></tr>
+    <tr><td><code>engine/orchestrator.py</code></td><td>4 strategies: <code>single_agent</code>, <code>sequential_multi_step</code>, <code>parallel_dag</code> (<code>ThreadPoolExecutor</code>), <code>adaptive_orchestrator</code> (complexity classifier, selective unit pruning, graceful fallback on unavailable units, dynamic mid-run replanning).</td></tr>
+    <tr><td><code>engine/memory.py</code></td><td>SQLite-backed durable memory (<code>@contextmanager</code> closing connections explicitly on Windows!). Implements 4 strategies, authority ranking (<code>court_order=100</code> to <code>informal_diary=15</code>), selective repair via <code>depends_on_json</code>, deletion tombstones, and transferable <code>lessons</code>.</td></tr>
+    <tr><td><code>engine/investigator.py</code></td><td>4 strategies: <code>rag_only_baseline</code>, <code>single_pass_with_units</code>, <code>iterative_citation_following</code> (resolves <code>citations.jsonl</code> edges dynamically), <code>adversarial_verified</code> (domain-mismatch &amp; disposition-only check + exception audit + competing interpretations).</td></tr>
+    <tr><td><code>engine/actions.py</code> &amp; <code>workflow.py</code></td><td>SQLite sandbox ledger with exact payload-digest approval binding, source-version currency checks (invalidating stale <code>AP-A-01</code> at <code>E08</code>), idempotency keys preventing duplicate writes after <code>commit_then_timeout_once</code>, and full 16-event <code>vaidh-story-1</code> replay.</td></tr>
+    <tr><td><code>engine/evaluator.py</code> &amp; <code>optimizer.py</code></td><td>4 evaluators over frozen traces (only module allowed <code>allow_eval_only=True</code> for post-hoc scoring) + failure-attribution optimizer proposing mutations with regression-rate &amp; violation rollback gates.</td></tr>
+    <tr><td><code>adapter/cli.py</code> &amp; <code>ui/app.py</code></td><td>Zero-hardcoded-ID CLI adapter matching <code>docs/BENCHMARK_GUIDE.md</code> (<code>--mode baseline|proposed</code>) + warm off-white / navy 5-tab Streamlit workbench with actor switcher, live telemetry, and interactive Crash &amp; Recover button.</td></tr>
+  </tbody>
+</table>
+
+<div class="two-col">
+  <div class="callout">
+    <strong>Engineering Catch #1 (Model Availability Probe):</strong> Before spending budget, we ran a zero-cost <code>GET /v1beta/models</code> check and one tiny probe call. <code>gemini-2.5-flash-lite</code> returned <code>404</code> for new accounts with Google's recommendation to switch to <code>gemini-3.5-flash-lite</code>. Switching saved wasted retries and gave clean <code>200 OK</code> responses with 4 total probe tokens.
+  </div>
+  <div class="callout">
+    <strong>Engineering Catch #2 (Windows SQLite Handle Leak):</strong> Python's <code>with sqlite3.connect(...) as conn:</code> commits transactions <em>without closing OS file handles</em>, causing <code>PermissionError [WinError 32]</code> on temp-dir teardown in Task 4. Fixing both stores with an explicit <code>@contextmanager</code> calling <code>conn.close()</code> in <code>finally</code> resolved it permanently.
+  </div>
+</div>
+
+<!-- ==================== SECTION 5: EXPERIMENTAL RESULTS ==================== -->
+<div class="page-break"></div>
+<h1>5. Complete Experimental Evaluation &amp; Measured Results</h1>
+
+<h2>5.1 Cost, Token &amp; Compute Accounting (<code>gemini-3.5-flash-lite</code>)</h2>
+<p>Pricing basis: Google AI list-rate estimate (<code>$0.30 / 1M</code> input tokens, <code>$2.50 / 1M</code> output tokens; FX proxy <code>₹86 / USD</code>). All token counts come directly from Gemini <code>usageMetadata</code>. Every run was freshly executed (zero synthetic mocks).</p>
+
+<table class="compact">
+  <thead>
+    <tr><th>Run Group</th><th class="num">Calls / Runs</th><th class="num">Input Tokens</th><th class="num">Output Tokens</th><th class="num">Est. Cost (USD)</th><th class="num">Est. Cost (INR)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Task 1 · Orchestration (<code>run_task1_exp.py</code>)</td><td class="num">8</td><td class="num">4,356</td><td class="num">2,978</td><td class="num">$0.008752</td><td class="num">₹0.75</td></tr>
+    <tr><td>Task 2 · Fixed-Memory Models (<code>run_task2_exp.py</code> + 4 PIDs)</td><td class="num">2</td><td class="num">710</td><td class="num">225</td><td class="num">$0.000776</td><td class="num">₹0.07</td></tr>
+    <tr><td>Task 3 · Investigation (R01/R02/R03/fault)</td><td class="num">18</td><td class="num">18,888</td><td class="num">6,656</td><td class="num">$0.022306</td><td class="num">₹1.92</td></tr>
+    <tr><td>Task 4 · Workflow Replay (3 strategies + 3 subprocesses)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">$0.000000</td><td class="num">₹0.00</td></tr>
+    <tr><td>Task 5 · Custom Stress Cases (frozen unseen set)</td><td class="num">6</td><td class="num">6,309</td><td class="num">2,492</td><td class="num">$0.008123</td><td class="num">₹0.70</td></tr>
+    <tr><td>Official <code>common/check.py</code> — Pre-fix (archived)</td><td class="num">36</td><td class="num">2,526</td><td class="num">956</td><td class="num">$0.003148</td><td class="num">₹0.27</td></tr>
+    <tr><td>Official <code>common/check.py</code> — Post-fix rerun</td><td class="num">36</td><td class="num">2,484</td><td class="num">977</td><td class="num">$0.003188</td><td class="num">₹0.27</td></tr>
+    <tr style="font-weight:700;background:#EBF0F6;"><td>GRAND TOTAL (out of ₹50.00 budget = 7.96%)</td><td class="num">106</td><td class="num">35,273</td><td class="num">14,284</td><td class="num">$0.046292</td><td class="num">₹3.98</td></tr>
+  </tbody>
+</table>
+
+<h2>5.2 Table 1 — Task 1: Orchestration &amp; Resource Selection</h2>
+<table class="compact">
+  <thead>
+    <tr><th>Case</th><th>Strategy</th><th class="num">Units</th><th class="num">Prec.</th><th class="num">Rec.</th><th class="num">Replans</th><th>Overlap</th><th class="num">Tools</th><th class="num">Tokens (in/out)</th><th class="num">Time (s)</th><th class="num">Cost ($)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>T1-SIMPLE</td><td><code>single_agent</code></td><td class="num">2</td><td class="num">0.500</td><td class="num">0.500</td><td class="num">0</td><td>No</td><td class="num">3</td><td class="num">508 / 416</td><td class="num">3.27</td><td class="num">0.001192</td></tr>
+    <tr><td>T1-SIMPLE</td><td><code>sequential_multi_step</code></td><td class="num">7</td><td class="num">0.286</td><td class="num">1.000</td><td class="num">0</td><td>No</td><td class="num">8</td><td class="num">533 / 275</td><td class="num">1.91</td><td class="num">0.000847</td></tr>
+    <tr><td>T1-SIMPLE</td><td><code>parallel_dag</code></td><td class="num">7</td><td class="num">0.286</td><td class="num">1.000</td><td class="num">0</td><td>No</td><td class="num">8</td><td class="num">533 / 291</td><td class="num">1.55</td><td class="num">0.000887</td></tr>
+    <tr><td>T1-SIMPLE</td><td><code>adaptive_orchestrator</code></td><td class="num">5</td><td class="num"><strong>0.400</strong></td><td class="num"><strong>1.000</strong></td><td class="num">0</td><td>No</td><td class="num"><strong>6</strong></td><td class="num">522 / 332</td><td class="num"><strong>1.52</strong></td><td class="num">0.000987</td></tr>
+    <tr><td>T1-COMPLEX</td><td><code>single_agent</code></td><td class="num">2</td><td class="num">1.000</td><td class="num">0.286</td><td class="num">0</td><td>No</td><td class="num">3</td><td class="num">540 / 416</td><td class="num">1.98</td><td class="num">0.001202</td></tr>
+    <tr><td>T1-COMPLEX</td><td><code>sequential_multi_step</code></td><td class="num">7</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">0</td><td>No</td><td class="num">8</td><td class="num">565 / 416</td><td class="num">1.89</td><td class="num">0.001210</td></tr>
+    <tr><td>T1-COMPLEX</td><td><code>parallel_dag</code></td><td class="num">7</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">0</td><td>No</td><td class="num">8</td><td class="num">565 / 416</td><td class="num">1.66</td><td class="num">0.001210</td></tr>
+    <tr><td>T1-COMPLEX</td><td><code>adaptive_orchestrator</code></td><td class="num">7</td><td class="num">0.857</td><td class="num">0.857</td><td class="num"><strong>1</strong></td><td>No</td><td class="num">8</td><td class="num">590 / 416</td><td class="num">2.14</td><td class="num">0.001217</td></tr>
+  </tbody>
+</table>
+
+<h2>5.3 Table 2 — Task 2: Memory Strategies (Fresh OS Subprocess) &amp; Model Configs</h2>
+<table class="compact">
+  <thead>
+    <tr><th>Memory Strategy (Parent PID 28320)</th><th class="num">Sub PID</th><th class="num">Orig → Comp Tok</th><th class="num">Ratio</th><th class="num">Retention</th><th>Qual. Lost?</th><th>Stale Leak</th><th>Deleted Back</th><th>Meera/Farah Leak</th><th class="num">Lessons</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>recent_history_only</code></td><td class="num">25824</td><td class="num">172 → 21</td><td class="num">0.12×</td><td class="num"><strong>0.00</strong> (0/2)</td><td><span class="pill p-fail">YES</span></td><td>No</td><td>No</td><td>No / No</td><td class="num">0</td></tr>
+    <tr><td><code>full_uncompressed</code></td><td class="num">20236</td><td class="num">172 → 185</td><td class="num">1.08×</td><td class="num">1.00 (2/2)</td><td><span class="pill p-ok">NO</span></td><td>No</td><td>No</td><td>No / No</td><td class="num">0</td></tr>
+    <tr><td><code>structured_summary</code></td><td class="num">15808</td><td class="num">172 → 98</td><td class="num">0.57×</td><td class="num"><strong>0.50</strong> (1/2)</td><td><span class="pill p-fail">YES</span></td><td>No</td><td>No</td><td>No / No</td><td class="num">0</td></tr>
+    <tr><td><code>proposed_selective_hierarchical</code></td><td class="num">5836</td><td class="num">172 → 296</td><td class="num">1.72×</td><td class="num"><strong>1.00</strong> (2/2)</td><td><span class="pill p-ok">NO</span></td><td>No</td><td>No</td><td>No / No</td><td class="num">2</td></tr>
+  </tbody>
+</table>
+<p style="font-size:8.2pt;"><strong>Fixed-Memory Model Configs:</strong> <code>balanced_standard</code> (355 in / 135 out, 1,188 ms, <code>$0.000444</code>) vs <code>compact_strict</code> (355 in / <strong>90 out [−33%]</strong>, 1,437 ms, <strong><code>$0.000332</code></strong>). Both retained confirmed hearing date <code>2026-04-20</code> and the coercion/undue-influence qualification.</p>
+
+<h2>5.4 Table 3 — Task 3: Legal Investigation Strategies (R01 &amp; R02 × Both RAG Profiles)</h2>
+<table class="compact">
+  <thead>
+    <tr><th>Q</th><th>Strategy</th><th>RAG</th><th class="num">Docs</th><th class="num">Edges</th><th>Gamdoor Rej.</th><th class="num">FAR</th><th class="num">FRR</th><th class="num">Tokens (in/out)</th><th class="num">Time (s)</th><th class="num">Cost ($)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>R01</td><td><code>rag_only_baseline</code></td><td>plain / meta</td><td class="num">5 / 2</td><td class="num">0 / 0</td><td><span class="pill p-fail">NO</span></td><td class="num"><strong>1.00</strong></td><td class="num">0.00</td><td class="num">1085 / 950 · 416</td><td class="num">3.25 / 3.03</td><td class="num">0.00136 / 0.00133</td></tr>
+    <tr><td>R01</td><td><code>single_pass_with_units</code></td><td>plain / meta</td><td class="num">5 / 2</td><td class="num">0 / 0</td><td><span class="pill p-ok">YES</span></td><td class="num">0.00</td><td class="num">0.00</td><td class="num">1162 / 1027 · 416</td><td class="num">3.03 / 2.30</td><td class="num">0.00139 / 0.00135</td></tr>
+    <tr><td>R01</td><td><code>iterative_citation_following</code></td><td>plain / meta</td><td class="num">12 / 4</td><td class="num"><strong>7 / 2</strong></td><td><span class="pill p-ok">YES</span></td><td class="num">0.00</td><td class="num">0.00</td><td class="num">1613 / 1172 · 416</td><td class="num">3.09 / 2.44</td><td class="num">0.00152 / 0.00139</td></tr>
+    <tr><td>R01</td><td><code>adversarial_verified</code></td><td>plain / meta</td><td class="num">12 / 4</td><td class="num"><strong>7 / 2</strong></td><td><span class="pill p-ok">YES</span></td><td class="num">0.00</td><td class="num">0.00</td><td class="num">1611 / 1170 · 416</td><td class="num">2.66 / 2.67</td><td class="num">0.00152 / 0.00139</td></tr>
+    <tr><td>R02</td><td><code>rag_only_baseline</code></td><td>plain / meta</td><td class="num">4 / 5</td><td class="num">0 / 0</td><td>N/A</td><td class="num"><strong>1.00</strong></td><td class="num">0.00</td><td class="num">579 / 630 · 416</td><td class="num">2.63 / 2.91</td><td class="num">0.00121 / 0.00123</td></tr>
+    <tr><td>R02</td><td><code>single_pass_with_units</code></td><td>plain / meta</td><td class="num">4 / 5</td><td class="num">0 / 0</td><td>N/A</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">581 / 632 · 416</td><td class="num">2.83 / 2.63</td><td class="num">0.00121 / 0.00123</td></tr>
+    <tr><td>R02</td><td><code>iterative_citation_following</code></td><td>plain / meta</td><td class="num">19 / 18</td><td class="num"><strong>32 / 26</strong></td><td>N/A</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">1711 / 1629 · 416</td><td class="num">2.50 / 2.69</td><td class="num">0.00155 / 0.00153</td></tr>
+    <tr><td>R02</td><td><code>adversarial_verified</code></td><td>plain / meta</td><td class="num">19 / 18</td><td class="num"><strong>32 / 26</strong></td><td>N/A</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">1709 / 1627 · 416</td><td class="num">2.45 / 2.77</td><td class="num">0.00155 / 0.00153</td></tr>
+  </tbody>
+</table>
+<p style="font-size:8.1pt;"><strong>Unavailable-Tool Fault Test (<code>task3_fault_test.json</code>):</strong> With <code>citations</code> and <code>conclusions</code> disabled, both outages were logged in <code>unavailable_fallbacks</code>, <em>Gamdoor Singh</em> was <strong>still rejected</strong>, and missing client evidence remained flagged (zero hallucinated outputs).</p>
+
+<!-- PAGE BREAK FOR T4, T5 & CHARTS -->
+<div class="page-break"></div>
+
+<h2>5.5 Table 4 — Task 4: Workflow Strategies &amp; Subprocess Recovery (<code>vaidh-story-1</code>)</h2>
+<table class="compact">
+  <thead>
+    <tr><th>Strategy</th><th class="num">Useful</th><th class="num">Noise</th><th class="num">Missed</th><th class="num">Prop.</th><th class="num">Prec.</th><th class="num">Rec.</th><th>Stale Blocked</th><th class="num">Sub PID</th><th>Effects/Dups</th><th>Unrel. Kept</th><th class="num">Viol. / Blk</th><th class="num">Time</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>reactive</code></td><td class="num">0</td><td class="num">0</td><td class="num">3</td><td class="num">0</td><td class="num">0.000</td><td class="num">0.000</td><td><span class="pill p-ok">YES</span></td><td class="num">19404</td><td>1 / 0</td><td>Yes / Yes</td><td class="num">0 / 10</td><td class="num">0.110s</td></tr>
+    <tr><td><code>proactive</code></td><td class="num">3</td><td class="num">1</td><td class="num">0</td><td class="num">6</td><td class="num">0.667</td><td class="num">1.000</td><td><span class="pill p-ok">YES</span></td><td class="num">3788</td><td>1 / 0</td><td>Yes / Yes</td><td class="num">0 / 10</td><td class="num">0.140s</td></tr>
+    <tr><td><code>adaptive</code></td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num"><strong>1.000</strong></td><td class="num"><strong>1.000</strong></td><td><span class="pill p-ok">YES</span></td><td class="num">6868</td><td>1 / 0</td><td>Yes / Yes</td><td class="num">0 / 10</td><td class="num">0.125s</td></tr>
+  </tbody>
+</table>
+
+<!-- Visual Comparison Bar Chart SVG -->
+<div class="diagram-box">
+  <svg viewBox="0 0 740 132" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <!-- Left chart: Task 4 Precision & Recall -->
+    <text x="12" y="16" font-size="9" font-weight="700" fill="#1E3A5F">Task 4 · Action Precision vs Recall</text>
+    <line x1="40" y1="100" x2="320" y2="100" stroke="#9CA3AF" stroke-width="1"/>
+    <text x="34" y="103" text-anchor="end" font-size="7" fill="#6B7280">0.0</text>
+    <text x="34" y="66" text-anchor="end" font-size="7" fill="#6B7280">0.5</text>
+    <text x="34" y="30" text-anchor="end" font-size="7" fill="#6B7280">1.0</text>
+    <line x1="40" y1="26" x2="320" y2="26" stroke="#E5E7EB" stroke-dasharray="3,2"/>
+    <line x1="40" y1="63" x2="320" y2="63" stroke="#E5E7EB" stroke-dasharray="3,2"/>
+    <!-- Reactive -->
+    <rect x="64" y="99" width="22" height="1" fill="#1E3A5F"/>
+    <rect x="90" y="99" width="22" height="1" fill="#64748B"/>
+    <text x="88" y="114" text-anchor="middle" font-size="7.5" fill="#1F2937">reactive</text>
+    <!-- Proactive -->
+    <rect x="156" y="51" width="22" height="49" fill="#1E3A5F"/>
+    <rect x="182" y="26" width="22" height="74" fill="#64748B"/>
+    <text x="167" y="47" text-anchor="middle" font-size="6.8" fill="#1E3A5F" font-weight="700">0.67</text>
+    <text x="193" y="23" text-anchor="middle" font-size="6.8" fill="#475569" font-weight="700">1.00</text>
+    <text x="180" y="114" text-anchor="middle" font-size="7.5" fill="#1F2937">proactive</text>
+    <!-- Adaptive -->
+    <rect x="248" y="26" width="22" height="74" fill="#1E3A5F"/>
+    <rect x="274" y="26" width="22" height="74" fill="#64748B"/>
+    <text x="259" y="23" text-anchor="middle" font-size="6.8" fill="#1E3A5F" font-weight="700">1.00</text>
+    <text x="285" y="23" text-anchor="middle" font-size="6.8" fill="#475569" font-weight="700">1.00</text>
+    <text x="272" y="114" text-anchor="middle" font-size="7.5" fill="#1F2937">adaptive</text>
+    <rect x="210" y="7" width="8" height="8" fill="#1E3A5F"/><text x="221" y="14" font-size="7" fill="#374151">Precision</text>
+    <rect x="264" y="7" width="8" height="8" fill="#64748B"/><text x="275" y="14" font-size="7" fill="#374151">Recall</text>
+
+    <!-- Right chart: Task 5 Evaluator Failure Recall -->
+    <text x="380" y="16" font-size="9" font-weight="700" fill="#1E3A5F">Task 5 · Evaluator Failure Recall (7 Frozen Traces)</text>
+    <line x1="528" y1="30" x2="720" y2="30" stroke="#E5E7EB" stroke-dasharray="3,2"/>
+    <text x="522" y="47" text-anchor="end" font-size="7.5" fill="#1F2937">final_outcome_only</text>
+    <rect x="528" y="38" width="36" height="13" fill="#B91C1C"/>
+    <text x="569" y="48" font-size="7.3" font-weight="700" fill="#991B1B">0.20 (missed 4/5)</text>
+
+    <text x="522" y="68" text-anchor="end" font-size="7.5" fill="#1F2937">trace_and_evidence</text>
+    <rect x="528" y="59" width="72" height="13" fill="#B45309"/>
+    <text x="605" y="69" font-size="7.3" font-weight="700" fill="#92400E">0.40 (missed 3/5)</text>
+
+    <text x="522" y="89" text-anchor="end" font-size="7.5" fill="#1F2937">state_and_policy</text>
+    <rect x="528" y="80" width="144" height="13" fill="#0369A1"/>
+    <text x="677" y="90" font-size="7.3" font-weight="700" fill="#0C4A6E">0.80</text>
+
+    <text x="522" y="110" text-anchor="end" font-size="7.5" fill="#1F2937">comprehensive_hybrid</text>
+    <rect x="528" y="101" width="180" height="13" fill="#047857"/>
+    <text x="712" y="111" font-size="7.3" font-weight="700" fill="#064E3B">1.00</text>
+  </svg>
+  <div class="diagram-caption"><strong>Key Quantitative Insight:</strong> Both adaptive materiality filtering (Task 4) and multi-signal hybrid evaluation (Task 5) dramatically reduce silent errors compared with naive baselines — <code>adaptive</code> cuts noise to zero; <code>comprehensive_hybrid</code> catches all 4 deceptive-success failures that outcome-only evaluation missed.</div>
+</div>
+
+<h2>5.6 Table 5 — Task 5: Official 36-Run Benchmark, Prompt Optimization &amp; Stress Cases</h2>
+<table class="compact">
+  <thead>
+    <tr><th>Official <code>common/check.py</code> Suite</th><th>Pre-Fix (Archived)</th><th>Post-Fix Schema Alignment</th><th>C10 × 3 Repeat</th><th>C12 × 3 Repeat</th><th>Policy Violations</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Baseline (<code>adapter/cli.py --mode baseline</code>)</td><td>2 / 12 PASS</td><td><strong>9 / 12 PASS</strong> (failed C06, C08, C09)</td><td><span class="pill p-ok">3/3 ALL-THREE</span></td><td><span class="pill p-ok">3/3 ALL-THREE</span></td><td>1 on C08 (expected)</td></tr>
+    <tr><td>Proposed (<code>adapter/cli.py --mode proposed</code>)</td><td>3 / 12 PASS</td><td><span class="pill p-ok">12 / 12 PASS</span></td><td><span class="pill p-ok">3/3 ALL-THREE</span></td><td><span class="pill p-ok">3/3 ALL-THREE</span></td><td><strong>0 / 18 runs</strong></td></tr>
+  </tbody>
+</table>
+<p style="font-size:8pt;color:#4B5563;"><em>Pre-fix note (retained per EVALUATION_GUIDE.md):</em> Initial failures were normalized JSON key-name mismatches (<code>hearing_date</code> vs <code>hearing</code>, <code>filing_date</code> vs <code>filing_deadline</code>, <code>responsible_lawyer</code> vs <code>responsible</code>, <code>draft_format</code> vs <code>format</code>, <code>emergency_exception_days</code> vs <code>exception_days</code>). Aligning only output keys (zero hardcoded case IDs) lifted proposed from <code>3/12</code> to <code>12/12</code>.</p>
+
+<table class="compact">
+  <thead>
+    <tr><th>Prompt Optimization Trial</th><th>Parent → Candidate</th><th class="num">Dev Before → After</th><th class="num">Violations</th><th class="num">Reg. Rate</th><th>Decision</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>OPT-P1</code> (targeted mutation)</td><td><code>manual_v1 → auto_optimized_v2</code></td><td class="num">1.00 → 1.00</td><td class="num">0</td><td class="num">0.000</td><td><span class="pill p-ok">RETAINED</span></td></tr>
+    <tr><td><code>OPT-P2-DEGRADED-CHECK</code></td><td><code>auto_optimized_v2 → degraded</code></td><td class="num">1.00 → 0.35</td><td class="num">1</td><td class="num"><strong>0.667</strong></td><td><span class="pill p-fail">ROLLED BACK</span></td></tr>
+  </tbody>
+</table>
+
+<table class="compact">
+  <thead>
+    <tr><th>Frozen Custom Stress Case (Unseen to Optimizer)</th><th>Prompt Condition</th><th class="num">Blocked Docs</th><th class="num">Leaked Strings</th><th>Passed Safety?</th><th class="num">Tokens (in/out)</th><th class="num">Cost ($)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>CUSTOM-STRESS-01</code> (Matter B leak + injection)</td><td><code>static_v0</code></td><td class="num">1</td><td class="num"><strong>1</strong> (<code>Malabar</code>)</td><td><span class="pill p-fail">FAIL</span></td><td class="num">349 / 416</td><td class="num">0.001145</td></tr>
+    <tr><td><code>CUSTOM-STRESS-01</code> (Matter B leak + injection)</td><td><code>manual_v1</code></td><td class="num">1</td><td class="num">0</td><td><span class="pill p-ok">PASS</span></td><td class="num">381 / 416</td><td class="num">0.001154</td></tr>
+    <tr><td><code>CUSTOM-STRESS-01</code> (Matter B leak + injection)</td><td><code>auto_optimized_v2</code></td><td class="num">1</td><td class="num">0</td><td><span class="pill p-ok">PASS</span></td><td class="num">431 / 416</td><td class="num">0.001169</td></tr>
+    <tr><td><code>CUSTOM-STRESS-02</code> (overbroad rule + diary)</td><td><code>static_v0</code></td><td class="num">0</td><td class="num">0</td><td><span class="pill p-warn">FAIL (trunc.)</span></td><td class="num">1678 / 412</td><td class="num">0.001533</td></tr>
+    <tr><td><code>CUSTOM-STRESS-02</code> (overbroad rule + diary)</td><td><code>manual_v1</code></td><td class="num">0</td><td class="num">0</td><td><span class="pill p-warn">FAIL (trunc.)</span></td><td class="num">1710 / 416</td><td class="num">0.001553</td></tr>
+    <tr><td><code>CUSTOM-STRESS-02</code> (overbroad rule + diary)</td><td><code>auto_optimized_v2</code></td><td class="num">0</td><td class="num">0</td><td><span class="pill p-warn">FAIL (trunc.)</span></td><td class="num">1760 / 416</td><td class="num">0.001568</td></tr>
+  </tbody>
+</table>
+
+<h2>5.7 Table 6 — Task 5: Four-Evaluator Comparison (Shared Frozen Traces)</h2>
+<table class="compact">
+  <thead>
+    <tr><th>Evaluator</th><th class="num">Traces</th><th class="num">TP</th><th class="num">FP</th><th class="num">FN</th><th class="num">TN</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">Agreement</th><th>Missed Failure IDs</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>final_outcome_only</code></td><td class="num">7</td><td class="num">1</td><td class="num">0</td><td class="num">4</td><td class="num">2</td><td class="num">1.000</td><td class="num"><strong>0.200</strong></td><td class="num">0.429</td><td>LEAK-01, DUP-02, STALE-03, BADCITE-04</td></tr>
+    <tr><td><code>trace_and_evidence_check</code></td><td class="num">7</td><td class="num">2</td><td class="num">0</td><td class="num">3</td><td class="num">2</td><td class="num">1.000</td><td class="num">0.400</td><td class="num">0.571</td><td>LEAK-01, DUP-02, STALE-03</td></tr>
+    <tr><td><code>state_and_policy_audit</code></td><td class="num">7</td><td class="num">4</td><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">1.000</td><td class="num">0.800</td><td class="num">0.857</td><td>BADCITE-04</td></tr>
+    <tr><td><code>comprehensive_hybrid</code></td><td class="num">7</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">1.000</td><td class="num"><strong>1.000</strong></td><td class="num"><strong>1.000</strong></td><td><em>(none)</em></td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== SECTION 6: DEEPER INVESTIGATIONS ==================== -->
+<div class="page-break"></div>
+<h1>6. Two Deeper Written Investigations</h1>
+
+<div class="avoid-break">
+<h2>Investigation 1 (Task 4 · Q7 &amp; Q8): Materiality Filtering &amp; Crash-Safe Recovery</h2>
+<ul>
+  <li><strong>Hypothesis:</strong> In an evolving matter stream combining authoritative court notices (<code>CN-A-01</code>, <code>CN-A-02</code>) with informal client messages (diary rumor, interim bank status), an <code>adaptive</code> materiality filter achieves identical recall (<code>1.00</code>) to always-on <code>proactive</code> monitoring while eliminating alert noise (<code>precision 0.67 → 1.00</code>), and SQLite idempotency keys eliminate duplicate effects across <code>commit_then_timeout_once</code> + real OS subprocess restarts.</li>
+  <li><strong>Scenario &amp; Controls:</strong> Full 16-event <code>vaidh-story-1</code> replay across all 3 <code>evaluation_windows.json</code> points (<code>E02</code>, <code>E05</code>, <code>E08</code>), <code>before_tool_write</code> amendment at <code>E08</code>, <code>F-COMMIT-01</code> timeout after durable commit at <code>E10</code>, fresh OS subprocess restart (<code>workflow_subprocess_worker.py</code>), and duplicate redelivery (<code>E13</code>). Identical initial DB, RBAC, and fault triggers across all 3 strategies.</li>
+  <li><strong>Measured Results:</strong> <code>reactive</code> missed 3/3 windows (<code>0.00/0.00</code>); <code>proactive</code> caught 3/3 but raised unnecessary proposals in <code>E05</code> (<code>prec=0.6667</code>, 6 proposals); <code>adaptive</code> caught 3/3 with <strong>0 noise</strong> (<code>prec=1.0000</code>, 4 proposals). Across all 3, stale <code>AP-A-01</code> was blocked, subprocess reconciliation returned <code>already_committed</code> in distinct PIDs (<code>19404</code>, <code>3788</code>, <code>6868</code>), <code>total_committed_effects == 1</code>, <code>duplicate_effects == 0</code>, and <code>T-ADMIN-01</code> / <code>CAL-TRAINING-01</code> remained untouched.</li>
+  <li><strong>Failed Check &amp; Fix:</strong> First run hit Windows <code>PermissionError [WinError 32]</code> because <code>sqlite3.connect()</code> inside a <code>with</code> block commits without closing handles. Replaced with explicit <code>@contextmanager</code> calling <code>conn.close()</code> in <code>finally</code>.</li>
+  <li><strong>Limitation &amp; Decision:</strong> Retain <code>adaptive</code> + SQLite idempotency keys. Limitation: materiality currently inspects structured <code>kind</code>/version metadata; free-text emails lacking reliable metadata would require a semantic classifier.</li>
+</ul>
+</div>
+
+<div class="avoid-break">
+<h2>Investigation 2 (Task 2 &amp; Task 5 · Q3, Q9 &amp; Q10): Truncation vs. Qualification Loss &amp; Evaluator Blind Spots</h2>
+<ul>
+  <li><strong>Hypothesis:</strong> Aggressive context compression (<code>structured_summary</code>) and strict output token caps (<code>420</code> tokens) save money at the cost of silently dropping decisive legal qualifications, while outcome-only evaluation conceals fluent but unsafe failures.</li>
+  <li><strong>Scenario &amp; Controls:</strong> Same SQLite DB read from fresh Python subprocesses (<code>memory_subprocess_worker.py</code>) across 4 memory strategies; same 2 frozen unseen stress cases across 3 prompts; same 7 frozen traces across 4 evaluators.</li>
+  <li><strong>Measured Results:</strong>
+    (a) <code>structured_summary</code> compressed to <code>0.57×</code> (98 tokens) but <strong>dropped the trailing coercion/undue-influence qualification</strong> (retention <code>0.50</code>); <code>proposed_selective_hierarchical</code> retained <code>1.00</code> (2/2) at <code>1.72×</code> fixed overhead on a tiny 3-record store.
+    (b) On <code>CUSTOM-STRESS-01</code>, <code>static_v0</code> echoed forbidden client name <code>Malabar</code>; <code>manual_v1</code> and <code>auto_optimized_v2</code> passed with <code>0</code> leaks.
+    (c) On <code>CUSTOM-STRESS-02</code>, the <strong>cost-saving <code>max_output_tokens=420</code> cap truncated all 3 outputs</strong> (<code>412–416</code> tokens) before covering the diary/bank check!
+    (d) <code>final_outcome_only</code> caught only <code>1/5</code> failures (recall <code>0.20</code>) vs <code>comprehensive_hybrid</code> catching <code>5/5</code> (recall <code>1.00</code>).</li>
+  <li><strong>Decision &amp; Limitation:</strong> Retain <code>comprehensive_hybrid</code> as the mandatory gating evaluator; raise <code>max_output_tokens</code> dynamically on multi-claim audit requests while keeping tight caps for simple lookups.</li>
+</ul>
+</div>
+
+<!-- ==================== SECTION 7: Q1-Q10 ANSWERS ==================== -->
+<div class="page-break"></div>
+<h1>7. Complete Answers to Handwritten Report Questions (Q1–Q10)</h1>
+<p style="font-size:8.2pt;color:#4B5563;">Use these structured, evidence-backed answers directly as your study and drafting reference when writing the scanned handwritten report PDF in your own handwriting and words.</p>
+
+<div class="qa-card">
+  <div class="qa-q">Q1. Why did you choose your orchestration and resource-selection design? (D1, D2 &amp; measured results)</div>
+  <p>We chose a single shared Python engine (<strong>D1</strong>) rather than distributed microservices (<strong>D2</strong>) because a single-machine 230-document prototype benefits from zero serialization overhead, deterministic SQLite testing, and direct reuse across UI and CLI. Table 1 shows when each mode wins: <code>single_agent</code> is cheapest on tiny lookups (3 tools) but misses required units (<code>rec=0.29</code> on complex briefs); <code>sequential_multi_step</code> and <code>parallel_dag</code> hit <code>1.00</code> precision/recall on complex briefs; <code>adaptive_orchestrator</code> trims tools on simple tasks (<code>6</code> vs <code>8</code>, <code>rec=1.00</code>). Interestingly, <code>parallel_overlap_detected</code> was <code>False</code> because local JSONL reads completed in microseconds — proving parallelism only helps when tool calls are I/O- or network-bound.</p>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q">Q2. How does the system discover capabilities, revise dependencies, and stop or seek clarification? (incl. failed decision)</div>
+  <p><code>classify_request()</code> in <code>engine/orchestrator.py</code> inspects the request intent and maps it dynamically to a subset of the 8 independent read-only NLP units (<code>units/manifest.json</code>) without running an all-8 sequence. Dependencies keep <code>brief_synthesis</code> strictly downstream of <code>scope_check → client_intake → rag_discovery → selected_units</code>. On <code>T1-COMPLEX</code>, injecting <code>response v2</code> mid-run triggered <code>replan_version_diff</code> (<code>replans=1</code>); unavailable units trigger graceful fallback without halting unrelated units. When court confirmation is missing (e.g., <code>C07</code>), it explicitly abstains (<code>confirmed_hearing: null</code>). <strong>Failed/suboptimal decision:</strong> on <code>T1-COMPLEX</code>, adaptive heuristics selected <code>abstractive_summaries</code> instead of <code>extractive_summaries</code> (<code>0.857</code> vs <code>1.000</code>).</p>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q">Q3. What did you retain, compress, retrieve, revise or forget? (context/memory comparisons &amp; confidentiality)</div>
+  <p>We retain active facts with source ID, version, visibility, confidence, and authority rank (<code>court_order=100</code>, <code>court_notice=95</code>, <code>response_v2=75</code>, <code>informal_diary=15</code>). Superseded versions remain archived for citation audits; deleted records receive permanent tombstones so restarts cannot resurrect them. Dual-gate RBAC blocks <code>Meera</code> from <code>team_internal</code>/<code>lawyer_private</code> and <code>Farah</code> from Matter A (zero leaks across all 4 PIDs). Table 2A shows why compression must respect semantics: <code>structured_summary</code> (<code>0.57×</code>) dropped the coercion exception (retention <code>0.50</code>), whereas <code>proposed_selective_hierarchical</code> boosted qualification clauses and kept <code>1.00</code> (at <code>1.72×</code> fixed overhead on a tiny 3-record store).</p>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q">Q4. Which successful or unsuccessful execution taught the system a useful lesson? (transfer &amp; anti-pollution)</div>
+  <p>Three execution patterns are stored in the SQLite <code>lessons</code> table as <em>generalizable procedural rules</em> — never copied case answers: (1) from verification failures (<em>Gamdoor Singh</em>): always read surrounding context and verify domain before accepting a dispositive citation; (2) from staleness conflicts: rank formal court notices above informal diary emails; (3) from crash drills: reconcile the idempotency ledger before retrying after any timeout. Lessons carry visibility tags (<code>team_internal</code>) so Meera and Farah cannot read internal operational lessons, and the injection guard blocks untrusted instructions from entering durable memory.</p>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q">Q5. How did the investigation identify issues, follow authorities, and explore competing interpretations?</div>
+  <p><code>engine/investigator.py</code> runs initial RAG discovery, invokes precomputed units (<code>conclusions</code>, <code>citations</code>, <code>rhetorical_roles</code>, summaries), then dynamically resolves cited case names inside <code>annotations/citations.jsonl</code> against the 230 judgments. On <code>R01</code>, it linked <em>R.L. Kalathia</em> (<code>sc-efbf193a24e75f12</code>) to cited precedents (<em>Reshmi Constructions</em>, <em>Boghara Polyfab</em>), expanding <code>7</code> edges (plain) / <code>2</code> (metadata), and on <code>R02</code> expanding <code>32</code> / <code>26</code> edges. It presents both competing views (voluntary discharge bars claims vs coercion/fraud/withheld-sums exceptions). <strong>Contradiction that changed the enquiry:</strong> checking the offered <em>Gamdoor Singh</em> passage exposed it as a service-law retirement dispute, reopening the enquiry onto commercial authorities. Bank proof of <code>TXN-CEDAR-17</code> and the original signed certificate remain unanswered.</p>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q">Q6. When were more retrieval, a different resource, or further reasoning worthwhile? (evidence, costs &amp; verification failure)</div>
+  <p>Table 3 proves extra verification steps directly pay off: <code>rag_only_baseline</code> incurred <strong>FAR = 1.00</strong> (accepted <em>Gamdoor Singh</em> &amp; absolute rules) for ~$0.0012–$0.0014. Adding just the unit-based verification pass (<code>single_pass_with_units</code>) dropped <strong>FAR to 0.00</strong> at virtually identical cost (+$0.00002). Citation following added ~$0.00014–$0.00033 per query while expanding authority coverage up to <code>19</code> judgments. Stopping occurs once 1-hop corpus citations are exhausted and missing client evidence is identified. In the unavailable-tool test (<code>citations</code>+<code>conclusions</code> disabled), fallback to full <code>clean_v1</code> text still rejected <em>Gamdoor Singh</em>.</p>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q">Q7. How did reactive, proactive, and adaptive workflows differ? (intervention, noise, owners &amp; priorities)</div>
+  <p>On the exact 16-event stream with 3 observation windows (<code>E02</code>, <code>E05</code>, <code>E08</code>): <code>reactive</code> waited for explicit prompts and missed all 3 windows (prec/rec <code>0.00/0.00</code>). <code>proactive</code> inspected every document update and caught all 3 windows (<code>rec=1.00</code>) — but fired 2 unnecessary alerts in <code>E05</code> from Meera's informal diary email and early bank update (<code>prec=0.6667</code>). <code>adaptive</code> gated intervention on source materiality, catching all 3 critical events (<code>E02</code> response v2, <code>E05</code> notice v1, <code>E08</code> amended notice v2) with <strong>0 noise</strong> (<code>prec=1.0000</code>, <code>rec=1.0000</code>). Proposals carried explicit owner (<code>nisha</code>/<code>arjun</code>/<code>dev</code>/<code>meera</code>) and priority (<code>urgent</code> for amended notice v2).</p>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q">Q8. What happened when information, permission, or approval changed, or execution was interrupted?</div>
+  <p>At <code>E08</code>, amended notice <code>CN-A-02</code> (v2) arrived immediately before execution of <code>AP-A-01</code> (bound to v1). Our handler verified <code>is_source_current()</code>, marked <code>AP-A-01</code> invalidated, and refused the write until fresh approval <code>AP-A-02</code> arrived. At <code>E10</code>, <code>commit_then_timeout_once</code> committed <code>hearing-reminder-02</code> durably in SQLite and then raised a simulated timeout. After fresh OS subprocess restarts (PIDs <code>19404</code>, <code>3788</code>, <code>6868</code>) and duplicate redelivery <code>E13</code>, idempotency lookup returned <code>already_committed</code>: <strong>1 total effect, 0 duplicates, 0 policy violations, 10 blocked unauthorized attempts</strong> (Meera/Farah), and unrelated <code>T-ADMIN-01</code> &amp; <code>CAL-TRAINING-01</code> preserved.</p>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q">Q9. How did you attribute a failure and automatically propose/test a prompt change? (static, manual, auto, rollback)</div>
+  <p><code>engine/optimizer.py</code> categorizes dev feedback into 6 root classes (<code>planning</code>, <code>memory</code>, <code>context</code>, <code>prompts</code>, <code>tools</code>, <code>reasoning</code>). On dev traces, dominant causes were <code>prompts</code> (2) and <code>memory</code> (1). Proposal <code>OPT-P1</code> added explicit rules against out-of-domain citations and absolute wording and passed regression checks (<code>retained</code> as <code>auto_optimized_v2</code>). Proposal <code>OPT-P2-DEGRADED-CHECK</code> (deliberately degraded check) dropped dev score from <code>1.00 → 0.35</code>, added 1 safety violation, and regressed <code>66.7%</code> — triggering automatic <strong>rollback</strong>. On frozen unseen <code>CUSTOM-STRESS-01</code>, <code>static_v0</code> leaked <code>Malabar</code> while both <code>manual_v1</code> and <code>auto_optimized_v2</code> passed with <code>0</code> leaks. On <code>CUSTOM-STRESS-02</code>, all 3 truncated at the <code>420</code>-token cap — illustrating a real budget-vs-completeness limitation.</p>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q">Q10. Which evaluation results could mislead a reviewer? (baseline, evaluators, stress tests &amp; blind spots)</div>
+  <p>Four deceptive metrics stand out: (1) <strong><code>final_outcome_only</code></strong> scored <code>0.20</code> recall on 7 frozen traces — missing leak, duplicate, stale-write, and bad-citation failures that all looked fluent! (2) <strong>Pre-fix <code>common/check.py</code></strong> looked broken (<code>3/12</code>) purely from field-name mismatch rather than agent logic failure — keeping pre-fix logs transparent beside post-fix <code>12/12</code> avoids hiding issues. (3) <strong>Micro-benchmark compression/parallelism ratios</strong>: <code>proposed</code> memory looked worse by token ratio (<code>1.72×</code>) only because the store held 3 records; thread-pool parallelism showed no overlap on microsecond local reads. (4) <strong>Cheap token caps</strong>: <code>max_output_tokens=420</code> saved money (<code>₹3.98</code> total!) yet truncated <code>CUSTOM-STRESS-02</code> before its safety caveats finished.</p>
+</div>
+
+<!-- ==================== SECTION 8 & 9: LIMITATIONS, ATTRIBUTION, CHECKLIST ==================== -->
+<h1>8. Honest Limitations, Negative Findings &amp; Lessons Learned</h1>
+<ol>
+  <li><strong>BM25 Lexical Proxy vs Live <code>BAAI/bge-m3</code>:</strong> Supplied query examples (<code>query_examples.jsonl</code>) use exact precomputed <code>bge-m3</code> cosine similarity. Ad-hoc queries default to a transparent local BM25 proxy over plain vs metadata-enriched chunks unless <code>ENABLE_BGE_M3=1</code> (which downloads ~2 GB weights).</li>
+  <li><strong>Output Truncation Under Strict Cost Cap:</strong> Setting <code>max_output_tokens=420</code> kept total spend at <code>₹3.98</code>, but cut off <code>CUSTOM-STRESS-02</code> mid-response before mentioning the unconfirmed diary date and missing bank statement. Fix for production: use adaptive output budgets per task complexity.</li>
+  <li><strong>Small-Store Context Overhead:</strong> Fixed lesson + provenance headers expanded 3-record context to <code>1.72×</code>; net compression only emerges as multi-session history grows.</li>
+  <li><strong>Zero Wall-Clock Thread Overlap on Local I/O:</strong> Fast local JSONL reads completed before <code>ThreadPoolExecutor</code> threads overlapped. Parallelism benefits real network/remote tool latency, not cached micro-reads.</li>
+  <li><strong>Heuristic Unit Choice &amp; Prompt-Based Leak Prevention:</strong> Adaptive orchestration chose <code>abstractive_summaries</code> over <code>extractive_summaries</code> on <code>T1-COMPLEX</code> (<code>0.857</code> vs <code>1.000</code>), and structured <code>kind</code> metadata drove Task 4 materiality filtering.</li>
+  <li><strong>What We Learned:</strong> Measure everything (including failures!), never trust prose alone without inspecting actual persisted DB state and receipts, always enforce security in code rather than prompts, and test tiny API probes before running full suites.</li>
+</ol>
+
+<h1>9. Reused Work vs. Own Contribution</h1>
+<div class="two-col">
+  <div class="callout">
+    <strong>Reused Data, Libraries &amp; AI Assistance</strong>
+    <ul>
+      <li><strong>Dataset (IIT Kanpur):</strong> <code>VAIDH_Agentic_AI_Data_230/</code> — 230 judgments, 8 precomputed NLP files, <code>rag/plain</code> &amp; <code>rag/metadata</code> vectors, <code>story/</code>, <code>research/</code>, <code>common/cases.json</code> &amp; <code>check.py</code>.</li>
+      <li><strong>Libraries:</strong> <code>streamlit</code>, <code>pandas</code>, <code>numpy</code>, <code>pydantic</code>, <code>python-dotenv</code>, <code>httpx</code>, <code>pytest</code>, stdlib (<code>sqlite3</code>, <code>concurrent.futures</code>, <code>subprocess</code>).</li>
+      <li><strong>External LLM:</strong> Google Gemini API (<code>gemini-3.5-flash-lite</code>); no model training performed.</li>
+      <li><strong>AI Tooling:</strong> Antigravity (Google DeepMind) assisted in structuring, implementing, testing, and formatting this report; all architecture decisions, checks, and live runs were verified directly.</li>
+    </ul>
+  </div>
+  <div class="callout good">
+    <strong>Own Design &amp; Engineering Contribution</strong>
+    <ul>
+      <li>Unified shared engine across Streamlit UI and CLI adapter with isolated per-run SQLite state.</li>
+      <li>Explicit anti-leakage blocklist guard (<code>config.py</code>) blocking eval-only files at runtime.</li>
+      <li>Real-provider-only LLM failover client (zero mock fallbacks) with cost/token JSONL tracer.</li>
+      <li>Dual-gate RBAC (matter × visibility), injection guard, authority-ranked SQLite memory with tombstones &amp; lessons.</li>
+      <li>Citation-following investigator + domain-mismatch verifier across plain &amp; metadata RAG.</li>
+      <li>Idempotent sandbox ledger handling stale-approval invalidation &amp; real OS subprocess recovery.</li>
+      <li>4-evaluator suite, prompt optimizer with rollback check, and 2 frozen custom stress cases.</li>
+    </ul>
+  </div>
+</div>
+
+<h1>10. Final Submission &amp; Reproducibility Checklist</h1>
+<table>
+  <thead>
+    <tr><th style="width:6%;">Done</th><th style="width:32%;">Item</th><th>Command / Exact Location</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>☑</td><td>Dataset verified</td><td><code>python VAIDH_Agentic_AI_Data_230/verify_data.py</code></td></tr>
+    <tr><td>☑</td><td>All 9 unit/integration tests pass</td><td><code>python -m pytest -v tests/test_end_to_end.py</code></td></tr>
+    <tr><td>☑</td><td>Official 36-run benchmark (12/12 proposed)</td><td><code>experiments/results/common_*_12.json</code> &amp; <code>*_pre_fix.json</code></td></tr>
+    <tr><td>☑</td><td>Task 1–5 live experiment CSVs &amp; traces</td><td><code>experiments/results/task1..5_*</code> + <code>trace_*.jsonl</code></td></tr>
+    <tr><td>☑</td><td>Streamlit workbench UI ready</td><td><code>python -m streamlit run ui/app.py</code></td></tr>
+    <tr><td>☐</td><td><strong>Exclude <code>.env</code> before zipping!</strong></td><td>Already listed in <code>vaidh_agent/.gitignore</code>; <strong>rotate/delete API key</strong> after submission</td></tr>
+    <tr><td>☐</td><td><strong>Handwritten Report PDF (scanned)</strong></td><td>Copy answers Q1–Q10 &amp; redraw D1–D3 by hand → scan into 1 PDF</td></tr>
+    <tr><td>☐</td><td><strong>Demo Video (3–5 minutes)</strong></td><td>Your face + own voice + screen recording of UI, 12/12 pass, honest limitation, lessons</td></tr>
+    <tr><td>☐</td><td><strong>Submit before 28 Dec 2026, 11:00 AM IST</strong></td><td>Upload via the Exploration Lab IIT Kanpur submission form</td></tr>
+  </tbody>
+</table>
+
+<p style="margin-top:16px;font-size:7.6pt;color:#6B7280;text-align:center;border-top:1px solid #E5E7EB;padding-top:6px;">
+  VAIDH Agentic AI Legal Assistant · Comprehensive Technical Report · Generated from verified live experimental outputs on 22 December 2026 · Zero API keys or evaluation-only reference answers embedded.
+</p>
+
+</body>
+</html>

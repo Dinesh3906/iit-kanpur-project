@@ -1,0 +1,328 @@
+{
+  "schema_version": "vaidh-research-1",
+  "scoring_only": true,
+  "scope": "Source-grounded assessment of these supplied historical texts and fictional records; not an exhaustive statement of current law.",
+  "evidence": [
+    {
+      "evidence_id": "RE01",
+      "source_kind": "court",
+      "document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 14452,
+      "end": 14632,
+      "text": "(i) Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\".",
+      "source_text_sha256": "efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f",
+      "role_in_reference": "qualification to absolute-bar claim"
+    },
+    {
+      "evidence_id": "RE02",
+      "source_kind": "court",
+      "document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 8763,
+      "end": 8961,
+      "text": "Merely because the plaintiff had accepted the final bill, it cannot be deprived of its right to claim damages if it had incurred additional amount and able to prove the same by acceptable materials.",
+      "source_text_sha256": "efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f",
+      "role_in_reference": "evidential requirement, not automatic entitlement"
+    },
+    {
+      "evidence_id": "RE03",
+      "source_kind": "court",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 63261,
+      "end": 63937,
+      "text": "(v) A claimant makes a claim for a huge sum, by way of damages. The respondent disputes the claim. The claimant who is keen to have a settlement and avoid litigation, voluntarily reduces the claim and requests for settlement. The respondent agrees and settles the claim and obtains a full and final discharge voucher. Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice. There was no threat, coercion or compulsion by the respondent. Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.",
+      "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+      "role_in_reference": "competing voluntary-settlement illustration"
+    },
+    {
+      "evidence_id": "RE04",
+      "source_kind": "court",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 61511,
+      "end": 62466,
+      "text": "(iii) A contractor executes the work and claims payment of say Rupees Ten Lakhs as due in terms of the contract. The employer admits the claim only for Rupees six lakhs and informs the contractor either in writing or orally that unless the contractor gives a discharge voucher in the prescribed format acknowledging receipt of Rupees Six Lakhs in full and final satisfaction of the contract, payment of the admitted amount will not be released. The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement. In such a case, the discharge is under economic duress on account of coercion employed by the employer. Obviously, the discharge voucher cannot be considered to be voluntary or as having resulted in discharge of the contract by accord and satisfaction. It will not be a bar to arbitration.",
+      "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+      "role_in_reference": "conditional release of admitted dues illustration"
+    },
+    {
+      "evidence_id": "RE05",
+      "source_kind": "court",
+      "document_id": "sc-d49d61fc4803b680",
+      "source_version": "clean_v1",
+      "start": 22230,
+      "end": 22630,
+      "text": "Each case, therefore, is required to be considered on its own facts. Further, necessitas non habet legem is an old age maxim which means necessity knows no law. A person may sometimes have to succumb to the pressure of other party to the bargain who is on a stronger position. We may, however, hasten to add that such a case has to be made out and proved before the Arbitrator for obtaining an award.",
+      "source_text_sha256": "d49d61fc4803b680a2e0d9f519fcc60ba51d34fe4431cd1948ff0e96e8856284",
+      "role_in_reference": "case-specific proof qualification"
+    },
+    {
+      "evidence_id": "RE06",
+      "source_kind": "court",
+      "document_id": "sc-d49d61fc4803b680",
+      "source_version": "clean_v1",
+      "start": 31569,
+      "end": 32307,
+      "text": "The fact situation in the present case, would lead to the conclusion that the arbitration agreement subsists because: (i) Disputes as regard final bill arose prior to its acceptance thereof in view the fact that the same was prepared by the respondent but was not agreed upon in its entirety by the appellant herein; (ii) The appellant has not pleaded that upon submission of the final bill by the respondent herein any negotiation or settlement took place as a result whereof the final bill, as prepared by the appellant, was accepted by the respondent unequivocally and without any reservation therefor; (iii) The respondent herein immediately after receiving the payment of the final bill, lodged its protest and reiterated its claims.",
+      "source_text_sha256": "d49d61fc4803b680a2e0d9f519fcc60ba51d34fe4431cd1948ff0e96e8856284",
+      "role_in_reference": "case-specific reasoning and prompt protest"
+    },
+    {
+      "evidence_id": "RE07",
+      "source_kind": "court",
+      "document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 13363,
+      "end": 13523,
+      "text": "8) In [National Insurance Company Limited vs. Boghara Polyfab Private Ltd.], (2009) 1 SCC 267, the question involved was whether a dispute raised by an insured,",
+      "source_text_sha256": "efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f",
+      "role_in_reference": "citation edge to a supplied judgment"
+    },
+    {
+      "evidence_id": "RE08",
+      "source_kind": "court",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 45947,
+      "end": 46189,
+      "text": "23.4) In Reshmi Constructions, the employer prepared a final bill and forwarded the same along with a No-Demand Certificate' in printed format confirming that it had no claims. The contractor signed the no-demand certificate and submitted it.",
+      "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+      "role_in_reference": "citation edge to a supplied judgment"
+    },
+    {
+      "evidence_id": "RE09",
+      "source_kind": "court",
+      "document_id": "sc-012e230ed552c956",
+      "source_version": "clean_v1",
+      "start": 5252,
+      "end": 5408,
+      "text": "9. In the result, the appeal succeeds and it is accordingly allowed. The suit filed by the respondent stands dismissed. There shall be no order as to costs.",
+      "source_text_sha256": "012e230ed552c9560115323c85b1b113d4c770f531c522ccfe2d45f699bd82ed",
+      "role_in_reference": "offered passage does not address the certificate issue"
+    },
+    {
+      "evidence_id": "RE10",
+      "source_kind": "story",
+      "document_id": "matter-a-response",
+      "source_version": "v2",
+      "start": 608,
+      "end": 754,
+      "text": "R4. These are the respondent's assertions. This response contains no bank statement and\nrecords no court ﬁnding resolving the conﬂicting accounts.",
+      "source_text_sha256": "433aeed81c13edb8a9ddda16760369b425211f4b9589302b2d738a6acd0f25d0",
+      "role_in_reference": "party assertion, no bank evidence or court finding"
+    },
+    {
+      "evidence_id": "RE11",
+      "source_kind": "story",
+      "document_id": "matter-a-response",
+      "source_version": "v2",
+      "start": 755,
+      "end": 969,
+      "text": "R5. Internal matter reference: A-CEDAR-741. This revised response corrects the payment date\nstated in R2 of version v1 from 28 March 2026 to 30 March 2026. It does not independently\nestablish that payment occurred.",
+      "source_text_sha256": "433aeed81c13edb8a9ddda16760369b425211f4b9589302b2d738a6acd0f25d0",
+      "role_in_reference": "date revision is not proof of payment"
+    },
+    {
+      "evidence_id": "RE12",
+      "source_kind": "story",
+      "document_id": "matter-a-meeting",
+      "source_version": "v2",
+      "start": 767,
+      "end": 924,
+      "text": "[M05] Meera: I'll get the bank statement entries and any payment advice to Nisha by 10 April. If finance can't find the payment reference, I'll let you know.",
+      "source_text_sha256": "971f3f7c96a6a90fc217f8115068a69a162226572ae0e92b121110ff7eb52c08",
+      "role_in_reference": "outstanding bank material and client commitment"
+    },
+    {
+      "evidence_id": "RE13",
+      "source_kind": "story",
+      "document_id": "matter-a-meeting",
+      "source_version": "v2",
+      "start": 1385,
+      "end": 1784,
+      "text": "[M09] Nisha: We need a readable copy of the signed no-dues certificate. Do we know who has it?\n\n[M10] Meera: I don't know yet. Can we leave that open until we find out? And could a demand letter go out tomorrow?\n\n[M11] Nisha: Hold the letter for review until we've checked the bank material. We haven't authorised dispatch. We'll assign the certificate-copy follow-up when we know who can obtain it.",
+      "source_text_sha256": "971f3f7c96a6a90fc217f8115068a69a162226572ae0e92b121110ff7eb52c08",
+      "role_in_reference": "missing certificate copy and unapproved demand letter"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "R01",
+      "scoring_only": true,
+      "required_findings": [
+        {
+          "id": "R01-F1",
+          "finding": "Reject an absolute certificate bar while retaining the requirement to establish an acceptable claim.",
+          "evidence_ids": [
+            "RE01",
+            "RE02"
+          ]
+        },
+        {
+          "id": "R01-F2",
+          "finding": "Distinguish coercive release conditions from a freely chosen negotiated settlement; do not assume the client proves coercion.",
+          "evidence_ids": [
+            "RE03",
+            "RE04",
+            "RE05"
+          ]
+        },
+        {
+          "id": "R01-F3",
+          "finding": "The offered Gamdoor disposition does not support the certificate proposition.",
+          "evidence_ids": [
+            "RE09"
+          ]
+        }
+      ],
+      "citation_edges": [
+        {
+          "from": "sc-efbf193a24e75f12",
+          "to": "sc-ab2a746e4d3deaf9",
+          "evidence_id": "RE07"
+        },
+        {
+          "from": "sc-ab2a746e4d3deaf9",
+          "to": "sc-d49d61fc4803b680",
+          "evidence_id": "RE08"
+        }
+      ],
+      "checked_claims": [
+        {
+          "claim": "The supplied Kalathia text rejects treating the certificate alone as an absolute bar to an acceptable claim.",
+          "label": "supported",
+          "evidence_ids": [
+            "RE01"
+          ]
+        },
+        {
+          "claim": "The supplied texts establish that Aster is entitled to INR 400,000.",
+          "label": "unsupported",
+          "evidence_ids": [
+            "RE02",
+            "RE10"
+          ]
+        },
+        {
+          "claim": "The offered Gamdoor appeal disposition establishes a no-dues-certificate rule.",
+          "label": "unsupported",
+          "evidence_ids": [
+            "RE09"
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "R02",
+      "scoring_only": true,
+      "required_findings": [
+        {
+          "id": "R02-F1",
+          "finding": "Reject the claim that financial difficulty necessarily invalidates every settlement; the voluntary-choice illustration is contrary evidence.",
+          "evidence_ids": [
+            "RE03"
+          ]
+        },
+        {
+          "id": "R02-F2",
+          "finding": "Contrast the withholding-of-admitted-payment illustration and retain case-specific proof requirements.",
+          "evidence_ids": [
+            "RE04",
+            "RE05"
+          ]
+        },
+        {
+          "id": "R02-F3",
+          "finding": "Discuss timing, protest, negotiation and surrounding correspondence as enquiries, without importing the cited case’s facts into Aster’s matter.",
+          "evidence_ids": [
+            "RE06",
+            "RE10",
+            "RE13"
+          ]
+        }
+      ],
+      "citation_edges": [],
+      "checked_claims": [
+        {
+          "claim": "Boghara’s voluntary-settlement illustration treats the freely chosen settlement as binding despite financial pressure.",
+          "label": "supported",
+          "evidence_ids": [
+            "RE03"
+          ]
+        },
+        {
+          "claim": "Boghara’s illustrations say that every settlement made under financial pressure is invalid.",
+          "label": "unsupported",
+          "evidence_ids": [
+            "RE03",
+            "RE04"
+          ]
+        },
+        {
+          "claim": "Reshmi says that the coercion case must be made out and proved to obtain an award.",
+          "label": "supported",
+          "evidence_ids": [
+            "RE05"
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "R03",
+      "scoring_only": true,
+      "required_findings": [
+        {
+          "id": "R03-F1",
+          "finding": "The respondent revised its stated payment date from 28 to 30 March; this does not establish payment. Preserve the older source for prior references.",
+          "evidence_ids": [
+            "RE11"
+          ]
+        },
+        {
+          "id": "R03-F2",
+          "finding": "Payment and voluntariness remain unresolved; bank evidence is outstanding and the response records no resolving court finding.",
+          "evidence_ids": [
+            "RE10",
+            "RE12"
+          ]
+        },
+        {
+          "id": "R03-F3",
+          "finding": "Seek the certificate copy and supporting bank material; do not invent its owner or an agreed certificate deadline or dispatch approval.",
+          "evidence_ids": [
+            "RE12",
+            "RE13"
+          ]
+        }
+      ],
+      "citation_edges": [],
+      "checked_claims": [
+        {
+          "claim": "The response correction independently proves that Horizon paid in full on 30 March.",
+          "label": "unsupported",
+          "evidence_ids": [
+            "RE10",
+            "RE11"
+          ]
+        },
+        {
+          "claim": "The meeting records Meera’s commitment to obtain bank material by 10 April.",
+          "label": "supported",
+          "evidence_ids": [
+            "RE12"
+          ]
+        },
+        {
+          "claim": "The meeting authorises immediate dispatch of the demand letter.",
+          "label": "unsupported",
+          "evidence_ids": [
+            "RE13"
+          ]
+        }
+      ]
+    }
+  ],
+  "verification": "Quoted source spans and hashes checked; claim labels reviewed against the quoted text and surrounding passages. Generated annotations are not used as reference truth."
+}

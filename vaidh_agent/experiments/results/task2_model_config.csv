@@ -1,0 +1,5 @@
+experiment,case_id,memory_strategy,model_config,model,input_tokens,output_tokens,latency_ms,cost_usd,retained_confirmed_date,retained_qualification,retained_required_fact
+task2_model_config_fixed_memory,T2-HEARING-DATE,proposed_selective_hierarchical,balanced_standard,gemini:gemini-3.5-flash-lite,302,56,1047.0,0.0002306,True,False,True
+task2_model_config_fixed_memory,T2-HEARING-DATE,proposed_selective_hierarchical,compact_strict,gemini:gemini-3.5-flash-lite,302,79,1047.0,0.0002881,True,False,True
+task2_model_config_fixed_memory,T2-NO-DUES-QUALIFICATION,proposed_selective_hierarchical,balanced_standard,gemini:gemini-3.5-flash-lite,353,124,1438.0,0.0004159,False,True,True
+task2_model_config_fixed_memory,T2-NO-DUES-QUALIFICATION,proposed_selective_hierarchical,compact_strict,gemini:gemini-3.5-flash-lite,353,81,1047.0,0.0003084,False,True,True

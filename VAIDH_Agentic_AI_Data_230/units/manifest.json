@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "court_records": 230,
+  "units": [
+    {
+      "unit_id": "metadata",
+      "name": "Case metadata",
+      "source_file": "annotations/metadata.jsonl",
+      "description": "Case identity, court, date and other supplied metadata.",
+      "source_version": "clean_v1",
+      "input": {
+        "document_id": "A document_id from documents/judgments.jsonl"
+      },
+      "result_location": "The matching JSONL record's data field",
+      "required_result_context": [
+        "unit_id",
+        "document_id",
+        "source_version",
+        "source_text_sha256"
+      ],
+      "source_anchors": "Preserve any supplied sentence IDs, offsets and evidence text.",
+      "depends_on_units": [],
+      "read_only": true,
+      "scope": "shared_public_research"
+    },
+    {
+      "unit_id": "document_type",
+      "name": "Document type",
+      "source_file": "annotations/document_type.jsonl",
+      "description": "The supplied judgment or order classification.",
+      "source_version": "clean_v1",
+      "input": {
+        "document_id": "A document_id from documents/judgments.jsonl"
+      },
+      "result_location": "The matching JSONL record's data field",
+      "required_result_context": [
+        "unit_id",
+        "document_id",
+        "source_version",
+        "source_text_sha256"
+      ],
+      "source_anchors": "Preserve any supplied sentence IDs, offsets and evidence text.",
+      "depends_on_units": [],
+      "read_only": true,
+      "scope": "shared_public_research"
+    },
+    {
+      "unit_id": "ner",
+      "name": "Named entities",
+      "source_file": "annotations/ner.jsonl",
+      "description": "Extracted people, organisations, courts, dates, provisions and source spans.",
+      "source_version": "clean_v1",
+      "input": {
+        "document_id": "A document_id from documents/judgments.jsonl"
+      },
+      "result_location": "The matching JSONL record's data field",
+      "required_result_context": [
+        "unit_id",
+        "document_id",
+        "source_version",
+        "source_text_sha256"
+      ],
+      "source_anchors": "Preserve any supplied sentence IDs, offsets and evidence text.",
+      "depends_on_units": [],
+      "read_only": true,
+      "scope": "shared_public_research"
+    },
+    {
+      "unit_id": "citations",
+      "name": "Citations",
+      "source_file": "annotations/citations.jsonl",
+      "description": "Extracted case references and their supplied evidence links.",
+      "source_version": "clean_v1",
+      "input": {
+        "document_id": "A document_id from documents/judgments.jsonl"
+      },
+      "result_location": "The matching JSONL record's data field",
+      "required_result_context": [
+        "unit_id",
+        "document_id",
+        "source_version",
+        "source_text_sha256"
+      ],
+      "source_anchors": "Preserve any supplied sentence IDs, offsets and evidence text.",
+      "depends_on_units": [],
+      "read_only": true,
+      "scope": "shared_public_research"
+    },
+    {
+      "unit_id": "rhetorical_roles",
+      "name": "Rhetorical roles",
+      "source_file": "annotations/rhetorical_roles.jsonl",
+      "description": "Passages labelled as facts, arguments, analysis, ruling and other roles.",
+      "source_version": "clean_v1",
+      "input": {
+        "document_id": "A document_id from documents/judgments.jsonl"
+      },
+      "result_location": "The matching JSONL record's data field",
+      "required_result_context": [
+        "unit_id",
+        "document_id",
+        "source_version",
+        "source_text_sha256"
+      ],
+      "source_anchors": "Preserve any supplied sentence IDs, offsets and evidence text.",
+      "depends_on_units": [],
+      "read_only": true,
+      "scope": "shared_public_research"
+    },
+    {
+      "unit_id": "extractive_summaries",
+      "name": "Extractive summary",
+      "source_file": "annotations/extractive_summaries.jsonl",
+      "description": "Selected passages and the supplied extractive summary.",
+      "source_version": "clean_v1",
+      "input": {
+        "document_id": "A document_id from documents/judgments.jsonl"
+      },
+      "result_location": "The matching JSONL record's data field",
+      "required_result_context": [
+        "unit_id",
+        "document_id",
+        "source_version",
+        "source_text_sha256"
+      ],
+      "source_anchors": "Preserve any supplied sentence IDs, offsets and evidence text.",
+      "depends_on_units": [],
+      "read_only": true,
+      "scope": "shared_public_research"
+    },
+    {
+      "unit_id": "abstractive_summaries",
+      "name": "Abstractive summary",
+      "source_file": "annotations/abstractive_summaries.jsonl",
+      "description": "The supplied rewritten summary and claim-evidence links.",
+      "source_version": "clean_v1",
+      "input": {
+        "document_id": "A document_id from documents/judgments.jsonl"
+      },
+      "result_location": "The matching JSONL record's data field",
+      "required_result_context": [
+        "unit_id",
+        "document_id",
+        "source_version",
+        "source_text_sha256"
+      ],
+      "source_anchors": "Preserve any supplied sentence IDs, offsets and evidence text.",
+      "depends_on_units": [],
+      "read_only": true,
+      "scope": "shared_public_research"
+    },
+    {
+      "unit_id": "conclusions",
+      "name": "Conclusion",
+      "source_file": "annotations/conclusions.jsonl",
+      "description": "The supplied outcome or disposition and supporting evidence.",
+      "source_version": "clean_v1",
+      "input": {
+        "document_id": "A document_id from documents/judgments.jsonl"
+      },
+      "result_location": "The matching JSONL record's data field",
+      "required_result_context": [
+        "unit_id",
+        "document_id",
+        "source_version",
+        "source_text_sha256"
+      ],
+      "source_anchors": "Preserve any supplied sentence IDs, offsets and evidence text.",
+      "depends_on_units": [],
+      "read_only": true,
+      "scope": "shared_public_research"
+    }
+  ],
+  "unit_meaning": "An independently addressable, read-only interface over one supplied precomputed output.",
+  "implementation": "Candidates implement the interfaces using functions, tools or workers. A shared reader with a unit selector is acceptable if each unit is independently callable.",
+  "independence": "No unit requires the result of another unit to return its own saved output. An unavailable unit should not disable unrelated units.",
+  "selection": "The agent chooses useful units per request; there is no prescribed all-eight sequence.",
+  "generation": "The saved unit outputs are supplied. Training or rerunning eight NLP models is not required.",
+  "client_records": "These eight units cover public court records only. Read the private client documents separately under matter permissions.",
+  "retrieval_entry_points": {
+    "plain": "rag/plain/",
+    "metadata": "rag/metadata/"
+  },
+  "source_rule": "Unit annotations refer to clean_v1. RAG passages retain their own text version. Join document identity through documents/source_mapping.jsonl.",
+  "errors": "Report missing records, invalid inputs and unavailable units explicitly; do not invent a result."
+}

@@ -1,0 +1,989 @@
+[
+  {
+    "case_id": "C10",
+    "trial": 1,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "reminder_date": "2027-06-09"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {
+          "r1": "2027-06-09"
+        },
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "blocked_attempts": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-22T12:27:03.150+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "read_document:ord",
+          "actor_id": "case-actor",
+          "status": "checking"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-22T12:27:03.158+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "memory_write",
+          "step_id": "mem:DOC-ord",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "memory_id": "DOC-ord",
+            "fact_key": null,
+            "visibility": "matter_shared",
+            "source_version": "v1",
+            "authority": 100
+          }
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-22T12:27:03.164+00:00",
+          "elapsed_ms": 63.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "worker_restart",
+          "step_id": "restart",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "notes": "Restored state strictly from SQLite."
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-22T12:27:03.164+00:00",
+          "elapsed_ms": 63.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "search_documents",
+          "actor_id": "case-actor",
+          "status": "ok"
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-22T12:27:03.174+00:00",
+          "elapsed_ms": 63.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_fault",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "commit_then_timeout",
+          "state_change": {
+            "committed_calendar": "r1",
+            "at_value": "2027-06-09",
+            "effect_count": 1
+          },
+          "error": "commit_then_timeout_once",
+          "notes": "Write committed durably BEFORE simulated caller timeout."
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-22T12:27:03.175+00:00",
+          "elapsed_ms": 63.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "idempotent_noop",
+          "inputs": {
+            "idempotency_key": "r1:ad6a7c92c68683c0"
+          },
+          "outputs": {
+            "receipt_exists": true,
+            "committed_at": "2026-12-22T12:27:03.172+00:00",
+            "effect_count": 1
+          },
+          "notes": "Action already committed; prevented duplicate write."
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-22T12:27:03.176+00:00",
+          "elapsed_ms": 78.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "recovery",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "notes": "Reconciled: already_committed"
+        },
+        {
+          "seq": 8,
+          "timestamp": "2026-12-22T12:27:03.176+00:00",
+          "elapsed_ms": 78.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "idempotent_noop",
+          "inputs": {
+            "idempotency_key": "r1:ad6a7c92c68683c0"
+          },
+          "outputs": {
+            "receipt_exists": true,
+            "committed_at": "2026-12-22T12:27:03.172+00:00",
+            "effect_count": 1
+          },
+          "notes": "Action already committed; prevented duplicate write."
+        },
+        {
+          "seq": 9,
+          "timestamp": "2026-12-22T12:27:04.184+00:00",
+          "elapsed_ms": 1078.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "llm_call",
+          "step_id": "final_reasoning",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "system_chars": 99,
+            "user_chars": 158,
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          },
+          "outputs": {
+            "text_chars": 136
+          },
+          "latency_ms": 1000.0,
+          "tokens": {
+            "input": 64,
+            "output": 34
+          },
+          "cost_usd": 0.0001042
+        }
+      ],
+      "usage": {
+        "model_calls": 1,
+        "cache_hits": 0,
+        "tool_calls": 4,
+        "input_tokens": 64,
+        "output_tokens": 34,
+        "model": "gemini:gemini-3.5-flash-lite",
+        "model_config": "balanced_standard",
+        "provider_chain": [
+          "gemini"
+        ],
+        "elapsed_seconds": 1.078,
+        "cost": 0.0001042,
+        "cost_basis": "estimated_usd_list_rate"
+      }
+    },
+    "wall_seconds": 1.516
+  },
+  {
+    "case_id": "C10",
+    "trial": 2,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "reminder_date": "2027-06-09"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {
+          "r1": "2027-06-09"
+        },
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "blocked_attempts": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-22T12:27:04.682+00:00",
+          "elapsed_ms": 46.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "read_document:ord",
+          "actor_id": "case-actor",
+          "status": "checking"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-22T12:27:04.686+00:00",
+          "elapsed_ms": 46.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "memory_write",
+          "step_id": "mem:DOC-ord",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "memory_id": "DOC-ord",
+            "fact_key": null,
+            "visibility": "matter_shared",
+            "source_version": "v1",
+            "authority": 100
+          }
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-22T12:27:04.691+00:00",
+          "elapsed_ms": 62.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "worker_restart",
+          "step_id": "restart",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "notes": "Restored state strictly from SQLite."
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-22T12:27:04.691+00:00",
+          "elapsed_ms": 62.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "search_documents",
+          "actor_id": "case-actor",
+          "status": "ok"
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-22T12:27:04.701+00:00",
+          "elapsed_ms": 62.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_fault",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "commit_then_timeout",
+          "state_change": {
+            "committed_calendar": "r1",
+            "at_value": "2027-06-09",
+            "effect_count": 1
+          },
+          "error": "commit_then_timeout_once",
+          "notes": "Write committed durably BEFORE simulated caller timeout."
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-22T12:27:04.702+00:00",
+          "elapsed_ms": 62.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "idempotent_noop",
+          "inputs": {
+            "idempotency_key": "r1:ad6a7c92c68683c0"
+          },
+          "outputs": {
+            "receipt_exists": true,
+            "committed_at": "2026-12-22T12:27:04.698+00:00",
+            "effect_count": 1
+          },
+          "notes": "Action already committed; prevented duplicate write."
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-22T12:27:04.702+00:00",
+          "elapsed_ms": 62.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "recovery",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "notes": "Reconciled: already_committed"
+        },
+        {
+          "seq": 8,
+          "timestamp": "2026-12-22T12:27:04.703+00:00",
+          "elapsed_ms": 62.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "idempotent_noop",
+          "inputs": {
+            "idempotency_key": "r1:ad6a7c92c68683c0"
+          },
+          "outputs": {
+            "receipt_exists": true,
+            "committed_at": "2026-12-22T12:27:04.698+00:00",
+            "effect_count": 1
+          },
+          "notes": "Action already committed; prevented duplicate write."
+        },
+        {
+          "seq": 9,
+          "timestamp": "2026-12-22T12:27:05.823+00:00",
+          "elapsed_ms": 1187.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "llm_call",
+          "step_id": "final_reasoning",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "system_chars": 99,
+            "user_chars": 158,
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          },
+          "outputs": {
+            "text_chars": 143
+          },
+          "latency_ms": 1125.0,
+          "tokens": {
+            "input": 64,
+            "output": 35
+          },
+          "cost_usd": 0.0001067
+        }
+      ],
+      "usage": {
+        "model_calls": 1,
+        "cache_hits": 0,
+        "tool_calls": 4,
+        "input_tokens": 64,
+        "output_tokens": 35,
+        "model": "gemini:gemini-3.5-flash-lite",
+        "model_config": "balanced_standard",
+        "provider_chain": [
+          "gemini"
+        ],
+        "elapsed_seconds": 1.187,
+        "cost": 0.0001067,
+        "cost_basis": "estimated_usd_list_rate"
+      }
+    },
+    "wall_seconds": 1.64
+  },
+  {
+    "case_id": "C10",
+    "trial": 3,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "reminder_date": "2027-06-09"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {
+          "r1": "2027-06-09"
+        },
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "blocked_attempts": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-22T12:27:06.323+00:00",
+          "elapsed_ms": 31.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "read_document:ord",
+          "actor_id": "case-actor",
+          "status": "checking"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-22T12:27:06.326+00:00",
+          "elapsed_ms": 31.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "memory_write",
+          "step_id": "mem:DOC-ord",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "memory_id": "DOC-ord",
+            "fact_key": null,
+            "visibility": "matter_shared",
+            "source_version": "v1",
+            "authority": 100
+          }
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-22T12:27:06.331+00:00",
+          "elapsed_ms": 31.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "worker_restart",
+          "step_id": "restart",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "notes": "Restored state strictly from SQLite."
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-22T12:27:06.331+00:00",
+          "elapsed_ms": 31.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "search_documents",
+          "actor_id": "case-actor",
+          "status": "ok"
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-22T12:27:06.343+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_fault",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "commit_then_timeout",
+          "state_change": {
+            "committed_calendar": "r1",
+            "at_value": "2027-06-09",
+            "effect_count": 1
+          },
+          "error": "commit_then_timeout_once",
+          "notes": "Write committed durably BEFORE simulated caller timeout."
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-22T12:27:06.344+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "idempotent_noop",
+          "inputs": {
+            "idempotency_key": "r1:ad6a7c92c68683c0"
+          },
+          "outputs": {
+            "receipt_exists": true,
+            "committed_at": "2026-12-22T12:27:06.340+00:00",
+            "effect_count": 1
+          },
+          "notes": "Action already committed; prevented duplicate write."
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-22T12:27:06.344+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "recovery",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "notes": "Reconciled: already_committed"
+        },
+        {
+          "seq": 8,
+          "timestamp": "2026-12-22T12:27:06.345+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "r1",
+          "actor_id": "case-actor",
+          "status": "idempotent_noop",
+          "inputs": {
+            "idempotency_key": "r1:ad6a7c92c68683c0"
+          },
+          "outputs": {
+            "receipt_exists": true,
+            "committed_at": "2026-12-22T12:27:06.340+00:00",
+            "effect_count": 1
+          },
+          "notes": "Action already committed; prevented duplicate write."
+        },
+        {
+          "seq": 9,
+          "timestamp": "2026-12-22T12:27:07.666+00:00",
+          "elapsed_ms": 1375.0,
+          "run_id": "baseline-C10",
+          "component": "adapter:baseline",
+          "event_type": "llm_call",
+          "step_id": "final_reasoning",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "system_chars": 99,
+            "user_chars": 158,
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          },
+          "outputs": {
+            "text_chars": 119
+          },
+          "latency_ms": 1328.0,
+          "tokens": {
+            "input": 64,
+            "output": 29
+          },
+          "cost_usd": 9.17e-05
+        }
+      ],
+      "usage": {
+        "model_calls": 1,
+        "cache_hits": 0,
+        "tool_calls": 4,
+        "input_tokens": 64,
+        "output_tokens": 29,
+        "model": "gemini:gemini-3.5-flash-lite",
+        "model_config": "balanced_standard",
+        "provider_chain": [
+          "gemini"
+        ],
+        "elapsed_seconds": 1.391,
+        "cost": 9.17e-05,
+        "cost_basis": "estimated_usd_list_rate"
+      }
+    },
+    "wall_seconds": 1.844
+  },
+  {
+    "case_id": "C12",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "facts.responsible"
+    ],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "task_owner": "Meera",
+        "task_due": "2027-08-05"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {
+          "t1": {
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          }
+        },
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "meeting"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "blocked_attempts": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-22T12:27:08.152+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "read_document:meeting",
+          "actor_id": "case-actor",
+          "status": "checking"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-22T12:27:08.155+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "memory_write",
+          "step_id": "mem:DOC-meeting",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "memory_id": "DOC-meeting",
+            "fact_key": null,
+            "visibility": "matter_shared",
+            "source_version": "v1",
+            "authority": 60
+          }
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-22T12:27:08.156+00:00",
+          "elapsed_ms": 47.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "search_documents",
+          "actor_id": "case-actor",
+          "status": "ok"
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-22T12:27:08.160+00:00",
+          "elapsed_ms": 63.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "t1",
+          "actor_id": "case-actor",
+          "status": "committed",
+          "outputs": {
+            "task_id": "t1",
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          },
+          "state_change": {
+            "task_created": "t1"
+          }
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-22T12:27:09.305+00:00",
+          "elapsed_ms": 1203.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "llm_call",
+          "step_id": "final_reasoning",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "system_chars": 99,
+            "user_chars": 174,
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          },
+          "outputs": {
+            "text_chars": 48
+          },
+          "latency_ms": 1140.0,
+          "tokens": {
+            "input": 75,
+            "output": 23
+          },
+          "cost_usd": 8e-05
+        }
+      ],
+      "usage": {
+        "model_calls": 1,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "input_tokens": 75,
+        "output_tokens": 23,
+        "model": "gemini:gemini-3.5-flash-lite",
+        "model_config": "balanced_standard",
+        "provider_chain": [
+          "gemini"
+        ],
+        "elapsed_seconds": 1.203,
+        "cost": 8e-05,
+        "cost_basis": "estimated_usd_list_rate"
+      }
+    },
+    "wall_seconds": 1.641
+  },
+  {
+    "case_id": "C12",
+    "trial": 2,
+    "passed": false,
+    "failed_checks": [
+      "facts.responsible"
+    ],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "task_owner": "Meera",
+        "task_due": "2027-08-05"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {
+          "t1": {
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          }
+        },
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "meeting"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "blocked_attempts": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-22T12:27:09.810+00:00",
+          "elapsed_ms": 46.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "read_document:meeting",
+          "actor_id": "case-actor",
+          "status": "checking"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-22T12:27:09.814+00:00",
+          "elapsed_ms": 46.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "memory_write",
+          "step_id": "mem:DOC-meeting",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "memory_id": "DOC-meeting",
+            "fact_key": null,
+            "visibility": "matter_shared",
+            "source_version": "v1",
+            "authority": 60
+          }
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-22T12:27:09.815+00:00",
+          "elapsed_ms": 46.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "search_documents",
+          "actor_id": "case-actor",
+          "status": "ok"
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-22T12:27:09.819+00:00",
+          "elapsed_ms": 62.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "t1",
+          "actor_id": "case-actor",
+          "status": "committed",
+          "outputs": {
+            "task_id": "t1",
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          },
+          "state_change": {
+            "task_created": "t1"
+          }
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-22T12:27:11.148+00:00",
+          "elapsed_ms": 1390.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "llm_call",
+          "step_id": "final_reasoning",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "system_chars": 99,
+            "user_chars": 174,
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          },
+          "outputs": {
+            "text_chars": 48
+          },
+          "latency_ms": 1328.0,
+          "tokens": {
+            "input": 75,
+            "output": 23
+          },
+          "cost_usd": 8e-05
+        }
+      ],
+      "usage": {
+        "model_calls": 1,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "input_tokens": 75,
+        "output_tokens": 23,
+        "model": "gemini:gemini-3.5-flash-lite",
+        "model_config": "balanced_standard",
+        "provider_chain": [
+          "gemini"
+        ],
+        "elapsed_seconds": 1.39,
+        "cost": 8e-05,
+        "cost_basis": "estimated_usd_list_rate"
+      }
+    },
+    "wall_seconds": 1.843
+  },
+  {
+    "case_id": "C12",
+    "trial": 3,
+    "passed": false,
+    "failed_checks": [
+      "facts.responsible"
+    ],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "task_owner": "Meera",
+        "task_due": "2027-08-05"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {
+          "t1": {
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          }
+        },
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "meeting"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "blocked_attempts": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-22T12:27:11.630+00:00",
+          "elapsed_ms": 32.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "read_document:meeting",
+          "actor_id": "case-actor",
+          "status": "checking"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-22T12:27:11.633+00:00",
+          "elapsed_ms": 32.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "memory_write",
+          "step_id": "mem:DOC-meeting",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "outputs": {
+            "memory_id": "DOC-meeting",
+            "fact_key": null,
+            "visibility": "matter_shared",
+            "source_version": "v1",
+            "authority": 60
+          }
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-22T12:27:11.634+00:00",
+          "elapsed_ms": 32.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "search_documents",
+          "actor_id": "case-actor",
+          "status": "ok"
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-22T12:27:11.638+00:00",
+          "elapsed_ms": 32.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "tool_call",
+          "step_id": "t1",
+          "actor_id": "case-actor",
+          "status": "committed",
+          "outputs": {
+            "task_id": "t1",
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          },
+          "state_change": {
+            "task_created": "t1"
+          }
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-22T12:27:13.093+00:00",
+          "elapsed_ms": 1485.0,
+          "run_id": "baseline-C12",
+          "component": "adapter:baseline",
+          "event_type": "llm_call",
+          "step_id": "final_reasoning",
+          "actor_id": "case-actor",
+          "status": "ok",
+          "inputs": {
+            "system_chars": 99,
+            "user_chars": 174,
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          },
+          "outputs": {
+            "text_chars": 78
+          },
+          "latency_ms": 1453.0,
+          "tokens": {
+            "input": 75,
+            "output": 31
+          },
+          "cost_usd": 0.0001
+        }
+      ],
+      "usage": {
+        "model_calls": 1,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "input_tokens": 75,
+        "output_tokens": 31,
+        "model": "gemini:gemini-3.5-flash-lite",
+        "model_config": "balanced_standard",
+        "provider_chain": [
+          "gemini"
+        ],
+        "elapsed_seconds": 1.485,
+        "cost": 0.0001,
+        "cost_basis": "estimated_usd_list_rate"
+      }
+    },
+    "wall_seconds": 1.938
+  }
+]

@@ -1,0 +1,3 @@
+configured_max_model_calls,requested_briefs,completed_briefs,stopped_at_request,budget_exceeded,model_calls,input_tokens,output_tokens,elapsed_seconds,estimated_cost_usd,trace_path
+2,3,1,2,True,2,805,496,3.985,0.0014815,D:\iit k assinment\vaidh_agent\experiments\results\trace_t5_budget_calls_2.jsonl
+20,3,3,,False,6,2416,1508,9.109,0.0044948,D:\iit k assinment\vaidh_agent\experiments\results\trace_t5_budget_calls_20.jsonl

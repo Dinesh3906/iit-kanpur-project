@@ -1,0 +1,21 @@
+{
+  "model_id": "BAAI/bge-m3",
+  "compatible_query_encoder_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "dimension": 1024,
+  "normalize_query_embeddings": true,
+  "query_prefix": "",
+  "maximum_sequence_length": 8192,
+  "device_used_for_verification": "cpu",
+  "weights_included": false,
+  "source_vectors_regenerated": false,
+  "original_index_build_revision": "not recorded",
+  "compatibility_check": {
+    "method": "Re-encode eight original embedding inputs and compare with the unchanged saved vectors.",
+    "samples": 8,
+    "minimum_cosine": 0.9999918937683105,
+    "passed": true
+  },
+  "example_queries": "query_examples.jsonl",
+  "example_query_vectors": "query_embeddings.npy",
+  "example_row_rule": "Query vector row i belongs to query_examples.jsonl record i."
+}

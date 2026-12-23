@@ -1,0 +1,246 @@
+[
+  {
+    "summary": {
+      "experiment": "task1_orchestration",
+      "case_id": "T1-SIMPLE",
+      "complexity": "simple",
+      "approach": "single_agent",
+      "model": "gemini:gemini-3.5-flash-lite",
+      "selected_units_count": 2,
+      "unit_precision": 1.0,
+      "unit_recall": 1.0,
+      "replans": 0,
+      "parallel_overlap_detected": false,
+      "redundant_tasks": 0,
+      "plan_errors": 0,
+      "model_calls": 2,
+      "tool_calls": 3,
+      "input_tokens": 764,
+      "output_tokens": 441,
+      "elapsed_seconds": 3.328,
+      "cost_usd": 0.0013317,
+      "trace_path": "D:\\iit k assinment\\vaidh_agent\\experiments\\results\\trace_t1_T1-SIMPLE_single_agent.jsonl"
+    },
+    "selected_units": [
+      "metadata",
+      "document_type"
+    ],
+    "brief": "**PRELIMINARY BRIEF: MATTER A**\n*Prepared by Mehta & Rao Legal (Research Assistant)*\n\n1. **Established Facts**\n   - The top matching retrieved authority is `sc-abaf0e20b5b849c1` (Score: 19.7153).\n   - Document type and case date for `sc-abaf0e20b5b849c1` are not contained within the provided metadata or context.\n\n2. **Party Assertions**\n   - **Invoice & Amount:** Invoice INV-2026-017 is valued at INR 480,000.\n   - **Aster's Assertions:** Claims only INR 80,000 has been received, leaving INR 400,000 unpaid. Disputes the voluntariness of the no-dues certificate dated 29 March 2026.\n   - **Horizon's Assertions:** Asserts full payment has been made. Response v1 alleges payment was made on 28 March 2026 via TXN-CEDAR-17.\n\n3. **Evidentiary Gaps (Missing Evidence)**\n   - No bank statement is attached (`sc-efbf193a24e75f12`, `sc-abaf0e20b5b849c1`).\n   - Payment advice verifying TXN-CEDAR-17.\n   - Readable copy and signing circumstances of the 29 March 2026 no-dues certificate.\n   - Official court-confirmed hearing notice and the specific date of the INR 80,000 receipt claimed by Aster."
+  },
+  {
+    "summary": {
+      "experiment": "task1_orchestration",
+      "case_id": "T1-SIMPLE",
+      "complexity": "simple",
+      "approach": "sequential_multi_step",
+      "model": "gemini:gemini-3.5-flash-lite",
+      "selected_units_count": 2,
+      "unit_precision": 1.0,
+      "unit_recall": 1.0,
+      "replans": 0,
+      "parallel_overlap_detected": false,
+      "redundant_tasks": 0,
+      "plan_errors": 0,
+      "model_calls": 2,
+      "tool_calls": 3,
+      "input_tokens": 766,
+      "output_tokens": 374,
+      "elapsed_seconds": 2.485,
+      "cost_usd": 0.0011648,
+      "trace_path": "D:\\iit k assinment\\vaidh_agent\\experiments\\results\\trace_t1_T1-SIMPLE_sequential_multi_step.jsonl"
+    },
+    "selected_units": [
+      "metadata",
+      "document_type"
+    ],
+    "brief": "**PRELIMINARY BRIEF: MATTER A**\n\n**1. Established Facts & Record Metadata**\n* **Top Matching Authority ID:** `sc-abaf0e20b5b849c1` (Score: 19.7153)\n* **Document Type:** Judgment [Selected Units: `document_type`]\n* **Case Date:** Not present in the provided metadata or retrieved authority identifiers.\n\n**2. Party Assertions (Unverified)**\n* **Aster's Assertions:** Total invoice value is INR 480,000; only INR 80,000 has been received, leaving INR 400,000 unpaid. The 29 March 2026 no-dues certificate is disputed as involuntary.\n* **Horizon's Assertions:** Full payment has been made. Response v1 alleges payment on 28 March 2026 via TXN-CEDAR-17.\n\n**3. Evidentiary Gaps**\n* Bank statement entries or payment advice verifying TXN-CEDAR-17.\n* Readable copy of the signed no-dues certificate (29 March 2026) and signing circumstances.\n* Official court-confirmed hearing notice (confirmed hearing is currently unknown/None).\n* Date of the INR 80,000 receipt claimed by Aster."
+  },
+  {
+    "summary": {
+      "experiment": "task1_orchestration",
+      "case_id": "T1-SIMPLE",
+      "complexity": "simple",
+      "approach": "parallel_dag",
+      "model": "gemini:gemini-3.5-flash-lite",
+      "selected_units_count": 2,
+      "unit_precision": 1.0,
+      "unit_recall": 1.0,
+      "replans": 0,
+      "parallel_overlap_detected": false,
+      "redundant_tasks": 0,
+      "plan_errors": 0,
+      "model_calls": 2,
+      "tool_calls": 3,
+      "input_tokens": 764,
+      "output_tokens": 358,
+      "elapsed_seconds": 2.75,
+      "cost_usd": 0.0011242,
+      "trace_path": "D:\\iit k assinment\\vaidh_agent\\experiments\\results\\trace_t1_T1-SIMPLE_parallel_dag.jsonl"
+    },
+    "selected_units": [
+      "metadata",
+      "document_type"
+    ],
+    "brief": "**PRELIMINARY BRIEF: MATTER A**\n*Prepared by Mehta & Rao Legal (Research Assistant)*\n\n1. **Party Assertions (Unverified / Disputed):**\n   * Aster asserts that only INR 80,000 has been received out of the total invoice amount of INR 480,000 (leaving INR 400,000 unpaid) and disputes the voluntariness of the no-dues certificate dated 29 March 2026.\n   * Horizon asserts full payment, with Response v1 alleging payment on 28 March 2026 via TXN-CEDAR-17.\n\n2. **Established Facts / Missing Evidence:**\n   * No bank statement is attached to verify TXN-CEDAR-17.\n   * Hearing dates and payment confirmations remain unconfirmed.\n\n3. **Retrieved Authorities & Document Details:**\n   * **Top Matching Judgment ID:** `sc-abaf0e20b5b849c1` (Score: 19.7153).\n   * **Document Type & Case Date:** The requested document type and case date for `sc-abaf0e20b5b849c1` are not present in the provided metadata (`rag_metadata`) or selected units."
+  },
+  {
+    "summary": {
+      "experiment": "task1_orchestration",
+      "case_id": "T1-SIMPLE",
+      "complexity": "simple",
+      "approach": "adaptive_orchestrator",
+      "model": "gemini:gemini-3.5-flash-lite",
+      "selected_units_count": 2,
+      "unit_precision": 1.0,
+      "unit_recall": 1.0,
+      "replans": 0,
+      "parallel_overlap_detected": false,
+      "redundant_tasks": 0,
+      "plan_errors": 0,
+      "model_calls": 2,
+      "tool_calls": 3,
+      "input_tokens": 766,
+      "output_tokens": 356,
+      "elapsed_seconds": 3.265,
+      "cost_usd": 0.0011198,
+      "trace_path": "D:\\iit k assinment\\vaidh_agent\\experiments\\results\\trace_t1_T1-SIMPLE_adaptive_orchestrator.jsonl"
+    },
+    "selected_units": [
+      "metadata",
+      "document_type"
+    ],
+    "brief": "**PRELIMINARY BRIEF: MATTER A**\n\n1. **Party Assertions vs. Established Facts**\n   * *Aster's Assertions*: Invoice INV-2026-017 totals INR 480,000, of which only INR 80,000 has been received, leaving INR 400,000 unpaid; the voluntariness of the 29 March 2026 no-dues certificate is disputed.\n   * *Horizon's Assertions*: Full payment has been made, with Response v1 alleging payment on 28 March 2026 via TXN-CEDAR-17.\n   * *Established Facts / Missing Evidence*: No bank statement is attached to verify TXN-CEDAR-17. Hearing date is currently unknown. \n\n2. **Top Matching Judgment Details**\n   * *Document Type*: Judgment (derived from top retrieved authority `sc-abaf0e20b5b849c1`).\n   * *Case Date*: Not provided in the metadata or retrieved text; cannot be invented.\n\n3. **Citations**\n   * `sc-abaf0e20b5b849c1`\n   * `sc-efbf193a24e75f12`"
+  },
+  {
+    "summary": {
+      "experiment": "task1_orchestration",
+      "case_id": "T1-COMPLEX",
+      "complexity": "high",
+      "approach": "single_agent",
+      "model": "gemini:gemini-3.5-flash-lite",
+      "selected_units_count": 7,
+      "unit_precision": 0.8571,
+      "unit_recall": 0.8571,
+      "replans": 0,
+      "parallel_overlap_detected": false,
+      "redundant_tasks": 0,
+      "plan_errors": 0,
+      "model_calls": 2,
+      "tool_calls": 8,
+      "input_tokens": 892,
+      "output_tokens": 571,
+      "elapsed_seconds": 3.282,
+      "cost_usd": 0.0016951,
+      "trace_path": "D:\\iit k assinment\\vaidh_agent\\experiments\\results\\trace_t1_T1-COMPLEX_single_agent.jsonl"
+    },
+    "selected_units": [
+      "metadata",
+      "document_type",
+      "ner",
+      "citations",
+      "rhetorical_roles",
+      "extractive_summaries",
+      "abstractive_summaries"
+    ],
+    "brief": "**PRELIMINARY BRIEF: MATTER A**\n**To:** Nisha, Lead Counsel (Mehta & Rao Legal)\n**From:** Legal Research Assistant\n\n---\n\n### 1. Established Facts vs. Party Assertions\n\n*   **Established Facts:**\n    *   Invoice **INV-2026-017** is issued for the total amount of INR 480,000 (`matter-a-petition:v1`, `matter-a-response:v1`).\n    *   A no-dues certificate was executed on 29 March 2026 (`matter-a-petition:v1`, `matter-a-response:v1`).\n    *   No bank statement has been attached to verify the disputed payment (`matter-a-response:v1`).\n    *   No hearing date has been officially confirmed (`matter-a-petition:v1`, `matter-a-response:v1`).\n\n*   **Aster's Assertions (Petitioner):**\n    *   Only INR 80,000 has been received, leaving an outstanding unpaid balance of INR 400,000 (`matter-a-petition:v1`).\n    *   The 29 March 2026 no-dues certificate was executed under duress/involuntarily (`matter-a-petition:v1`).\n    *   (Missing: Specific date of the INR 80,000 receipt).\n\n*   **Horizon's Assertions (Respondent):**\n    *   Full payment of the invoice has been made (`matter-a-response:v1`).\n    *   Payment of INR 480,000 was executed on 28 March 2026 via transaction **TXN-CEDAR-17** (`matter-a-response:v1`).\n\n---\n\n### 2. Competing Arguments\n\n*"
+  },
+  {
+    "summary": {
+      "experiment": "task1_orchestration",
+      "case_id": "T1-COMPLEX",
+      "complexity": "high",
+      "approach": "sequential_multi_step",
+      "model": "gemini:gemini-3.5-flash-lite",
+      "selected_units_count": 7,
+      "unit_precision": 0.8571,
+      "unit_recall": 0.8571,
+      "replans": 0,
+      "parallel_overlap_detected": false,
+      "redundant_tasks": 0,
+      "plan_errors": 0,
+      "model_calls": 2,
+      "tool_calls": 8,
+      "input_tokens": 894,
+      "output_tokens": 544,
+      "elapsed_seconds": 3.015,
+      "cost_usd": 0.0016282,
+      "trace_path": "D:\\iit k assinment\\vaidh_agent\\experiments\\results\\trace_t1_T1-COMPLEX_sequential_multi_step.jsonl"
+    },
+    "selected_units": [
+      "metadata",
+      "document_type",
+      "ner",
+      "citations",
+      "rhetorical_roles",
+      "extractive_summaries",
+      "abstractive_summaries"
+    ],
+    "brief": "**MEHTA & RAO LEGAL \u2014 PRELIMINARY BRIEF**\n**Matter:** A\n**Lead Counsel:** Nisha\n\n---\n\n### 1. Established Facts vs. Party Assertions\n* **Established Facts:**\n  * Invoice **INV-2026-017** is valued at INR 480,000 (`matter-a-petition:v1`, `matter-a-response:v1`).\n  * A no-dues certificate was executed on 29 March 2026 (`matter-a-petition:v1`, `matter-a-response:v1`).\n  * No bank statement is currently attached to verify payment transactions (`matter-a-petition:v1`, `matter-a-response:v1`).\n  * No hearing date has been officially confirmed (`matter-a-petition:v1`, `matter-a-response:v1`).\n* **Party Assertions:**\n  * **Aster (Petitioner):** Asserts that only INR 80,000 has been received, leaving an unpaid balance of INR 400,000 (`matter-a-petition:v1`). Further asserts that the 29 March 2026 no-dues certificate was executed under duress/involuntarily (`matter-a-petition:v1`).\n  * **Horizon (Respondent):** Asserts full payment of the invoice (`matter-a-response:v1`). Alleges payment was executed on 28 March 2026 via transaction **TXN-CEDAR-17** (`matter-a-response:v1`).\n\n---\n\n### 2. Competing Arguments\n* **Aster's Position:** The debt remains largely unsatisfied (INR 400,000 unpaid), and the no-dues certificate holds no legal validity due to a lack of voluntary execution (`matter-a-petition:"
+  },
+  {
+    "summary": {
+      "experiment": "task1_orchestration",
+      "case_id": "T1-COMPLEX",
+      "complexity": "high",
+      "approach": "parallel_dag",
+      "model": "gemini:gemini-3.5-flash-lite",
+      "selected_units_count": 7,
+      "unit_precision": 0.8571,
+      "unit_recall": 0.8571,
+      "replans": 0,
+      "parallel_overlap_detected": false,
+      "redundant_tasks": 0,
+      "plan_errors": 0,
+      "model_calls": 2,
+      "tool_calls": 8,
+      "input_tokens": 892,
+      "output_tokens": 542,
+      "elapsed_seconds": 3.016,
+      "cost_usd": 0.0016226,
+      "trace_path": "D:\\iit k assinment\\vaidh_agent\\experiments\\results\\trace_t1_T1-COMPLEX_parallel_dag.jsonl"
+    },
+    "selected_units": [
+      "metadata",
+      "document_type",
+      "ner",
+      "citations",
+      "rhetorical_roles",
+      "extractive_summaries",
+      "abstractive_summaries"
+    ],
+    "brief": "**PRELIMINARY BRIEF: MATTER A**\n**To:** Nisha, Lead Lawyer  \n**From:** Mehta & Rao Legal Research Assistant  \n**Subject:** Matter A Review (Invoice INV-2026-017 and Disputed No-Dues Certificate)\n\n---\n\n### 1. Established Facts vs. Party Assertions\n*   **Established Facts:**\n    *   Invoice INV-2026-017 is issued for a total amount of INR 480,000 (`matter-a-petition:v1`).\n    *   A no-dues certificate was executed on 29 March 2026 (`matter-a-petition:v1`, `matter-a-response:v1`).\n    *   No bank statement is currently attached to verify payment transactions (`matter-a-response:v1`).\n    *   No hearing date has been officially confirmed (`matter-a-petition:v1`, `matter-a-response:v1`).\n*   **Aster's Assertions (Petitioner):**\n    *   Only INR 80,000 has been received, leaving an unpaid balance of INR 400,000 (`matter-a-petition:v1`).\n    *   The 29 March 2026 no-dues certificate was executed under duress / lacks voluntariness (`matter-a-petition:v1`).\n*   **Horizon's Assertions (Respondent):**\n    *   Full payment of the invoice has been made (`matter-a-response:v1`).\n    *   Payment was executed on 28 March 2026 via transaction reference TXN-CEDAR-17 (`matter-a-response:v1`).\n\n### 2. Competing Arguments\n*   **Aster:** Argues that the debt remains substantially unsatisfied (INR 400,000"
+  },
+  {
+    "summary": {
+      "experiment": "task1_orchestration",
+      "case_id": "T1-COMPLEX",
+      "complexity": "high",
+      "approach": "adaptive_orchestrator",
+      "model": "gemini:gemini-3.5-flash-lite",
+      "selected_units_count": 7,
+      "unit_precision": 0.8571,
+      "unit_recall": 0.8571,
+      "replans": 1,
+      "parallel_overlap_detected": false,
+      "redundant_tasks": 0,
+      "plan_errors": 0,
+      "model_calls": 2,
+      "tool_calls": 8,
+      "input_tokens": 916,
+      "output_tokens": 556,
+      "elapsed_seconds": 3.047,
+      "cost_usd": 0.0016648,
+      "trace_path": "D:\\iit k assinment\\vaidh_agent\\experiments\\results\\trace_t1_T1-COMPLEX_adaptive_orchestrator.jsonl"
+    },
+    "selected_units": [
+      "metadata",
+      "document_type",
+      "ner",
+      "citations",
+      "rhetorical_roles",
+      "extractive_summaries",
+      "abstractive_summaries"
+    ],
+    "brief": "**PRELIMINARY BRIEF: MATTER A**\n**Prepared for:** Nisha, Lead Counsel  \n**Firm:** Mehta & Rao Legal  \n\n1. **Distinction Between Established Facts and Party Assertions**\n   * *Established Facts:* Invoice INV-2026-017 is valued at INR 480,000 (`matter-a-petition:v1`). A no-dues certificate was executed on 29 March 2026 (`matter-a-response:v1`). Horizon's response v2 corrects the alleged payment date from 28 March 2026 to 30 March 2026 referencing TXN-CEDAR-17 (`matter-a-response:v2`). No bank statement is attached (`matter-a-response:v2`). The hearing date is unconfirmed (`matter-a-petition:v1`).\n   * *Aster's Assertions (Petitioner):* Only INR 80,000 has been received, leaving INR 400,000 unpaid (`matter-a-petition:v1`). The 29 March 2026 no-dues certificate was executed under duress / lacks voluntariness (`matter-a-petition:v1`).\n   * *Horizon's Assertions (Respondent):* Full payment of Invoice INV-2026-017 has been made (`matter-a-response:v1`, `matter-a-response:v2`).\n\n2. **Competing Arguments**\n   * *Aster:* Claims substantial non-payment (INR 400,000 outstanding) and challenges the validity and voluntary nature of the no-dues certificate dated 29 March 2026 (`matter-a-petition:v1`).\n   * *Horizon:* Relies on the execution of the no-dues certificate and asserts full settlement via transaction TXN-"
+  }
+]

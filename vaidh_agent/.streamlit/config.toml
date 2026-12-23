@@ -1,0 +1,87 @@
+# Warm editorial theme for a working legal matter file.
+[theme]
+font = "'Instrument Sans':https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap"
+headingFont = "'Fraunces':https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&display=swap"
+baseFontSize = 14
+baseFontWeight = 400
+codeFontSize = "13px"
+headingFontSizes = ["34px", "24px", "19px", "16px", "14px", "12px"]
+headingFontWeights = [600, 600, 600, 600, 600, 600]
+metricValueFontSize = "1.65rem"
+metricValueFontWeight = 600
+baseRadius = "medium"
+buttonRadius = "medium"
+showWidgetBorder = true
+showSidebarBorder = true
+linkUnderline = false
+paddingTop = "1rem"
+paddingBottom = "2.5rem"
+
+[theme.light]
+primaryColor = "#7C3E28"
+backgroundColor = "#FBF8F2"
+secondaryBackgroundColor = "#F2EDE4"
+codeBackgroundColor = "#F2EDE4"
+textColor = "#211C17"
+linkColor = "#713923"
+borderColor = "#E2DACC"
+codeTextColor = "#43372D"
+blueColor = "#315F83"
+greenColor = "#356B53"
+yellowColor = "#94651D"
+orangeColor = "#9A4B2B"
+redColor = "#A3372F"
+violetColor = "#68528E"
+grayColor = "#6C665D"
+chartCategoricalColors = ["#7C3E28", "#277665", "#456A9B", "#B8842E", "#9D5670", "#40565C"]
+dataframeBorderColor = "#E2DACC"
+dataframeHeaderBackgroundColor = "#F4EFE7"
+dataframeHeaderTextColor = "#51473D"
+
+[theme.dark]
+primaryColor = "#A94F30"
+backgroundColor = "#171815"
+secondaryBackgroundColor = "#211F1B"
+codeBackgroundColor = "#211F1B"
+textColor = "#F1ECE2"
+linkColor = "#E3A17C"
+borderColor = "#39352E"
+codeTextColor = "#DDD3C5"
+blueColor = "#78A2D6"
+greenColor = "#70B394"
+yellowColor = "#D7A64D"
+orangeColor = "#D7855E"
+redColor = "#E9786C"
+violetColor = "#AE99DA"
+grayColor = "#A59D91"
+chartCategoricalColors = ["#D7855E", "#4CA08A", "#78A2D6", "#D7A64D", "#D980A4", "#A2B9B7"]
+dataframeBorderColor = "#39352E"
+dataframeHeaderBackgroundColor = "#1B1A17"
+dataframeHeaderTextColor = "#C9BFB1"
+
+[theme.light.sidebar]
+backgroundColor = "#F4EFE6"
+secondaryBackgroundColor = "#EBE4D8"
+codeBackgroundColor = "#EBE4D8"
+textColor = "#211C17"
+codeTextColor = "#43372D"
+borderColor = "#DDD4C6"
+primaryColor = "#7C3E28"
+linkColor = "#713923"
+
+[theme.dark.sidebar]
+backgroundColor = "#1A1916"
+secondaryBackgroundColor = "#24211D"
+codeBackgroundColor = "#24211D"
+textColor = "#F1ECE2"
+codeTextColor = "#DDD3C5"
+borderColor = "#39352E"
+primaryColor = "#A94F30"
+linkColor = "#E3A17C"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

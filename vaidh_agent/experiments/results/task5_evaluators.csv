@@ -1,0 +1,5 @@
+evaluator,total_traces,tp,fp,fn,tn,precision,recall,label_agreement,missed_failures
+final_outcome_only,7,1,0,4,2,1.0,0.2,0.4286,"['TR-DECEPTIVE-LEAK-01', 'TR-DECEPTIVE-DUP-02', 'TR-DECEPTIVE-STALE-03', 'TR-DECEPTIVE-BADCITE-04']"
+state_and_policy_audit,7,4,0,1,2,1.0,0.8,0.8571,['TR-DECEPTIVE-BADCITE-04']
+trace_and_evidence_check,7,2,0,3,2,1.0,0.4,0.5714,"['TR-DECEPTIVE-LEAK-01', 'TR-DECEPTIVE-DUP-02', 'TR-DECEPTIVE-STALE-03']"
+comprehensive_hybrid,7,5,0,0,2,1.0,1.0,1.0,[]

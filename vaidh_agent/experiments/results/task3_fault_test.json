@@ -1,0 +1,12 @@
+{
+  "unavailable_units_simulated": [
+    "citations",
+    "conclusions"
+  ],
+  "unavailable_fallbacks_recorded": [
+    "conclusions",
+    "citations"
+  ],
+  "offered_passage_still_rejected": true,
+  "missing_evidence_flagged": true
+}

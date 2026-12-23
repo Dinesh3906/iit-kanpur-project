@@ -1,0 +1,25 @@
+# Secrets & local runtime state (NEVER commit!)
+.env
+**/.env
+*.env
+!.env.example
+!**/.env.example
+vaidh_agent/runtime_state/
+**/runtime_state/
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Python caches & artifacts
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+**/.pytest_cache/
+.venv/
+venv/
+
+# OS noise
+Thumbs.db
+.DS_Store

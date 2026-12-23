@@ -1,0 +1,13 @@
+{
+  "schema_version": "vaidh-story-1",
+  "scenario_id": "ASTER-STORY",
+  "initial_workspace": "initial_workspace.json",
+  "requests": "requests.jsonl",
+  "events": "events.jsonl",
+  "documents": "documents.jsonl",
+  "characters": "characters.json",
+  "contract": "FORMAT.md",
+  "clock_mode": "Simulated fixture timestamps; do not sleep until real dates.",
+  "future_inputs": "Keep future document versions, requests and events out of agent context until delivered.",
+  "purpose": "Input fixture for the candidate's own runner or UI test procedure; no agent, planner or test-tool implementation is supplied."
+}

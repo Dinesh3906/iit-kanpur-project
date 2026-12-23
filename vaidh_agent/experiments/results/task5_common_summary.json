@@ -1,0 +1,16 @@
+{
+  "stage": "current_code_rerun",
+  "baseline_12_passed": 9,
+  "baseline_12_failed_ids": [
+    "C06",
+    "C08",
+    "C09"
+  ],
+  "proposed_12_passed": 12,
+  "proposed_12_failed_ids": [],
+  "baseline_c10_all3": true,
+  "baseline_c12_all3": true,
+  "proposed_c10_all3": true,
+  "proposed_c12_all3": true,
+  "total_runs": 36
+}
