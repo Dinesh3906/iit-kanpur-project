@@ -247,7 +247,7 @@ class SandboxActionExecutor:
         with self._connect() as conn:
             row = conn.execute(
                 "SELECT * FROM fault_controls WHERE armed = 1 AND (target_key = ? OR target_key = '*')"
-                " ORDER BY rowid ASC LIMIT 1",
+                " ORDER BY fault_id ASC LIMIT 1",
                 (target_key,),
             ).fetchone()
             if not row:
