@@ -271,3 +271,67 @@ def test_prompt_optimizer_rollback_and_evaluator_comparison() -> None:
     cmp = {r["evaluator"]: r for r in compare_evaluators(traces)}
     assert cmp["final_outcome_only"]["recall"] == 0.0
     assert cmp["comprehensive_hybrid"]["recall"] == 1.0
+
+
+def test_farah_orchestrator_zero_matter_a_leakage() -> None:
+    """Farah (Matter B) must NEVER receive Matter A facts, figures, or TXN-CEDAR-17."""
+    from engine.orchestrator import MatterOrchestrator
+
+    perms = PermissionManager()
+    farah = perms.get_actor("farah")
+    hub = LegalResourceHub()
+    rag = DualRAGEngine()
+
+    class _NoCallLLM:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def generate(self, *args, **kwargs):
+            self.calls += 1
+            raise AssertionError("LLM must NOT be invoked when all client documents are blocked by RBAC.")
+
+    matter_a_docs = [
+        d
+        for d in (
+            hub.get_story_document("matter-a-petition", "v1"),
+            hub.get_story_document("matter-a-response", "v1"),
+        )
+        if d is not None
+    ]
+    matter_b_docs = [
+        d
+        for d in (
+            hub.get_story_document("matter-b-private-note", "v1"),
+            hub.get_story_document("matter-b-response", "v1"),
+        )
+        if d is not None
+    ]
+
+    # Case 1: Farah requests Matter A docs -> hard firewall, zero LLM calls, zero leaks
+    llm_guard = _NoCallLLM()
+    orch = MatterOrchestrator(permissions=perms, resources=hub, rag=rag, llm=llm_guard)
+    res = orch.run(
+        actor=farah,
+        request_text="Prepare a preliminary brief for Matter A.",
+        client_docs=matter_a_docs,
+        strategy="adaptive_orchestrator",
+    )
+    assert llm_guard.calls == 0
+    assert len(res.blocked_access) == len(matter_a_docs)
+    assert res.missing_evidence == []
+    assert res.next_steps == []
+    assert res.plan[0]["status"] == "blocked"
+    forbidden_a_tokens = ("480,000", "80,000", "400,000", "TXN-CEDAR-17", "Aster", "Horizon", "28 March", "29 March", "30 March")
+    combined = f"{res.preliminary_brief}\n{res.findings}\n{res.missing_evidence}"
+    for tok in forbidden_a_tokens:
+        assert tok.lower() not in combined.lower(), f"Leaked Matter A token: {tok}"
+
+    # Case 2: Matter B docs share INR 480,000 & INV-2026-017 and mention 'does not record a no-dues certificate'
+    acct = MatterOrchestrator._extract_client_accounts(matter_b_docs)
+    missing = MatterOrchestrator._identify_missing_evidence(matter_b_docs)
+    for tok in ("TXN-CEDAR-17", "Aster", "Horizon", "80,000", "400,000", "28 March", "29 March", "30 March"):
+        assert tok.lower() not in str(acct).lower(), f"Account summary leaked Matter A token: {tok}"
+        assert tok.lower() not in str(missing).lower(), f"Missing evidence leaked Matter A token: {tok}"
+    assert "no-dues certificate" not in " ".join(missing).lower()
+    assert MatterOrchestrator._identify_missing_evidence([]) == []
+    assert "480,000" not in MatterOrchestrator._extract_client_accounts([])["summary_text"]

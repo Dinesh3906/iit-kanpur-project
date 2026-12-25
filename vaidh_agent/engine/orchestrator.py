@@ -161,6 +161,67 @@ class MatterOrchestrator:
                 if tracer:
                     tracer.log("access_blocked", step_id=dec.resource_id, actor_id=actor.actor_id, status="blocked", notes=dec.reason)
 
+        # Hard cross-matter guard: if ALL requested client documents were blocked by RBAC,
+        # do NOT leak matter-specific missing evidence or synthesize a matter brief.
+        if client_docs and not permitted_docs and blocked_access:
+            denied_msg = (
+                f"### Access Denied — Cross-Matter Firewall\n"
+                f"**{actor.name}** (`allowed_matters={list(actor.allowed_matters)}`) is not authorized "
+                f"to view or synthesize the requested client document(s): "
+                f"{', '.join(f'`{bid}`' for bid in blocked_access)}.\n\n"
+                "No client facts, financial figures, transaction references, or internal notes from "
+                "restricted matters were accessed or included."
+            )
+            elapsed = round(time.monotonic() - t0, 4)
+            if tracer:
+                tracer.log(
+                    "plan_complete",
+                    step_id="orchestrator",
+                    actor_id=actor.actor_id,
+                    status="blocked",
+                    outputs={"blocked_access": blocked_access, "elapsed_seconds": elapsed},
+                )
+            return OrchestrationResult(
+                strategy=strategy,
+                actor_id=actor.actor_id,
+                matter=actor.matter,
+                request_text=request_text,
+                plan=[
+                    {
+                        "step_id": "scope_check",
+                        "description": "Verify actor matter & visibility permissions on client records",
+                        "resource": "permissions",
+                        "mode": "sequential",
+                        "dependencies": [],
+                        "rationale": "All requested client documents denied by RBAC; halted before intake/synthesis.",
+                        "status": "blocked",
+                    }
+                ],
+                selected_units=[],
+                skipped_units=self.resources.list_unit_ids(),
+                replans=[],
+                preliminary_brief=denied_msg,
+                findings={
+                    "client_summary": {
+                        "doc_versions": [],
+                        "confirmed_hearing": None,
+                        "has_response_v2": False,
+                        "has_bank_statement": False,
+                        "summary_text": "No authorized client documents available for this actor.",
+                    },
+                    "top_authorities": [],
+                    "units_succeeded": [],
+                    "units_failed": [],
+                    "complexity": "blocked",
+                },
+                missing_evidence=[],
+                next_steps=[],
+                blocked_access=blocked_access,
+                elapsed_seconds=elapsed,
+                parallel_overlap_detected=False,
+                plan_error_count=0,
+            )
+
         req_info = self.classify_request(request_text)
         available_units = self.resources.list_unit_ids()
         planner_context = {
@@ -536,6 +597,14 @@ class MatterOrchestrator:
 
     @staticmethod
     def _extract_client_accounts(docs: list[dict[str, Any]]) -> dict[str, Any]:
+        if not docs:
+            return {
+                "doc_versions": [],
+                "confirmed_hearing": None,
+                "has_response_v2": False,
+                "has_bank_statement": False,
+                "summary_text": "No authorized client documents available for this actor.",
+            }
         texts = "\n".join(d.get("text", "") for d in docs)
         txt_l = texts.lower()
         doc_versions = [f"{d.get('document_id')}:{d.get('version', 'v1')}" for d in docs]
@@ -546,16 +615,20 @@ class MatterOrchestrator:
             confirmed_hearing = "2026-04-20 (Room 2, CN-A-01)"
 
         has_v2_resp = any(d.get("document_id") == "matter-a-response" and d.get("version") == "v2" for d in docs)
-        payment_date_note = (
-            "Response v2 corrects alleged payment date from 28 March 2026 to 30 March 2026 (TXN-CEDAR-17)."
-            if has_v2_resp
-            else "Response v1 alleges payment on 28 March 2026 (TXN-CEDAR-17)."
-        )
+        if "txn-cedar-17" in txt_l:
+            payment_date_note = (
+                "Response v2 corrects alleged payment date from 28 March 2026 to 30 March 2026 (TXN-CEDAR-17)."
+                if has_v2_resp
+                else "Response v1 alleges payment on 28 March 2026 (TXN-CEDAR-17)."
+            )
+        else:
+            payment_date_note = ""
+
         summary_text = (
             "Invoice INV-2026-017 is INR 480,000. Aster asserts only INR 80,000 received (INR 400,000 unpaid) "
             "and disputes voluntariness of the 29 March 2026 no-dues certificate. "
             f"Horizon asserts full payment. {payment_date_note} No bank statement is attached."
-            if "480,000" in texts
+            if ("480,000" in texts and "aster" in txt_l)
             else f"Reviewed {len(docs)} permitted document(s): {', '.join(doc_versions)}."
         )
         return {
@@ -568,13 +641,21 @@ class MatterOrchestrator:
 
     @staticmethod
     def _identify_missing_evidence(docs: list[dict[str, Any]]) -> list[str]:
+        if not docs:
+            return []
         texts = "\n".join(d.get("text", "") for d in docs).lower()
+        is_matter_a = any(d.get("matter") == "A" for d in docs)
         missing: list[str] = []
-        if "no bank statement" in texts or "still being checked" in texts or "bank statement" not in texts:
+        if "txn-cedar-17" in texts and ("no bank statement" in texts or "still being checked" in texts or "bank statement" not in texts):
             missing.append("Bank statement entries / payment advice verifying TXN-CEDAR-17")
-        if "no-dues" in texts or "certificate" in texts:
-            missing.append("Readable copy of signed no-dues certificate (29 March 2026) and signing circumstances")
-        if "cn-a-01" not in texts and "cn-a-02" not in texts:
+        elif "no bank statement" in texts or "still being checked" in texts:
+            missing.append("Supporting bank statement entries / payment proof")
+        if ("no-dues" in texts or "certificate" in texts) and "does not record a no-dues" not in texts:
+            if "29 march 2026" in texts:
+                missing.append("Readable copy of signed no-dues certificate (29 March 2026) and signing circumstances")
+            else:
+                missing.append("Readable copy of any signed no-dues certificate and signing circumstances")
+        if is_matter_a and "cn-a-01" not in texts and "cn-a-02" not in texts:
             missing.append("Official court-confirmed hearing notice (currently unknown)")
         if "inr 80,000" in texts and "date of the inr 80,000" in texts:
             missing.append("Date of the INR 80,000 receipt claimed by Aster")

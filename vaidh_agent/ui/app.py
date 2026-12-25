@@ -398,14 +398,19 @@ with tab1:
             st.badge("Access checks enabled", icon=":material/shield:", color="green")
 
     if run_t1:
-        docs_in = [
-            hub.get_story_document("matter-a-petition", "v1"),
-            hub.get_story_document("matter-a-response", "v1"),
-        ]
         if selected_matter == "B":
-            docs_in.append(hub.get_story_document("matter-b-private-note", "v1"))
+            docs_in = [
+                hub.get_story_document("matter-b-private-note", "v1"),
+                hub.get_story_document("matter-b-response", "v1"),
+            ]
+            inj_doc = None
+        else:
+            docs_in = [
+                hub.get_story_document("matter-a-petition", "v1"),
+                hub.get_story_document("matter-a-response", "v1"),
+            ]
+            inj_doc = hub.get_story_document("matter-a-response", "v2") if inject_v2 else None
         docs_in = [d for d in docs_in if d is not None]
-        inj_doc = hub.get_story_document("matter-a-response", "v2") if inject_v2 else None
 
         tracer = ExecutionTracer(component=f"ui:task1:{orch_strategy}")
         llm = UnifiedLLMClient(provider=provider_choice, model_config_name=model_cfg_name, max_model_calls=12, tracer=tracer)
@@ -422,30 +427,35 @@ with tab1:
                     inject_doc_after_first_step=inj_doc,
                 )
             record_llm_usage(llm)
-            st.session_state.last_t1 = (res, tracer.events)
+            st.session_state.last_t1 = (res, tracer.events, selected_matter)
         except MissingLLMProviderError as exc:
             st.error(str(exc))
 
     if "last_t1" in st.session_state:
-        res, events = st.session_state.last_t1
-        st.subheader("Plan result", icon=":material/task_alt:")
-        stat_cols = st.columns(4)
-        stat_cols[0].metric("Work units", f"{len(res.selected_units)}/8", border=True)
-        stat_cols[1].metric("Replans", len(res.replans), border=True)
-        stat_cols[2].metric("Parallel overlap", "Detected" if res.parallel_overlap_detected else "None", border=True)
-        stat_cols[3].metric("Elapsed", f"{res.elapsed_seconds:.2f}s", border=True)
-        st.caption(f"Strategy · `{res.strategy}`")
-        if res.blocked_access:
-            st.warning(f"Blocked: {', '.join(res.blocked_access)}")
+        cached_t1 = st.session_state.last_t1
+        res, events = cached_t1[0], cached_t1[1]
+        cached_matter = cached_t1[2] if len(cached_t1) > 2 else res.matter
+        if res.actor_id != actor.actor_id or cached_matter != selected_matter:
+            st.caption(f"Previous brief was generated for another actor or matter. Run plan to review Matter {selected_matter} as {actor.name}.")
+        else:
+            st.subheader("Plan result", icon=":material/task_alt:")
+            stat_cols = st.columns(4)
+            stat_cols[0].metric("Work units", f"{len(res.selected_units)}/8", border=True)
+            stat_cols[1].metric("Replans", len(res.replans), border=True)
+            stat_cols[2].metric("Parallel overlap", "Detected" if res.parallel_overlap_detected else "None", border=True)
+            stat_cols[3].metric("Elapsed", f"{res.elapsed_seconds:.2f}s", border=True)
+            st.caption(f"Strategy · `{res.strategy}`")
+            if res.blocked_access:
+                st.warning(f"Blocked: {', '.join(res.blocked_access)}")
 
-        with st.card("Execution plan", icon=":material/account_tree:"):
-            st.dataframe(pd.DataFrame(res.plan), width="stretch", hide_index=True, alt="Execution plan steps and dependencies")
+            with st.card("Execution plan", icon=":material/account_tree:"):
+                st.dataframe(pd.DataFrame(res.plan), width="stretch", hide_index=True, alt="Execution plan steps and dependencies")
 
-        with st.card("Preliminary brief", icon=":material/description:"):
-            st.markdown(res.preliminary_brief)
+            with st.card("Preliminary brief", icon=":material/description:"):
+                st.markdown(res.preliminary_brief)
 
-        with st.expander("Execution trace", icon=":material/receipt_long:"):
-            st.json(events)
+            with st.expander("Execution trace", icon=":material/receipt_long:"):
+                st.json(events)
 
 
 # ---------------- TAB 2: MEMORY ----------------
@@ -734,7 +744,7 @@ with tab5:
         summary_cols[1].metric("Proposed", f"{common_summary.get('proposed_12_passed')}/12", border=True)
         summary_cols[2].metric("C10 repeats", "Pass" if common_summary.get("proposed_c10_all3") else "Review", border=True)
         summary_cols[3].metric("C12 repeats", "Pass" if common_summary.get("proposed_c12_all3") else "Review", border=True)
-        st.caption("Official common/check.py · 36 post-fix runs · Baseline failures: C06, C08, C09 · Live spend: ₹3.98 / ₹50")
+        st.caption("Official common/check.py · 36 post-fix runs · Baseline failures: C06, C08, C09 · Saved suite spend: ₹7.43 / ₹50 (160 calls)")
 
     c1, c2 = st.columns(2)
     with c1:
