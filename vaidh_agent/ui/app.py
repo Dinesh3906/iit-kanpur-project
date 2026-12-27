@@ -235,49 +235,49 @@ MATTER_REFERENCES = {"A": "INV-2026-017", "B": "INV-2026-017"}
 
 
 @st.cache_data(ttl=3600)
-def load_logo_data_uri(path_str: str) -> str:
+def load_asset_data_uri(path_str: str, mtime_ns: int = 0) -> str:
     p = Path(path_str)
     if not p.exists():
         return ""
+    mime = "image/png" if p.suffix.lower() == ".png" else "image/jpeg"
     b64 = base64.b64encode(p.read_bytes()).decode("ascii")
-    return f"data:image/jpeg;base64,{b64}"
+    return f"data:{mime};base64,{b64}"
+
+
+def get_asset_data_uri(rel_path: str) -> str:
+    p = AGENT_ROOT / "ui" / "assets" / rel_path
+    mtime_ns = p.stat().st_mtime_ns if p.exists() else 0
+    return load_asset_data_uri(str(p), mtime_ns)
 
 
 # ---------------- Sidebar ----------------
 with st.sidebar:
     _is_dark = (st.context.theme.type == "dark") if getattr(st, "context", None) else False
-    _ink = "#F1ECE2" if _is_dark else "#211C17"
-    _muted = "#A59D91" if _is_dark else "#6C665D"
     _accent = "#C46945" if _is_dark else "#7C3E28"
-    _rule = "rgba(241, 236, 226, 0.12)" if _is_dark else "rgba(33, 28, 23, 0.12)"
-    _logo_uri = load_logo_data_uri(str(AGENT_ROOT / "ui" / "assets" / "vaidh_logo.jpg"))
+    _logo_file = "iitk_logo_dark.png" if _is_dark else "iitk_logo_light.png"
+    _logo_uri = get_asset_data_uri(_logo_file)
     _logo_html = (
-        f'<img src="{_logo_uri}" alt="VAIDH courthouse logo" '
-        f'style="width:46px;height:46px;object-fit:cover;border-radius:6px;display:block;'
-        f'border:1px solid {_accent};box-shadow:0 1px 4px rgba(0,0,0,0.22);flex-shrink:0;" />'
+        f'<img src="{_logo_uri}" alt="IIT Kanpur emblem" '
+        f'style="width:48px;height:48px;object-fit:contain;display:block;flex-shrink:0;" />'
         if _logo_uri
         else ""
     )
     st.html(
         f"""
-        <div style="padding: 2px 0 14px 0; margin-bottom: 10px; border-bottom: 1px solid {_rule};">
+        <div style="padding: 4px 0 16px 0; margin-bottom: 6px; border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);">
           <div style="display: flex; align-items: center; gap: 12px;">
             {_logo_html}
             <div style="min-width: 0; line-height: 1.05;">
-              <div style="font-family: 'Fraunces', Georgia, serif; font-size: 24px; font-weight: 600;
-                          letter-spacing: 0.14em; color: {_ink}; margin: 0;">
-                VAIDH
+              <div style="font-family: 'Fraunces', Georgia, serif; font-size: 28px; font-weight: 500;
+                          letter-spacing: -0.03em; line-height: 1; color: inherit;">
+                Vaidh<span style="color: {_accent};">.</span>
               </div>
-              <div style="width: 28px; height: 1.5px; background: {_accent}; margin: 5px 0 5px 1px;"></div>
-              <div style="font-family: 'Instrument Sans', sans-serif; font-size: 9.5px; font-weight: 600;
-                          letter-spacing: 0.16em; text-transform: uppercase; color: {_muted};">
+              <div style="font-family: 'Instrument Sans', sans-serif; font-size: 11.5px; font-weight: 400;
+                          letter-spacing: 0.005em; color: color-mix(in srgb, currentColor 64%, transparent);
+                          margin-top: 4px;">
                 Mehta &amp; Rao Legal
               </div>
             </div>
-          </div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.08em;
-                      color: {_muted}; margin-top: 10px; opacity: 0.85;">
-            MATTER OPERATIONS · DESK A/B
           </div>
         </div>
         """
@@ -345,8 +345,48 @@ if not matter_accessible:
     matter_name = "Restricted matter"
     matter_reference = ""
 
-with st.container(border=True):
-    identity_col, status_col = st.columns([3.2, 1], vertical_alignment="center")
+_header_bg_uri = get_asset_data_uri("iitk_campus_bg.jpg")
+if _header_bg_uri:
+    _header_border = "rgba(241, 236, 226, 0.18)" if _is_dark else "rgba(33, 28, 23, 0.22)"
+    st.markdown(
+        f"""
+        <style>
+        .st-key-matter_header_card {{
+            position: relative;
+            overflow: hidden;
+            border-radius: 0px !important;
+            border: 1px solid {_header_border} !important;
+            padding: 24px 28px !important;
+            background-image:
+                linear-gradient(
+                    92deg,
+                    rgba(15, 13, 11, 0.62) 0%,
+                    rgba(15, 13, 11, 0.34) 44%,
+                    rgba(15, 13, 11, 0.14) 68%,
+                    rgba(15, 13, 11, 0.62) 100%
+                ),
+                url("{_header_bg_uri}") !important;
+            background-size: cover !important;
+            background-position: center center !important;
+            background-repeat: no-repeat !important;
+        }}
+        .st-key-matter_header_card h1,
+        .st-key-matter_header_card h1 * {{
+            color: #FAF6EE !important;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+        }}
+        .st-key-matter_header_card [data-testid="stCaptionContainer"],
+        .st-key-matter_header_card [data-testid="stCaptionContainer"] * {{
+            color: rgba(250, 246, 238, 0.90) !important;
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+        }}
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+with st.container(border=True, key="matter_header_card"):
+    identity_col, status_col = st.columns([2.6, 1.2], vertical_alignment="center")
     with identity_col:
         st.caption("MEHTA & RAO LEGAL  /  ACTIVE FILE")
         st.title(matter_name, icon=":material/folder_open:")
@@ -355,12 +395,30 @@ with st.container(border=True):
             matter_meta += f" · {matter_reference}"
         st.caption(f"{matter_meta} · Viewing as {actor.name}")
     with status_col:
-        st.badge(
-            "Access granted" if matter_accessible else "Restricted",
-            icon=":material/lock_open:" if matter_accessible else ":material/lock:",
-            color="green" if matter_accessible else "red",
+        _status_label = "Access granted" if matter_accessible else "Restricted"
+        _status_color = "#A3E4BC" if matter_accessible else "#F9B0A6"
+        _status_dot = "#5FD18A" if matter_accessible else "#F07167"
+        st.html(
+            f"""
+            <div style="margin-left: auto; width: fit-content; text-align: right;">
+              <div style="display: inline-flex; align-items: center; gap: 7px;
+                          font-family: 'Instrument Sans', sans-serif; font-size: 13px;
+                          font-weight: 500; color: {_status_color}; white-space: nowrap;
+                          text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);">
+                <span style="width: 6px; height: 6px; border-radius: 50%;
+                             background: {_status_dot}; display: inline-block; flex-shrink: 0;
+                             box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);"></span>
+                {_status_label}
+              </div>
+              <div style="margin-top: 6px;
+                          font-family: 'Instrument Sans', sans-serif; font-size: 11.5px;
+                          color: rgba(250, 246, 238, 0.90); white-space: nowrap;
+                          text-shadow: 0 1px 10px rgba(0, 0, 0, 0.80);">
+                230 judgments &middot; 5 work areas
+              </div>
+            </div>
+            """
         )
-        st.caption("230 judgments · 5 work areas")
 
 if not matter_accessible:
     st.warning(f"{actor.name} has no access to Matter {selected_matter}. Restricted records are blocked.")
