@@ -22,7 +22,7 @@ def main() -> None:
 
     perms = PermissionManager()
     actor = perms.get_actor(actor_id)
-    store = PersistentMemoryStore(db_path, perms, strategy=strategy)
+    store = PersistentMemoryStore(db_path, perms, strategy=strategy, database_url="")
     rows, blocked = store.list_all_for_actor(actor, include_superseded=False)
     ctx = store.build_context(actor, query, strategy_override=strategy)
     tombstones = store.list_tombstones()

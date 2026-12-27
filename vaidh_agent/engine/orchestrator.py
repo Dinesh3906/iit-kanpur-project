@@ -453,26 +453,66 @@ class MatterOrchestrator:
         # Synthesize grounded preliminary brief (live LLM when configured, else transparent offline synthesizer)
         missing_evidence = self._identify_missing_evidence(permitted_docs)
         next_steps = self._suggest_next_steps(missing_evidence)
-        top_authorities = [
-            {
-                "document_id": h["document_id"],
-                "source_version": h["source_version"],
-                "score": h["score"],
-                "range": [h["source_start"], h["source_end"]],
-            }
-            for h in rag_hits[:3]
-        ]
+        if rag_profile == "metadata":
+            top_authorities = []
+            for h in rag_hits[:3]:
+                meta = h.get("metadata_aid") or {}
+                top_authorities.append(
+                    {
+                        "document_id": h["document_id"],
+                        "source_version": h["source_version"],
+                        "score": h["score"],
+                        "range": [h["source_start"], h["source_end"]],
+                        "court": (meta.get("court") or "—")[:120],
+                        "judges": (meta.get("judges") or "—")[:100],
+                        "statutes": (meta.get("statutes") or "—")[:120],
+                        "provisions": (meta.get("provisions") or "—")[:100],
+                    }
+                )
+            authority_payload = [
+                {
+                    **a,
+                    "metadata_note": "Generated navigation metadata only; do NOT cite prefix as court text.",
+                    "excerpt": (rag_hits[i].get("text") or "").replace("\n", " ").strip()[:180],
+                }
+                for i, a in enumerate(top_authorities)
+            ]
+            profile_instruction = (
+                "Research profile is METADATA (context-enriched retrieval). "
+                "Include a distinct 'Structured Authority Metadata' section listing each hit's court, judges, "
+                "statutes, and provisions (explicitly labelled as navigation metadata, never cited as court text), "
+                "then present the preliminary brief distinguishing assertions from established facts."
+            )
+        else:
+            top_authorities = [
+                {
+                    "document_id": h["document_id"],
+                    "source_version": h["source_version"],
+                    "score": h["score"],
+                    "range": [h["source_start"], h["source_end"]],
+                    "excerpt": (h.get("text") or "").replace("\n", " ").strip()[:240],
+                }
+                for h in rag_hits[:3]
+            ]
+            authority_payload = top_authorities
+            profile_instruction = (
+                "Research profile is PLAIN (raw passage-text retrieval only — no court/judge/statute metadata tags). "
+                "Include a distinct 'Raw Passage Excerpts' section quoting or paraphrasing the direct text spans "
+                "and character ranges only; do NOT invent court/judge/statute metadata tags."
+            )
 
         sys_prompt = (
             "You are a disciplined legal research assistant at Mehta & Rao Legal. "
             "Produce a concise, numbered preliminary brief distinguishing party assertions from established facts. "
-            "Never invent hearing dates, payment confirmations, or legal holdings. Cite only provided IDs."
+            "Never invent hearing dates, payment confirmations, or legal holdings. Cite only provided IDs. "
+            f"{profile_instruction}"
         )
         usr_prompt = (
             f"Actor: {actor.name} ({actor.role})\n"
             f"Request: {request_text}\n"
+            f"Research Profile: {rag_profile}\n"
             f"Client Accounts (assertions): {client_summary}\n"
-            f"Top Retrieved Authorities ({rag_profile}): {top_authorities}\n"
+            f"Top Retrieved Authorities ({rag_profile}): {authority_payload}\n"
             f"Missing Evidence: {missing_evidence}\n"
             f"Selected Units: {selected_units}"
         )
@@ -482,6 +522,7 @@ class MatterOrchestrator:
             usr_prompt,
             step_id=f"brief_synthesis:{strategy}",
             actor_id=actor.actor_id,
+            max_output_tokens=1400,
         )
 
         for step in plan:
@@ -514,6 +555,7 @@ class MatterOrchestrator:
             replans=replans,
             preliminary_brief=llm_resp.text,
             findings={
+                "rag_profile": rag_profile,
                 "client_summary": client_summary,
                 "top_authorities": top_authorities,
                 "units_succeeded": [k for k, v in unit_outputs.items() if v.get("ok")],

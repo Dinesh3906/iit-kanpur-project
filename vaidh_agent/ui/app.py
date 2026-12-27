@@ -46,8 +46,9 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# Enable clean horizontal scrolling on hover for long selectbox dropdown options
-st.html(
+# Inject CSS via st.markdown so <style> rules apply reliably in Streamlit 1.69
+# (DOMPurify inside st.html can sanitize <style> elements).
+st.markdown(
     """
     <style>
     div[data-baseweb="popover"] ul[role="listbox"] {
@@ -78,8 +79,27 @@ st.html(
         overflow-x: auto;
         text-overflow: clip;
     }
+    html body [data-testid="stButtonGroup"] button[kind="segmented_controlActive"],
+    html body [data-testid="stButtonGroup"] button[aria-pressed="true"],
+    html body [data-testid="stButtonGroup"] button[data-active="true"] {
+        background-color: #9E472A !important;
+        border-color: #9E472A !important;
+        color: #FBF8F2 !important;
+        font-weight: 600 !important;
+    }
+    html body [data-testid="stButtonGroup"] button[kind="segmented_controlActive"]:hover,
+    html body [data-testid="stButtonGroup"] button[aria-pressed="true"]:hover {
+        background-color: #B45232 !important;
+        border-color: #B45232 !important;
+        color: #FBF8F2 !important;
+    }
+    html body [data-testid="stButtonGroup"] button[kind="segmented_controlActive"] *,
+    html body [data-testid="stButtonGroup"] button[aria-pressed="true"] * {
+        color: #FBF8F2 !important;
+    }
     </style>
-    """
+    """,
+    unsafe_allow_html=True,
 )
 
 PROMPT_PRESETS: dict[str, str] = {
@@ -277,6 +297,7 @@ with st.sidebar:
         "Active matter",
         options=["A", "B"],
         default="A" if "A" in actor.allowed_matters else "B",
+        required=True,
         key="sidebar_matter_seg",
     ) or ("A" if "A" in actor.allowed_matters else "B")
 
@@ -375,7 +396,14 @@ with tab1:
 
             c1, c2 = st.columns([1, 1.6], vertical_alignment="bottom")
             with c1:
-                t1_rag = st.segmented_control("Research profile", options=["metadata", "plain"], default="metadata", key="t1_rag") or "metadata"
+                t1_rag = st.segmented_control(
+                    "Research profile",
+                    options=["metadata", "plain"],
+                    default="metadata",
+                    required=True,
+                    key="t1_rag",
+                    help="Compare metadata-enriched chunks against plain court text chunks.",
+                ) or "metadata"
             with c2:
                 inject_v2 = st.checkbox("Add response v2 during planning", value=False, help="Exercises replanning when later evidence arrives.")
             run_t1 = st.button("Run plan", type="primary", icon=":material/play_arrow:", width="stretch")
@@ -427,7 +455,7 @@ with tab1:
                     inject_doc_after_first_step=inj_doc,
                 )
             record_llm_usage(llm)
-            st.session_state.last_t1 = (res, tracer.events, selected_matter)
+            st.session_state.last_t1 = (res, tracer.events, selected_matter, t1_rag)
         except MissingLLMProviderError as exc:
             st.error(str(exc))
 
@@ -435,6 +463,7 @@ with tab1:
         cached_t1 = st.session_state.last_t1
         res, events = cached_t1[0], cached_t1[1]
         cached_matter = cached_t1[2] if len(cached_t1) > 2 else res.matter
+        cached_rag = cached_t1[3] if len(cached_t1) > 3 else None
         if res.actor_id != actor.actor_id or cached_matter != selected_matter:
             st.caption(f"Previous brief was generated for another actor or matter. Run plan to review Matter {selected_matter} as {actor.name}.")
         else:
@@ -444,12 +473,34 @@ with tab1:
             stat_cols[1].metric("Replans", len(res.replans), border=True)
             stat_cols[2].metric("Parallel overlap", "Detected" if res.parallel_overlap_detected else "None", border=True)
             stat_cols[3].metric("Elapsed", f"{res.elapsed_seconds:.2f}s", border=True)
-            st.caption(f"Strategy · `{res.strategy}`")
+            cap = f"Strategy · `{res.strategy}`"
+            if cached_rag:
+                cap += f" · Research profile · `{cached_rag}`"
+            st.caption(cap)
+            if cached_rag and cached_rag != t1_rag:
+                st.info(f"Showing last run with `{cached_rag}`. Click **Run plan** to refresh using `{t1_rag}`.")
             if res.blocked_access:
                 st.warning(f"Blocked: {', '.join(res.blocked_access)}")
 
             with st.card("Execution plan", icon=":material/account_tree:"):
                 st.dataframe(pd.DataFrame(res.plan), width="stretch", hide_index=True, alt="Execution plan steps and dependencies")
+
+            top_auths = res.findings.get("top_authorities") or []
+            active_prof = res.findings.get("rag_profile") or cached_rag or t1_rag
+            if top_auths:
+                if active_prof == "metadata":
+                    card_title = "Retrieved authorities · Metadata tags (rag_metadata)"
+                    card_cap = "Structured court, judge, statute & provision context (navigation aid only — cite underlying text spans)."
+                else:
+                    card_title = "Retrieved authorities · Raw passages (rag_plain)"
+                    card_cap = "Direct court text excerpts & character spans only — no generated metadata tags."
+                with st.card(card_title, icon=":material/manage_search:", caption=card_cap):
+                    st.dataframe(
+                        pd.DataFrame(top_auths),
+                        width="stretch",
+                        hide_index=True,
+                        alt="Top retrieved court authorities for selected research profile",
+                    )
 
             with st.card("Preliminary brief", icon=":material/description:"):
                 st.markdown(res.preliminary_brief)
@@ -546,7 +597,7 @@ with tab3:
     with c1:
         inv_strat = st.selectbox("Strategy", options=list(INVESTIGATION_STRATEGIES), index=3)
     with c2:
-        inv_rag = st.segmented_control("RAG", options=["metadata", "plain"], default="metadata", key="t3_rag") or "metadata"
+        inv_rag = st.segmented_control("RAG", options=["metadata", "plain"], default="metadata", required=True, key="t3_rag") or "metadata"
     with c3:
         compare_rag = st.checkbox("Compare plain vs metadata", value=True)
     with c4:
@@ -578,20 +629,41 @@ with tab3:
         cmp = rag.compare_profiles(q_obj["question"], top_k=4)
         r1, r2 = st.columns(2)
         with r1:
-            with st.card("Plain retrieval", icon=":material/search:", caption=cmp["plain"]["backend"]):
+            plain_rows = [
+                {
+                    "rank": h["rank"],
+                    "document_id": h["document_id"],
+                    "score": h["score"],
+                    "span": f"{h['source_start']}–{h['source_end']}",
+                    "excerpt": (h.get("text") or "").replace("\n", " ").strip()[:160],
+                }
+                for h in cmp["plain"]["hits"]
+            ]
+            with st.card("Plain retrieval · raw text", icon=":material/search:", caption=f"{cmp['plain']['backend']} · rag_plain (no metadata tags)"):
                 st.dataframe(
-                    pd.DataFrame(cmp["plain"]["hits"])[["rank", "document_id", "score", "source_start", "source_end"]],
+                    pd.DataFrame(plain_rows),
                     width="stretch",
                     hide_index=True,
-                    alt="Plain retrieval top evidence passages",
+                    alt="Plain retrieval raw court passage excerpts",
                 )
         with r2:
-            with st.card("Metadata retrieval", icon=":material/manage_search:", caption=cmp["metadata"]["backend"]):
+            meta_rows = [
+                {
+                    "rank": h["rank"],
+                    "document_id": h["document_id"],
+                    "score": h["score"],
+                    "court": ((h.get("metadata_aid") or {}).get("court") or "—")[:80],
+                    "statutes": ((h.get("metadata_aid") or {}).get("statutes") or "—")[:90],
+                    "provisions": ((h.get("metadata_aid") or {}).get("provisions") or "—")[:70],
+                }
+                for h in cmp["metadata"]["hits"]
+            ]
+            with st.card("Metadata retrieval · structured tags", icon=":material/manage_search:", caption=f"{cmp['metadata']['backend']} · rag_metadata (navigation tags)"):
                 st.dataframe(
-                    pd.DataFrame(cmp["metadata"]["hits"])[["rank", "document_id", "score", "source_start", "source_end"]],
+                    pd.DataFrame(meta_rows),
                     width="stretch",
                     hide_index=True,
-                    alt="Metadata-filtered retrieval top evidence passages",
+                    alt="Metadata-filtered retrieval structured legal metadata tags",
                 )
 
     if "last_t3" in st.session_state:
@@ -627,7 +699,7 @@ with tab4:
         with st.card("Replay controls", icon=":material/play_circle:"):
             c1, c2, c3 = st.columns([1.4, 1, 1.1], vertical_alignment="bottom")
             with c1:
-                wf_strategy = st.segmented_control("Workflow strategy", options=list(WORKFLOW_STRATEGIES), default="adaptive", key="t4_wf_seg") or "adaptive"
+                wf_strategy = st.segmented_control("Workflow strategy", options=list(WORKFLOW_STRATEGIES), default="adaptive", required=True, key="t4_wf_seg") or "adaptive"
             with c2:
                 run_wf = st.button("Replay 16 events", type="primary", icon=":material/play_arrow:", width="stretch")
             with c3:
