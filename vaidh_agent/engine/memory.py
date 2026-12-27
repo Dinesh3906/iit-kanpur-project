@@ -514,6 +514,42 @@ class PersistentMemoryStore:
         with self._connect() as conn:
             return [dict(r) for r in conn.execute("SELECT * FROM deleted_tombstones ORDER BY deleted_at DESC").fetchall()]
 
+    def clear_tombstones(
+        self,
+        memory_ids: list[str] | None = None,
+        *,
+        tracer: ExecutionTracer | None = None,
+        actor_id: str | None = None,
+    ) -> int:
+        """Explicitly lift deletion tombstones so user-initiated restore can re-add records."""
+        with self._connect() as conn:
+            if memory_ids is None:
+                cur = conn.execute("SELECT COUNT(*) AS c FROM deleted_tombstones").fetchone()
+                count = int(cur["c"] if isinstance(cur, dict) else cur[0])
+                conn.execute("DELETE FROM deleted_tombstones")
+            else:
+                if not memory_ids:
+                    return 0
+                placeholders = ",".join("?" for _ in memory_ids)
+                cur = conn.execute(
+                    f"SELECT COUNT(*) AS c FROM deleted_tombstones WHERE memory_id IN ({placeholders})",
+                    tuple(memory_ids),
+                ).fetchone()
+                count = int(cur["c"] if isinstance(cur, dict) else cur[0])
+                conn.execute(
+                    f"DELETE FROM deleted_tombstones WHERE memory_id IN ({placeholders})",
+                    tuple(memory_ids),
+                )
+        if tracer:
+            tracer.log(
+                "memory_tombstones_cleared",
+                step_id="mem:restore",
+                actor_id=actor_id,
+                status="ok",
+                state_change={"cleared_count": count, "scoped_ids": memory_ids},
+            )
+        return count
+
     def build_context(
         self,
         actor: ActorContext,

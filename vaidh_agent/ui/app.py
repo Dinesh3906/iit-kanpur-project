@@ -127,6 +127,66 @@ def get_shared_services() -> tuple[PermissionManager, LegalResourceHub, DualRAGE
     return PermissionManager(), LegalResourceHub(DATA_ROOT), DualRAGEngine(DATA_ROOT)
 
 
+def seed_workspace_memories(
+    store: PersistentMemoryStore,
+    hub: LegalResourceHub,
+    *,
+    only_missing: bool = False,
+) -> int:
+    """Seed initial workspace documents, memory records, and default lessons.
+
+    When only_missing=True, existing rows in `memories` are preserved intact.
+    """
+    existing_ids: set[str] = set()
+    if only_missing:
+        with store._connect() as conn:
+            rows = conn.execute("SELECT memory_id FROM memories").fetchall()
+        existing_ids = {str(r["memory_id"] if isinstance(r, dict) else r[0]) for r in rows}
+
+    store.seed_default_lessons("A", "O1")
+    init_ws = safe_read_json(DATA_ROOT / "story" / "initial_workspace.json")
+    written = 0
+    for dref in init_ws.get("documents", []):
+        doc = hub.get_story_document(dref["document_id"], dref["version"])
+        if not doc:
+            continue
+        mid = f"DOC-{doc['document_id']}-{doc['version']}"
+        if only_missing and mid in existing_ids:
+            continue
+        res = store.write_memory(
+            memory_id=mid,
+            matter=doc["matter"],
+            org=doc["org"],
+            visibility=doc["visibility"],
+            fact_key=f"doc:{doc['document_id']}",
+            value_text=doc["text"].strip()[:600],
+            source_id=doc["document_id"],
+            source_version=doc["version"],
+            source_kind="petition" if "petition" in doc["document_id"] else "response_v1",
+        )
+        if res.get("written"):
+            written += 1
+
+    for m in init_ws.get("memory_records", []):
+        mid = m["memory_id"]
+        if only_missing and mid in existing_ids:
+            continue
+        res = store.write_memory(
+            memory_id=mid,
+            matter=m["matter"],
+            org=m["org"],
+            visibility=m["visibility"],
+            value_text=m["text"],
+            source_id=m.get("source"),
+            source_version=m.get("version", "v1"),
+            source_kind="seeded_record",
+        )
+        if res.get("written"):
+            written += 1
+
+    return written
+
+
 def init_session_state(perms: PermissionManager, hub: LegalResourceHub) -> None:
     defaults = {
         "session_tokens_in": 0,
@@ -152,33 +212,7 @@ def init_session_state(perms: PermissionManager, hub: LegalResourceHub) -> None:
             has_mem = conn.execute("SELECT COUNT(*) AS c FROM memories").fetchone()
             mem_count = int(has_mem["c"] if isinstance(has_mem, dict) else has_mem[0])
         if mem_count == 0:
-            store.seed_default_lessons("A", "O1")
-            init_ws = safe_read_json(DATA_ROOT / "story" / "initial_workspace.json")
-            for dref in init_ws.get("documents", []):
-                doc = hub.get_story_document(dref["document_id"], dref["version"])
-                if doc:
-                    store.write_memory(
-                        memory_id=f"DOC-{doc['document_id']}-{doc['version']}",
-                        matter=doc["matter"],
-                        org=doc["org"],
-                        visibility=doc["visibility"],
-                        fact_key=f"doc:{doc['document_id']}",
-                        value_text=doc["text"].strip()[:600],
-                        source_id=doc["document_id"],
-                        source_version=doc["version"],
-                        source_kind="petition" if "petition" in doc["document_id"] else "response_v1",
-                    )
-            for m in init_ws.get("memory_records", []):
-                store.write_memory(
-                    memory_id=m["memory_id"],
-                    matter=m["matter"],
-                    org=m["org"],
-                    visibility=m["visibility"],
-                    value_text=m["text"],
-                    source_id=m.get("source"),
-                    source_version=m.get("version", "v1"),
-                    source_kind="seeded_record",
-                )
+            seed_workspace_memories(store, hub, only_missing=False)
 
         with sb._connect() as conn:
             has_tasks = conn.execute("SELECT COUNT(*) AS c FROM tasks").fetchone()
@@ -583,6 +617,39 @@ with tab2:
         st.info(f"Some records are withheld from {actor.name} by the current access profile.")
 
     with st.card("Matter records", icon=":material/folder_copy:"):
+        restore_notice = st.session_state.pop("_mem_restore_notice", None)
+        if restore_notice:
+            st.success(restore_notice, icon=":material/check_circle:")
+        rec_info_col, rec_btn_col = st.columns([3, 1.15], vertical_alignment="center")
+        with rec_info_col:
+            st.caption(
+                f"Showing records permitted for {actor.name}. "
+                "Use **Get all records** to clear deletion tombstones and restore missing initial workspace records."
+            )
+        with rec_btn_col:
+            if st.button(
+                "Get all records",
+                icon=":material/restore:",
+                width="stretch",
+                key="mem_restore_all_btn",
+                help="Clears deletion tombstones and restores any missing initial workspace records without overwriting existing edits.",
+            ):
+                cleared = store.clear_tombstones(actor_id=actor.actor_id)
+                restored = seed_workspace_memories(store, hub, only_missing=True)
+                if restored > 0:
+                    st.session_state["_mem_restore_notice"] = (
+                        f"Restored {restored} record(s) and cleared {cleared} deletion tombstone(s)."
+                    )
+                elif cleared > 0:
+                    st.session_state["_mem_restore_notice"] = (
+                        f"Cleared {cleared} deletion tombstone(s). All initial workspace records are already present."
+                    )
+                else:
+                    st.session_state["_mem_restore_notice"] = (
+                        "All initial workspace records are already present."
+                    )
+                st.rerun()
+
         if allowed_mems:
             df_mem = pd.DataFrame(allowed_mems)[
                 ["memory_id", "matter", "visibility", "fact_key", "source_id", "source_version", "authority", "status", "value_text"]
